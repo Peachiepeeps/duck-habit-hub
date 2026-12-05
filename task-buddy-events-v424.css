@@ -1,0 +1,27 @@
+/* Duckie Days v24.424: non-destructive Task Buddy entry events, requests, conversation display. */
+.room-stage{isolation:isolate}
+.v424-event-badge{position:absolute;top:1%;z-index:14;transform:translateX(-50%);border:2px solid #bd679f;border-radius:999px;background:#fff0fb;color:#b8448e;padding:2px 7px;font-weight:900;font-size:13px;min-height:26px;box-shadow:0 2px 5px #8a397655;cursor:pointer;animation:v424pulse 1.6s ease-in-out infinite}
+@keyframes v424pulse{50%{transform:translateX(-50%) translateY(-3px)}}
+.v424-requests{display:grid;gap:9px;max-height:66svh;overflow:auto}
+.v424-menu-controls{display:flex;gap:8px;flex-wrap:wrap}
+.v424-menu-controls select{min-width:0;flex:1 1 125px;padding:8px;border:1px solid #d3a2c8;border-radius:9px;background:#fff8fd;color:#76526e}
+.v424-request-section{display:grid;gap:7px;padding:7px;background:#fff8fd;border:1px solid #e5cbe0;border-radius:12px}
+.v424-section-toggle{width:100%;text-align:left;background:#f9eafa;color:#754c7b;font-weight:800;border:0;border-radius:8px;padding:8px;cursor:pointer}
+.v424-request-card{display:grid;gap:5px;background:#fff;border:1px solid #efd9eb;border-radius:9px;padding:8px;font-size:12px;line-height:1.4}
+.v424-request-card strong{font-size:12px}.v424-request-card small{color:#987b96}
+.v424-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:7px}.v424-actions button{flex:1 1 auto;white-space:normal}
+.v424-event-body{display:grid;gap:7px;max-height:65svh;overflow:auto;line-height:1.45}
+.v424-scene{display:grid;gap:10px}.v424-actors{display:grid;grid-template-columns:1fr 1fr;gap:6px;justify-items:center}
+.v424-actor{position:relative;width:100%;min-height:142px;border:2px solid #e8cfdf;border-radius:10px;background:#fff6fc;display:flex;flex-direction:column;align-items:center;justify-content:end;transition:border-color .16s}
+.v424-actor[hidden]{display:none!important}
+.v424-actor img{display:block;width:100%;max-height:118px;object-fit:contain;object-position:center bottom;image-rendering:pixelated}
+.v424-actor strong{font-size:12px;padding:4px}
+.v424-actor.v424-speaker{border-color:#b75f9c;box-shadow:0 0 0 1px #c98db8 inset}
+.v424-actor.v424-speaker:before{content:'▼';position:absolute;top:0;right:8px;color:#b95c9d;font-size:15px}
+.v424-scene-line{padding:11px;border:1px solid #e5c2da;background:#fffbfe;border-radius:10px;min-height:65px;font-size:14px;line-height:1.45}
+.v424-threat{filter:drop-shadow(0 0 9px #e44773) saturate(1.4)!important}
+.v424-toast{position:fixed;bottom:17px;left:50%;transform:translateX(-50%);z-index:200;background:#fff0fb;color:#77506d;border:2px solid #d894bc;border-radius:12px;padding:8px 13px;box-shadow:0 5px 13px #3c183c55;font-size:12px;font-weight:800;max-width:92vw;pointer-events:none;text-align:center}
+.v424-heart-float{position:absolute;top:25%;z-index:23;pointer-events:none;color:#ee6196;text-shadow:0 1px white;font-weight:900;white-space:nowrap;animation:v424HeartRise 1.8s ease-out forwards}
+@keyframes v424HeartRise{to{transform:translateY(-34px);opacity:0}}
+.v424-menu-option{display:flex;gap:8px;align-items:center;text-align:left;justify-content:start!important}
+.v424-menu-option .menu-pixel{width:26px;height:26px;display:grid;place-items:center;object-fit:contain}

@@ -15,8 +15,8 @@ try{
   console.warn('Duckie Days push setup could not start in the service worker:',error);
 }
 
-const APP_CACHE='duck-habit-hub-app-v24-423';
-const MEDIA_CACHE='duck-habit-hub-media-v24-423';
+const APP_CACHE='duck-habit-hub-app-v24-424';
+const MEDIA_CACHE='duck-habit-hub-media-v24-424';
 const MAX_MEDIA_ENTRIES=400;
 let mediaWrites=0;
 const APP_SHELL=[
@@ -40,7 +40,7 @@ const APP_SHELL=[
  './fixes-v314.css?v=24.314',
  './fixes-v315.css?v=24.315',
  './trading-cards-base.js?v=24.423',
- './trading-cards-extra.js?v=24.353',
+ './trading-cards-extra.js?v=24.424',
  './trading-cards-lil-guys-v336.js?v=24.353',
  './trading-cards-v317.js?v=24.317',
  './trading-cards-gimmicks-v288.js?v=24.422',
@@ -108,8 +108,14 @@ const APP_SHELL=[
  './angel-demon-host-v409.js?v=24.409',
  './home-makeover.js?v=24.391',
  './home-makeover.css?v=24.385',
- './task-buddy-beta.js?v=24.423',
- './task-buddy-beta.html?v=24.423',
+ './task-buddy-beta.js?v=24.424',
+ './task-buddy-beta.html?v=24.424',
+ './task-buddy-dialogues-v424.js?v=24.424',
+ './task-buddy-events-v424.js?v=24.424',
+ './task-buddy-events-v424.css?v=24.424',
+ './duckie-polish-v424.css?v=24.424',
+ './trading-cards-ui.js?v=24.424',
+ './duck-quest/css/momoko-meadow-v424.css?v=24.424',
  './assets/ducks/angel-character-duck.png',
  './assets/ducks/demon-character-duck.png',
  './assets/ducks/shiyu-duck.png',

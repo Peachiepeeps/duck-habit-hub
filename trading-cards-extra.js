@@ -794,12 +794,12 @@
     {
       "id": "lucky",
       "label": "Lucky",
-      "art": "enemies/mimic/lucky/open.webp"
+      "art": "enemies/mimic/lucky/idle-1.webp"
     },
     {
       "id": "healthy",
       "label": "Healthy",
-      "art": "enemies/mimic/healthy/open.webp"
+      "art": "enemies/mimic/healthy/idle-1.webp"
     }
   ]
 };

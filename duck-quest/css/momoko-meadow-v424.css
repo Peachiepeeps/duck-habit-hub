@@ -1,0 +1,12 @@
+/* Momoko in Meadow: raise her battle figure by 10px while preserving other OCs. */
+.battlefield.momoko-meadow-v424 .peep-combatant .peep-fighter,
+.battlefield.momoko-meadow-v424 .peep-combatant .battle-hero-composite {
+  top:auto !important;
+  bottom:calc(6% + 10px) !important;
+}
+@media (max-width:600px){
+ .battlefield.momoko-meadow-v424 .peep-combatant .peep-fighter,
+ .battlefield.momoko-meadow-v424 .peep-combatant .battle-hero-composite {
+   bottom:calc(7% + 10px) !important;
+ }
+}

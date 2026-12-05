@@ -1,0 +1,11 @@
+/* Duckie Days v24.424 — Momoko's Change OC portrait: slightly larger and lower.
+ * Her existing image's inline dimensions require important overrides.
+ */
+.profile-avatar[data-character-id="momoko"] > img.momoko-change-oc-art {
+  inset:auto !important;
+  width:110% !important;
+  height:110% !important;
+  left:-5% !important;
+  top:4% !important;
+  object-fit:contain !important;
+}

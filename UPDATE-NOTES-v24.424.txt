@@ -1,0 +1,37 @@
+Duckie Days v24.424 — Roommate Dialogues, Task Buddy Events, Momoko & Mimic Fixes
+UPDATE-ONLY ZIP — DO NOT UNZIP BEFORE UPLOADING TO GITHUB
+
+INSTALL
+1. Back up your Duckie Days save before applying any update.
+2. Upload Duckie-Days-v24.424-Task-Buddy-Roommates-Mimic-Momoko-UPDATE-ONLY.zip as one ZIP file to the ROOT of Peachiepeeps/duck-habit-hub (main branch).
+3. Existing .github/workflows/duckie-days-updates.yml automatically detects a Duckie-Days-v*-UPDATE-ONLY.zip upload, validates it, unzips the patch into the repository root, commits the changed files, and pushes them. Do NOT extract the ZIP yourself.
+4. Check the GitHub Actions run, refresh Duckie Days after the workflow commits, and test in a fresh private/test save first.
+5. This is an overlay from v24.423. It does not delete other art/assets.
+
+IMPLEMENTED IN THIS UPDATE
+- All 20 finalized original Annika roommate conversations and both finalized Shiyu x Yukine conversations, with stored speaker names, text and available expression directions.
+- The 11-line 'The Borrowed Jacket' scene with Tamao's entrance after Shin's opening line; 'Can You Hold Me?' identifies Annika's internal thought rather than speaking it aloud.
+- Manual Next conversation dialogue, resume/start-over after interruption, no partial conversation reward; finish grants +2 Happiness to each participant with floating hearts and combined notification.
+- Roommate event selection on room entry (5% nominal chance); among pairs with unique scripts, 75% unique vs 25% general themes; avoids choosing the same script twice in succession. Pending shared events shown via the single heart-exclamation icon for each person.
+- Greeting system: three rotating lines for each of four Happiness tiers; entries alternate speakers when two roommates are visible. Existing Task Buddy room and gift scripts are preserved.
+- Feeling Sick event (2% nominal chance): medicine from stock, medicine stock purchase for 2 Duck Bucks, buy-and-give for 2 Duck Bucks, or ignore without penalty; medicine adds +10 Happiness. Medicine is not part of the normal gift choices.
+- Special Delivery event (5% nominal chance), up to three simultaneously active: free gift, recipient/sender participation, +5 Happiness each on success, 50–150 Pink Coins through validated main-game reward bridge, Deliver One/All, cancellation without Happiness penalty and gift returned to normal Task Inventory, plus thank-you note. Pending events have no expiry.
+- Gift Request event (10% nominal chance): loved/neutral gift selection, fulfilling with normal gifts also works, +5 extra Happiness, Give One / All Matching, buy when item purchasable and missing.
+- Activity Request event (5% nominal chance): supported requests are real-life tasks, giving gifts, a date, opening a Trading Card Pack, and changing room decorations; accepted/claimed state persists, successful reward +1 Duck Buck and +5 Happiness. Real tasks must include at least one completion AFTER request acceptance. Other previously discussed activities remain future work (see limitations).
+- New Events & Requests menu with request type filters, oldest/newest/progress sorting, collapsible sections, persistent pending requests, selection & bulk cancel, and recent completion history. Existing Buddy Room inventory, Task Shop, dates, affection, and boss functionality remain available.
+- Separate Buddy event save key (duckieTaskBuddyEvents_v424) to avoid overwriting the existing Buddy Room v7 save. Main-game Bucks/Coins award handoff uses idempotent claim IDs for retries.
+- Lucky Mimic and Healthy Mimic TRADING CARDS now use enemy mimic lucky/idle-1.webp and healthy/idle-1.webp cat-peeking art, instead of open.webp treasure-chest art, for variant metadata and gallery thumbnails.
+- Momoko Home Hub Choose OC card portrait is 10% larger and nudged downward; Momoko Meadow fighter is raised 10px while keeping other areas/OCs unchanged.
+- Cache version and version.json bumped to v24.424; new files included in service-worker shell.
+
+IMPORTANT LIMITATIONS / STILL RESERVED FOR A FUTURE UPDATE
+- The SIX general-roommate THEMES are included (Food & Snacks, Room Decorations, Chores & Cleaning, Hobbies & Games, Relaxing Together, Silly Moments) with short temporary fallback lines. The previous exact approved verbatim six scripts were not available in the accessible material; these fallback lines must be reviewed, and should NOT be described as their verbatim approved text.
+- The installed repository does not contain a distinct Bubble attack sprite. In 'I'll Handle It!', lines 4–7 use an existing Bubble sprite with an obvious threatening red highlight, returning to normal for line 8. Replace with the real attack art when provided; the dialog and intended timing remain intact.
+- Activity types beyond the five connected types, including all Duck Quest/minigame win types, crafting/hatching, rare-card collection, Duckdoku rules, and special Bao Cafe forced-customer orders, still need verified gameplay hooks. No fake completions are awarded for these unsupported types.
+- Momoko x Moriko's THREE finalized family mini-event conversations are deliberately NOT mixed into the roommate pool. The family gift threshold is not finalized. Momoko's newly finished relatives and Travis are NOT added without their supplied assets and canon details.
+- Miho's group roster/all 28 eligible romantic pairings are confirmed in planning, but none of the 56 scripts are approved yet, so this patch contains NO Miho-specific new dialogue.
+- Live installed-game deployment and full real-world gameplay were not verified. A headless browser ran the Task Buddy HTML with scripts embedded for testing and showed no JavaScript errors; menu, conversation resume/completion and gift request bonus tested. This is not a guarantee against integration issues in live play.
+
+SAFETY NOTES
+- Keep the existing ZIP and installed files as a backup. This patch overwrites only the listed changed files and creates several new ones; it does not remove history/assets.
+- Since app progression and saved Happiness matter, back up the game save and test an alternate save before playing on the main save.

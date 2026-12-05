@@ -4775,6 +4775,8 @@ function renderHeroVisuals(){
   ui.battlefield?.classList.toggle("annika-active",isAnnika);
   ui.battlefield?.classList.toggle("shiyu-active",isShiyu);
   ui.battlefield?.classList.toggle("angel-active",isAngel);
+  ui.battlefield?.classList.toggle("momoko-active",activeCharacterId==="momoko");
+  ui.battlefield?.classList.toggle("momoko-meadow-v424",activeCharacterId==="momoko" && (currentRun?.area||selectedArea)==="meadow");
   const name=heroDisplayName();
   if(ui.heroNameHome) ui.heroNameHome.textContent=name;
   if(ui.heroNameCombat) ui.heroNameCombat.textContent=name;
@@ -5749,6 +5751,7 @@ function startEncounter() {
     setQuestSpriteFrame(ui.battleBg,cfg.backgrounds[currentRun.index]);
     ui.battlefield.classList.toggle("ocean-peep-raised", currentRun.area==="ocean" && (currentRun.index===1 || currentRun.index===2));
   }
+  ui.battlefield?.classList.toggle("momoko-meadow-v424",activeCharacterId==="momoko" && currentRun?.area==="meadow");
   updateEncounterHeader(encounter);
 
   ui.peepLevelCombat.textContent=`Lv. ${activeHeroProgress().level}`;
@@ -9656,6 +9659,7 @@ setInterval(()=>{
         setQuestSpriteFrame(ui.battleBg,cfg.backgrounds[currentRun.index]);
         ui.battlefield.classList.toggle('ocean-peep-raised', currentRun.area==='ocean' && (currentRun.index===1 || currentRun.index===2));
       }
+      ui.battlefield?.classList.toggle("momoko-meadow-v424",activeCharacterId==="momoko" && currentRun?.area==="meadow");
       updateEncounterHeader(encounter);
       ui.peepLevelCombat.textContent=`Lv. ${activeHeroProgress().level}`;
       renderPeepHp();
@@ -9690,6 +9694,7 @@ setInterval(()=>{
         setQuestSpriteFrame(ui.battleBg,cfg.backgrounds[currentRun.index]);
         ui.battlefield.classList.toggle('ocean-peep-raised', currentRun.area==='ocean' && (currentRun.index===1 || currentRun.index===2));
       }
+      ui.battlefield?.classList.toggle("momoko-meadow-v424",activeCharacterId==="momoko" && currentRun?.area==="meadow");
       updateEncounterHeader(encounter);
       ui.peepLevelCombat.textContent=`Lv. ${activeHeroProgress().level}`;
       renderPeepHp();

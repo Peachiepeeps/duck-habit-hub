@@ -71,7 +71,7 @@ function hide(){if(overlay)overlay.hidden=true;const tasks=document.getElementBy
     if(!overlay)return;
     overlay.hidden=false;const tasks=document.getElementById('tasksPanel');if(tasks)tasks.inert=true;document.body.classList.add('duckie-buddy-beta-open');
     lastCount=-1;
-    if(!frame.src)frame.src='./task-buddy-beta.html?v=24.423';
+    if(!frame.src)frame.src='./task-buddy-beta.html?v=24.424';
     sendCount(true);sendSnapshot();
     if(updater)clearInterval(updater);
     updater=setInterval(()=>{sendCount(false);sendSnapshot()},1200);
@@ -96,6 +96,39 @@ function hide(){if(overlay)overlay.hidden=true;const tasks=document.getElementBy
       if(event.data?.type==='duckie-buddy:close')hide();
       if(event.data?.type==='duckie-buddy:ready'){sendCount(true);sendSnapshot()}
       if(event.data?.type==='duckie-buddy:snapshot')sendSnapshot();
+      if(event.data?.type==='duckie-buddy:reward'){
+        const requestId=event.data.requestId;
+        const claimId=String(event.data.claimId||'');
+        const bucks=Number(event.data.duckBucks)||0;
+        const coins=Number(event.data.coins)||0;
+        const fail=(error)=>frame.contentWindow.postMessage({type:'duckie-buddy:rewarded',requestId,ok:false,error},location.origin);
+        if(!/^v424-[0-9]+-[0-9]+$/.test(claimId)||!Number.isSafeInteger(bucks)||!Number.isSafeInteger(coins)||bucks<0||bucks>1||coins<0||coins>150||(bucks===0&&coins===0)){fail('Invalid Buddy Room reward.');return}
+        const saved=currentSave();
+        if(typeof save==='undefined'||saved!==save||typeof persist!=='function'){fail('Home Hub save is not ready.');return}
+        const progress=saved.taskProgression||{};
+        const originalLedger=progress.buddyEventRewardClaimsV424;
+        const ledger=originalLedger&&typeof originalLedger==='object'&&!Array.isArray(originalLedger)?originalLedger:{};
+        if(ledger[claimId]){frame.contentWindow.postMessage({type:'duckie-buddy:rewarded',requestId,ok:true},location.origin);return}
+        const oldBucks=Math.max(0,Math.floor(Number(progress.duckBucks)||0));
+        const oldCoins=Math.max(0,Math.floor(Number(saved.coins)||0));
+        const oldProgress=saved.taskProgression;
+        try{
+          if(!saved.taskProgression)saved.taskProgression=progress;
+          progress.duckBucks=oldBucks+bucks;saved.coins=oldCoins+coins;
+          ledger[claimId]=true;
+          progress.buddyEventRewardClaimsV424=ledger;
+          persist();
+          try{if(typeof renderTaskShop==='function')renderTaskShop()}catch(e){}
+          try{if(typeof renderInventory==='function')renderInventory()}catch(e){}
+          frame.contentWindow.postMessage({type:'duckie-buddy:rewarded',requestId,ok:true},location.origin);
+          sendSnapshot();
+        }catch(error){
+          saved.coins=oldCoins;progress.duckBucks=oldBucks;delete ledger[claimId];
+          saved.taskProgression=oldProgress;
+          fail('Could not save the Buddy Room reward.');
+        }
+        return;
+      }
       if(event.data?.type==='duckie-buddy:spend'){
         const requestId=event.data.requestId;
         const result=spendFromMainGame(event.data);
