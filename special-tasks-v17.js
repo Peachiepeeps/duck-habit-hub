@@ -8,7 +8,8 @@
     {id:'exp-candy-large',name:'EXP Candy Large',kind:'inventory',image:'assets/items/quest-boosts/Exp-candy-large.png'},
     {id:'rare-egg',name:'Rare Egg',kind:'inventory',image:'duck-quest/assets/eggs/Rare-egg.png'},
     {id:'jump-token-bundle',name:'Jump Token Bundle (3 tokens)',kind:'inventory',itemId:'jump-token',factor:3,image:'duck-quest/assets/dash/Jump-Token.png'},
-    ...Array.from({length:5},(_,i)=>({id:'task-plush-'+(i+1),name:'Special Plush '+(i+1),kind:'collectible',image:'assets/task-shop/Task-plush-'+(i+1)+'.png'}))
+    ...Array.from({length:5},(_,i)=>({id:'task-plush-'+(i+1),name:'Special Plush '+(i+1),kind:'collectible',image:'assets/task-shop/Task-plush-'+(i+1)+'.png'})),
+    {id:'task-plush-6',name:'Cat Slime Plush',kind:'collectible',image:'assets/task-shop/Task-plush-6.png'}
   ];
   const byId=Object.fromEntries(catalog.map(item=>[item.id,item]));
   const safeQty=q=>Math.max(0,Math.min(9999,Math.floor(Number(q)||0)));

@@ -20,6 +20,7 @@
     {id:'task-plush-3',name:'Special Plush 3',image:'assets/task-shop/Task-plush-3.png',price:20,kind:'collectible',description:'A Task Shop exclusive plush for your collectible shelf.'},
     {id:'task-plush-4',name:'Special Plush 4',image:'assets/task-shop/Task-plush-4.png',price:20,kind:'collectible',description:'A Task Shop exclusive plush for your collectible shelf.'},
     {id:'task-plush-5',name:'Special Plush 5',image:'assets/task-shop/Task-plush-5.png',price:20,kind:'collectible',description:'A Task Shop exclusive plush for your collectible shelf.'},
+    {id:'task-plush-6',name:'Cat Slime Plush',image:'assets/task-shop/Task-plush-6.png',price:20,kind:'collectible',description:'A Cat Slime plush for your collectible shelf.'},
     {id:'plush-lop-bunny',repeatable:true,name:'Lop Bunny Plush',image:'assets/task-shop/layered/plush-lop-bunny-preview.png',price:20,kind:'collectible',description:'A cuddly, recolorable lop-eared bunny.'},
     {id:'plush-perky-bunny',repeatable:true,name:'Perky Bunny Plush',image:'assets/task-shop/layered/plush-perky-bunny-preview.png',price:20,kind:'collectible',description:'A sweet bunny with perky ears and customizable colors.'},
     {id:'plush-kitty',repeatable:true,name:'Kitty Plush',image:'assets/task-shop/layered/plush-kitty-preview.png',price:20,kind:'collectible',description:'A stitched kitty plush with customizable colors.'},

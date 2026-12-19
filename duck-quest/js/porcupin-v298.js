@@ -2,7 +2,7 @@
 (function(){
   "use strict";
   const VERSION="24.298",TC=window.DuckieTradingCards;
-  const TASK_PLUSHES=["task-plush-1","task-plush-2","task-plush-3","task-plush-4","task-plush-5"];
+  const TASK_PLUSHES=["task-plush-1","task-plush-2","task-plush-3","task-plush-4","task-plush-5","task-plush-6"];
   function addCoins(amount){const n=Math.max(1,Math.floor(Number(amount)||1));hubSave.coins=Math.max(0,Number(hubSave.coins)||0)+n;if(currentRun)currentRun.coinsEarned=Math.max(0,Number(currentRun.coinsEarned)||0)+n;return n;}
   function addInventory(id,qty=1){if(!hubSave.inventory||typeof hubSave.inventory!=="object")hubSave.inventory={};hubSave.inventory[id]=Math.max(0,Number(hubSave.inventory[id])||0)+qty;if(currentRun?.itemsEarned){const e=currentRun.itemsEarned.find(x=>x.id===id);if(e)e.qty+=qty;else currentRun.itemsEarned.push({id,qty});}}
   function addDuck(id){if(!Array.isArray(hubSave.unlockedDucks))hubSave.unlockedDucks=[];const had=hubSave.unlockedDucks.includes(id);if(!had)hubSave.unlockedDucks.push(id);if(!hubSave.duckCollectionCounts||typeof hubSave.duckCollectionCounts!=="object")hubSave.duckCollectionCounts={};const before=Math.max(had?1:0,Math.floor(Number(hubSave.duckCollectionCounts[id])||0));hubSave.duckCollectionCounts[id]=before+1;}
