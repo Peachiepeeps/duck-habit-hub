@@ -17,30 +17,20 @@
     },
     lucky:{
       id:'lucky',label:'Lucky Chest',
-      // Corrected real meanings of the files:
-      // closed.webp = closed chest
-      // idle-1.webp = normal opened chest
-      // open.webp = Mimic idle-1
-      // idle-2.webp = Mimic idle-2
       closed:'assets/enemies/mimic/lucky/closed.webp',
-      open:'assets/enemies/mimic/lucky/idle-1.webp',
-      mimicReveal:'assets/enemies/mimic/lucky/open.webp',
-      mimicIdle:['assets/enemies/mimic/lucky/open.webp','assets/enemies/mimic/lucky/idle-2.webp'],
+      open:'assets/enemies/mimic/lucky/open.webp',
+      mimicReveal:'assets/enemies/mimic/lucky/idle-1.webp',
+      mimicIdle:['assets/enemies/mimic/lucky/idle-1.webp','assets/enemies/mimic/lucky/idle-2.webp'],
       mimicHurt:'assets/enemies/mimic/lucky/closed.webp',
       mimicName:'Lucky Mimic'
     },
     healthy:{
       id:'healthy',label:'Healthy Chest',
-      // Corrected real meanings of the files:
-      // idle-1.webp = closed chest
-      // closed.webp = normal opened chest
-      // open.webp = Mimic idle-1
-      // idle-2.webp = Mimic idle-2
-      closed:'assets/enemies/mimic/healthy/idle-1.webp',
-      open:'assets/enemies/mimic/healthy/closed.webp',
-      mimicReveal:'assets/enemies/mimic/healthy/open.webp',
-      mimicIdle:['assets/enemies/mimic/healthy/open.webp','assets/enemies/mimic/healthy/idle-2.webp'],
-      mimicHurt:'assets/enemies/mimic/healthy/idle-1.webp',
+      closed:'assets/enemies/mimic/healthy/closed.webp',
+      open:'assets/enemies/mimic/healthy/open.webp',
+      mimicReveal:'assets/enemies/mimic/healthy/idle-1.webp',
+      mimicIdle:['assets/enemies/mimic/healthy/idle-1.webp','assets/enemies/mimic/healthy/idle-2.webp'],
+      mimicHurt:'assets/enemies/mimic/healthy/closed.webp',
       mimicName:'Healthy Mimic'
     },
     amethyst:{
