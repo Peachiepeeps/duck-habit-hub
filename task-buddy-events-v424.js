@@ -57,7 +57,17 @@
   for(const id of people){if(!pending(id).length)continue;
    const b=eBtn('♥ !',()=>requestMenu(id),'v424-event-badge');b.dataset.buddy=id;b.title=`${names(id)} has pending events and requests`;
    b.setAttribute('aria-label',`${names(id)}: pending events and requests`);
-   b.style.left=id===owner?'38%':'72%';stage.append(b);
+   stage.append(b);
+   const sprite=$(id===owner?'host-sprite':'guest-sprite');
+   const spriteRect=sprite?.getBoundingClientRect();
+   const stageRect=stage.getBoundingClientRect();
+   if(sprite&&!sprite.hidden&&spriteRect?.width&&spriteRect.height){
+    b.style.left=`${spriteRect.left-stageRect.left+spriteRect.width/2}px`;
+    b.style.top=`${Math.max(0,spriteRect.top-stageRect.top-(b.offsetHeight||30)-5)}px`;
+   }else{
+    b.style.left=id===owner?'38%':'72%';
+    b.style.top='1%';
+   }
   }
  }
  function groups(){return Object.keys(characterConnections||{}).length?characterConnections:{}}
@@ -150,6 +160,7 @@
   // The initial showRoom() already ran before this script loaded.
   if(!$('room-screen').classList.contains('hidden'))onEntry();
  }
+ window.addEventListener('resize',()=>requestAnimationFrame(updateIcons));
  function requestMenu(focus=owner){
   const c=eNode('div','v424-requests');
   const top=eNode('div','v424-menu-controls');

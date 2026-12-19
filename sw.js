@@ -15,7 +15,7 @@ try{
   console.warn('Duckie Days push setup could not start in the service worker:',error);
 }
 
-const APP_CACHE='duck-habit-hub-app-v24-424';
+const APP_CACHE='duck-habit-hub-app-v24-426';
 const MEDIA_CACHE='duck-habit-hub-media-v24-424';
 const MAX_MEDIA_ENTRIES=400;
 let mediaWrites=0;
@@ -108,11 +108,11 @@ const APP_SHELL=[
  './angel-demon-host-v409.js?v=24.409',
  './home-makeover.js?v=24.391',
  './home-makeover.css?v=24.385',
- './task-buddy-beta.js?v=24.424',
- './task-buddy-beta.html?v=24.424',
+ './task-buddy-beta.js?v=24.426',
+ './task-buddy-beta.html?v=24.426',
  './task-buddy-dialogues-v424.js?v=24.424',
- './task-buddy-events-v424.js?v=24.424',
- './task-buddy-events-v424.css?v=24.424',
+ './task-buddy-events-v424.js?v=24.426',
+ './task-buddy-events-v424.css?v=24.426',
  './duckie-polish-v424.css?v=24.424',
  './trading-cards-ui.js?v=24.424',
  './duck-quest/css/momoko-meadow-v424.css?v=24.424',
