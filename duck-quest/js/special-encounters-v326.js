@@ -284,7 +284,11 @@
     const info={...pendingChest,giftReward:{...pendingChest.giftReward}};
     ui.chestSprite.src=giftArt(info.giftStyle,"open");await sleep(180);
     if(info.revealGiftMimic){
-      ui.chestSprite.src=info.giftStyle==="shiny"?GIFT_BASE+"mimic-shiny-idle-1.png":GIFT_BASE+"mimic-idle-1.png";
+      ui.chestSprite.src=info.giftStyle==="shiny"
+        ?GIFT_BASE+"mimic-shiny-idle-1.png"
+        :info.giftStyle==="lucky"
+          ?GIFT_BASE+"lucky-idle-1.png"
+          :GIFT_BASE+"mimic-idle-1.png";
       ui.chestCaption.textContent="Oh no… it moved!";
       setMessage("The Gift Box was a Mimic!");
       await sleep(360);
