@@ -190,6 +190,69 @@
     return oldEndRun.apply(this,arguments);
   };
 
+  // --- Mushi (Shiyu) --------------------------------------------------------
+  function mushiState(){
+    const rec=hubSave?.companions?.items?.mushi;
+    const ok=!!rec&&rec.unlocked===true&&rec.placement==="placed"&&activeCharacterId==="shiyu";
+    return {active:ok,affection:ok?rec.affection:0};
+  }
+  function expRoom(progress){
+    let room=0;
+    for(let l=Math.max(1,progress.level);l<MAX_LEVEL;l++) room+=expNeeded(l)-(l===progress.level?progress.exp:0);
+    return room;
+  }
+  function addExpTo(progress,amount){
+    progress.exp+=amount;
+    while(progress.level<MAX_LEVEL){
+      const need=expNeeded(progress.level);
+      if(progress.exp<need) break;
+      progress.exp-=need;progress.level++;
+      if(progress.level>=MAX_LEVEL){progress.exp=0;break;}
+    }
+  }
+  function showMushiBox(lines){
+    const host=ui.battlefield||document.querySelector("#battlefield")||document.body;
+    const box=document.createElement("div");
+    box.className="mushi-bonus-box";
+    box.style.cssText="position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:60;background:rgba(255,255,255,.95);border:2px solid #f3a6c8;border-radius:12px;padding:8px 12px;font-size:13px;text-align:center;pointer-events:none";
+    const title=document.createElement("strong");title.textContent="Mushi's Bonus Rewards";
+    box.append(title);
+    lines.forEach(t=>{const d=document.createElement("div");d.textContent=t;box.append(d);});
+    host.append(box);
+    setTimeout(()=>box.remove(),4500);
+  }
+
+  const oldApplyRewards=applyRewards;
+  applyRewards=function(rewards){
+    const mushi=mushiState();
+    if(!mushi.active||!rewards||!(Number(rewards.exp)>0)) return oldApplyRewards.apply(this,arguments);
+    const shiyuCapped=activeHeroProgress().level>=MAX_LEVEL;
+    const base=Math.max(0,Number(rewards.exp)||0);
+    rewards.exp=A.mushiBoost(base,mushi.affection);
+    const result=oldApplyRewards.apply(this,arguments);
+    const boosted=Math.max(0,Number(rewards.exp)||0);
+    const lines=[`+${boosted-Math.round(base*affectionRewardMultiplier())} EXP for Shiyu`];
+    const unlocked=Array.isArray(hubSave.unlockedCharacters)?hubSave.unlockedCharacters:[];
+    const recipients=unlocked.filter(id=>id!=="shiyu"&&questSave[id]&&typeof questSave[id]==="object").map(id=>{
+      const p=questSave[id];
+      return {id,room:p.level>=MAX_LEVEL?0:expRoom(p),mult:affectionRewardMultiplier(id)};
+    });
+    const share=A.mushiShareAmount({boostedExp:boosted,shiyuCappedBefore:shiyuCapped});
+    const out=A.distributeMushiShare(share,recipients,Math.random);
+    if(out.recipient){
+      addExpTo(questSave[out.recipient],out.exp);
+      lines.push(`${QUEST_CHARACTER_NAMES[out.recipient]||out.recipient} +${out.exp} EXP`);
+    }
+    if(out.coins>0){
+      hubSave.coins=Math.max(0,Number(hubSave.coins)||0)+out.coins;
+      currentRun.coinsEarned+=out.coins;
+      lines.push(`+${out.coins} Pink Coins`);
+    }
+    persistAll();renderMeta();
+    showMushiBox(lines);
+    return result;
+  };
+
   const oldDefeated=enemyDefeated;
   enemyDefeated=async function(){
     const was=currentEnemy;
