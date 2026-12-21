@@ -670,6 +670,17 @@ CAFE_FAVORITES.Angel={"bases":["milkTea","milkshake","soda","smoothie"],"flavors
 CAFE_FAVORITES.Demon={"bases":["icedCoffee","lemonade"],"flavors":["Cane-sugar","Matcha","Cherry","Honey","Lemon","Vanilla"],"toppings":["whipped","cheese"],"colors":["#b9def8","#7dbddc","#8ba4e6","#b6acd9","#777da9","#f4eee5","#a6a8b0","#53535e","#24232b"]};
 CUSTOMER_SPRITES.push({name:'Momoko',idle1:'../duck-quest/assets/characters/momoko/base/Momoko-sprite-idle-1.png',idle2:'../duck-quest/assets/characters/momoko/base/Momoko-sprite-idle-2.png'});
 CAFE_FAVORITES.Momoko={"bases":["milkTea","lemonade","soda"],"flavors":["Mango","Peach","Strawberry","Honey","Lemon","Orange"],"toppings":["boba","honey","pudding","whipped","cheese"],"colors":["#f28fae","#f7aacc","#f4bfd7","#d897aa","#e8a5b6","#d9a092","#f3cfeb","#f0ad9e","#f4cbac","#ffc085","#fff0bf","#ffe17d","#f4eee5","#cba483"]};
+// Minako and Osamu (Momoko's parents) join the rotation only after Duck Quest records their first encounter.
+const CAFE_PARENT_NAMES={Minako:'minako',Osamu:'osamu'};
+CUSTOMER_SPRITES.push({name:'Minako',idle1:'../duck-quest/assets/love-interests/minako/Minako-idle-1.png',idle2:'../duck-quest/assets/love-interests/minako/Minako-idle-2.png',happy:'../duck-quest/assets/love-interests/minako/Minako-happy.png'});
+CUSTOMER_SPRITES.push({name:'Osamu',idle1:'../duck-quest/assets/love-interests/osamu/Osamu-idle-1.png',idle2:'../duck-quest/assets/love-interests/osamu/Osamu-idle-2.png',happy:'../duck-quest/assets/love-interests/osamu/Osamu-happy.png'});
+CAFE_FAVORITES.Minako={"bases":["milkTea","blackTea","lemonade"],"flavors":["Caramel","Mango","Peach","Banana","Lemon","Vanilla"],"toppings":["mango","pudding","raspberry","whipped","honey","cheese"],"colors":["#d897aa","#e8a5b6","#d9a092","#f0ad9e","#f4cbac","#ffc085","#fff0bf","#ffe17d","#f4eee5"]};
+CAFE_FAVORITES.Osamu={"bases":["milkTea","blackTea","icedCoffee"],"flavors":["Caramel","Mango","Peach","Honey","Orange"],"toppings":["mango","pudding","grass","cheese","coffee"],"colors":["#ed4b50","#df576a","#b52642","#70263d","#f0ad9e","#f4cbac","#ffc085","#fff0bf","#ffe17d","#cba483","#ad8675","#53535e","#24232b"]};
+function cafeCustomerAvailable(customer){
+  const id=CAFE_PARENT_NAMES[customer?.name];
+  if(!id)return true;
+  try{return JSON.parse(localStorage.getItem('duckHabitHubSave_v1')||'{}')?.loveInterests?.[id]?.encountered===true;}catch(e){return false;}
+}
 const CAFE_FAVORITE_BONUS=50;
 let cafeOrderMode='favorites';
 let favoriteCoinOrder=null;
@@ -818,7 +829,7 @@ document.querySelectorAll('.drinkCup').forEach(img=>img.src=CUP_URI);
 
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
 function refillCustomerBag(){
-  customerBag=[...CUSTOMER_SPRITES];
+  customerBag=CUSTOMER_SPRITES.filter(cafeCustomerAvailable);
   for(let i=customerBag.length-1;i>0;i--){
     const j=Math.floor(Math.random()*(i+1));
     [customerBag[i],customerBag[j]]=[customerBag[j],customerBag[i]];
