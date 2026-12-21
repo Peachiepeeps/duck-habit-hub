@@ -10,12 +10,12 @@
 
   const ART = "assets/companions/";
   const INFO = {
-    parapara: { name: "Para-Para", normal: "Para-Para.png", alt: "Para-para-bounce.png", mode: "bounce", size: [235, 228], slot: [0.34, 0.95] },
-    nemunemu: { name: "Nemu-Nemu", normal: "Nemu-Nemu.png", alt: "Nemu-nemu-bounce.png", mode: "bounce", size: [247, 159], slot: [0.6, 0.95] },
-    renji:    { name: "Renji",     normal: "Renji.png",     alt: "Renji-neutral.png",     mode: "alt",    size: [153, 250],     slot: [0.78, 0.95] },
-    mimori:   { name: "Mimori",    normal: "Mimori.png",    alt: "Mimori-laugh.png",      mode: "alt",    size: [264, 199], slot: [0.66, 0.885] },
-    mushi:    { name: "Mushi",     normal: "Mushi.png",     alt: "Mushi-pout.png",        mode: "alt",    size: [359, 295], slot: [0.4, 0.95] },
-    peepers:  { name: "Peepers",   normal: "Peeper.png",    alt: "Peepers-squish.png",    mode: "bounce", size: [83, 82],   slot: [0.3, 0.95] }
+    parapara: { name: "Para-Para", normal: "Para-Para.png", alt: "Para-para-bounce.png", mode: "bounce", size: [235, 228], slot: [0.34, 0.012] },
+    nemunemu: { name: "Nemu-Nemu", normal: "Nemu-Nemu.png", alt: "Nemu-nemu-bounce.png", mode: "bounce", size: [247, 159], slot: [0.52, 0.03] },
+    renji:    { name: "Renji",     normal: "Renji.png",     alt: "Renji-neutral.png",     mode: "alt",    size: [153, 250],     slot: [0.70, 0.02] },
+    mimori:   { name: "Mimori",    normal: "Mimori.png",    alt: "Mimori-laugh.png",      mode: "alt",    size: [264, 199], slot: [0.66, -0.045] },
+    mushi:    { name: "Mushi",     normal: "Mushi.png",     alt: "Mushi-pout.png",        mode: "alt",    size: [359, 295], slot: [0.4, 0.012] },
+    peepers:  { name: "Peepers",   normal: "Peeper.png",    alt: "Peepers-squish.png",    mode: "bounce", size: [83, 82],   slot: [0.3, 0.012] }
   };
   const ORDER = ["parapara", "nemunemu", "renji", "mimori", "mushi", "peepers"];
 
@@ -141,13 +141,28 @@
     return rec(id).unlocked && placed(id) && owner(id) === save.selectedCharacter && currentRoomView === "main";
   }
 
+  // The owner's canvas has ~6% transparent padding under the shoes, so the
+  // floor line is measured from the live owner layer, not a fixed room fraction.
+  const FEET_PAD = 0.06;
+  function feetFraction() {
+    const layers = document.querySelector("#peepLayers");
+    if (!layers) return 0.9;
+    const s = stage.getBoundingClientRect(), l = layers.getBoundingClientRect();
+    if (!s.height || !l.height) return 0.9;
+    return (l.bottom - l.height * FEET_PAD - s.top) / s.height;
+  }
+  function placeSprite(id, wrap) {
+    const box = wrap._box, [sx, off] = INFO[id].slot;
+    const dx = sx - (box.x0 + box.x1) / 2, dy = feetFraction() + off - box.y1;
+    wrap.style.transform = `translate(${dx * 100}%,${dy * 100}%)`;
+  }
+
   async function mountSprite(id) {
     const box = await loadBox(id);
     if (sprites[id] || !spriteVisible(id)) return;
-    const [sx, sy] = INFO[id].slot;
-    const dx = sx - (box.x0 + box.x1) / 2, dy = sy - box.y1;
     const wrap = el("div", "cmp-sprite");
-    wrap.style.transform = `translate(${dx * 100}%,${dy * 100}%)`;
+    wrap._box = box;
+    placeSprite(id, wrap);
     const img = el("img"); img.alt = ""; img.src = ART + INFO[id].normal;
     const btn = el("button"); btn.type = "button"; btn.setAttribute("aria-label", "Pet " + INFO[id].name);
     btn.style.left = box.x0 * 100 + "%"; btn.style.top = box.y0 * 100 + "%";
@@ -173,6 +188,7 @@
       if (want && !sprites[id]) { sprites[id] = null; mountSprite(id).catch(() => {}); }
       if (!want && sprites[id]) { sprites[id].remove(); delete sprites[id]; }
       if (!want && id in sprites && !sprites[id]) delete sprites[id];
+      if (want && sprites[id]) placeSprite(id, sprites[id]);
     });
   }
 
