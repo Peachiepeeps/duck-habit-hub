@@ -2375,6 +2375,8 @@ const DUCKS = {
   "momoko-duck": {"name":"Momoko Duck","file":"assets/ducks/momoko-duck.png","acquisition":"character-happiness-100","characterId":"momoko"},
   "demon-character-duck": {"name":"Demon Duck","file":"assets/ducks/demon-character-duck.png","acquisition":"sibling-reunion-demon"},
   "yukine-duck": {"name":"Yukine Duck","file":"duck-quest/assets/love-interests/yukine/Yukine-duck.png","acquisition":"love-interest-yukine"},
+  "minako-duck": {"name":"Minako Duck","file":"duck-quest/assets/love-interests/minako/Minako-duck.png","acquisition":"love-interest-minako"},
+  "osamu-duck": {"name":"Osamu Duck","file":"duck-quest/assets/love-interests/osamu/Osamu-duck.png","acquisition":"love-interest-osamu"},
   "orange-duck": {
     "name": "Orange Duck",
     "file": "assets/ducks/Orange-duck.webp",
@@ -3723,18 +3725,25 @@ const MOMOKO_ASSETS = {
   "bangs":{label:"Default Bangs",file:"Momoko-bangs.png",z:48},
   "cat-ears":{label:"Cat Ears",file:"Momoko-Cat-Ears.png",z:52},
   "cafe-headdress":{label:"Caf\u00e9 Headdress",file:"Momoko-Cafe-Uniform-Headdress.png",z:54},
+  "bottom-osamu-shorts":{label:"Osamu's Shorts",file:"Momoko-outfit-Osamu-shorts.png",z:28},
+  "dress-minako-yukata":{label:"Minako's Yukata",file:"Momoko-Minako-outfit-yukata.png",z:31},
+  "shoes-minako-sandals":{label:"Minako's Sandals",file:"Momoko-Minako-outfit-sandals.png",z:24},
+  "top-osamu-sweater":{label:"Osamu's Sweater",file:"Momoko-outfit-Osamu-sweater.png",z:33},
+  "minako-hairpin":{label:"Minako's Hairpin",file:"Momoko-Minako-outfit-hairpin.png",z:55},
 };
+const MOMOKO_MINAKO_WARDROBE=["dress-minako-yukata","minako-hairpin","shoes-minako-sandals"];
+const MOMOKO_OSAMU_WARDROBE=["top-osamu-sweater","bottom-osamu-shorts"];
 const MOMOKO_STARTER_WARDROBE=["hair-default","bangs","top-hoodie","legwear-stockings","shoes-boots","pendant"];
 const MOMOKO_MEW_WARDROBE=["top-mew","bottom-mew-skirt","legwear-cat-stockings","shoes-mew-booties","mew-gloves","mew-garter","mew-armbands","mew-choker","cat-ears","cat-tail"];
 const MOMOKO_CAFE_WARDROBE=["dress-cafe","bottom-cafe-bloomers","legwear-cafe-socks","shoes-cafe","cafe-headdress","cafe-back-bow"];
 const MOMOKO_CLOSET=[
   {id:"hair",label:"Hair",type:"hair",options:["hair-default"]},
-  {id:"top",label:"Tops & Hoodies",type:"single",allowNone:true,options:["top-hoodie","top-ninja-hoodie","top-mew"]},
-  {id:"bottom",label:"Bottoms",type:"single",allowNone:true,options:["bottom-mew-skirt","bottom-cafe-bloomers"]},
-  {id:"dress",label:"Dresses",type:"single",allowNone:true,options:["dress-sweet","dress-cafe"]},
+  {id:"top",label:"Tops & Hoodies",type:"single",allowNone:true,options:["top-hoodie","top-ninja-hoodie","top-mew","top-osamu-sweater"]},
+  {id:"bottom",label:"Bottoms",type:"single",allowNone:true,options:["bottom-mew-skirt","bottom-cafe-bloomers","bottom-osamu-shorts"]},
+  {id:"dress",label:"Dresses",type:"single",allowNone:true,options:["dress-sweet","dress-cafe","dress-minako-yukata"]},
   {id:"legwear",label:"Legwear",type:"single",allowNone:true,options:["legwear-stockings","legwear-fishnets","legwear-cat-stockings","legwear-cafe-socks"]},
-  {id:"shoes",label:"Shoes",type:"single",allowNone:true,options:["shoes-boots","shoes-pink-boots","shoes-ninja-boots","shoes-mew-booties","shoes-cafe"]},
-  {id:"extras",label:"Accessories",type:"multi",options:["pendant","front-frills","mew-garter","mew-gloves","mew-armbands","mew-choker","cat-tail","cat-ears","cafe-headdress","cafe-back-bow"]}
+  {id:"shoes",label:"Shoes",type:"single",allowNone:true,options:["shoes-boots","shoes-pink-boots","shoes-ninja-boots","shoes-mew-booties","shoes-cafe","shoes-minako-sandals"]},
+  {id:"extras",label:"Accessories",type:"multi",options:["pendant","front-frills","mew-garter","mew-gloves","mew-armbands","mew-choker","cat-tail","cat-ears","cafe-headdress","cafe-back-bow","minako-hairpin"]}
 ];
 const DEFAULT_MOMOKO_OUTFIT={hair:"hair-default",top:"top-hoodie",bottom:null,dress:null,legwear:"legwear-stockings",shoes:"shoes-boots",extras:["pendant"]};
 function normalizeMomokoOutfit(raw={}){
@@ -3754,7 +3763,7 @@ function getMomokoEquippedAssetIds(){
  ids.push(currentExpression||'expression-neutral','bangs'); // Her bangs can never be removed.
  return ids.filter(Boolean);
 }
-const MOMOKO_THUMB_BOUNDS={"Momoko-pendant.png":[508,1221,562,1298],"Momoko-cat-stockings.png":[388,1524,682,1793],"Momoko-Mew-armbands.png":[412,1238,658,1304],"Momoko-Cafe-Uniform-Bloomers.png":[368,1354,698,1525],"Momoko-happy.png":[392,997,684,1144],"Momoko-Cat-Tail.png":[591,1392,894,1748],"Momoko-boots.png":[381,1674,687,1809],"Momoko-neutral.png":[374,978,698,1149],"Momoko-ninja-hoodie.png":[325,1213,743,1535],"Momoko-Mew-booties.png":[384,1709,689,1802],"Momoko-ninja-boots.png":[383,1548,690,1804],"Momoko-Default-hair.png":[245,825,831,1273],"Momoko-Mew-Garter.png":[544,1513,686,1585],"Momoko-base.png":[336,855,736,1794],"Momoko-Mew-gloves.png":[335,1397,736,1491],"Momoko-Cafe-Uniform-Back-Bow.png":[311,1293,736,1611],"Momoko-frills-shop.png":[293,1317,791,1676],"Momoko-Mew-Top.png":[451,1245,622,1334],"Momoko-pink-boots.png":[380,1697,689,1809],"Momoko-stockings.png":[387,1580,682,1794],"Momoko-bangs.png":[330,797,749,1285],"Momoko-reference.png":[245,797,831,1809],"Momoko-Cafe-Uniform-Headdress.png":[291,778,790,1077],"Momoko-fishnets.png":[388,1398,683,1797],"Momoko-Cafe-Uniform-Shoes.png":[383,1737,689,1805],"Momoko-Cafe-Uniform-Dress.png":[343,1204,735,1489],"Momoko-Cat-Ears.png":[333,782,748,962],"Momoko-back-frills.png":[293,1332,791,1676],"Momoko-front-frills.png":[310,1317,763,1450],"Momoko-dress.png":[328,1217,743,1515],"Momoko-hoodie.png":[317,1208,749,1540],"Momoko-Mew-Skirt.png":[344,1352,739,1523],"Momoko-angry.png":[374,987,698,1170],"Momoko-Cafe-Uniform-Socks.png":[386,1695,685,1793],"Momoko-Mew-Choker.png":[499,1218,572,1257]};
+const MOMOKO_THUMB_BOUNDS={"Momoko-Minako-outfit-hairpin.png":[271,887,395,1101],"Momoko-Minako-outfit-sandals.png":[382,1765,690,1806],"Momoko-Minako-outfit-yukata.png":[334,1209,731,1773],"Momoko-outfit-Osamu-shorts.png":[379,1400,692,1504],"Momoko-outfit-Osamu-sweater.png":[301,1226,762,1467],"Momoko-pendant.png":[508,1221,562,1298],"Momoko-cat-stockings.png":[388,1524,682,1793],"Momoko-Mew-armbands.png":[412,1238,658,1304],"Momoko-Cafe-Uniform-Bloomers.png":[368,1354,698,1525],"Momoko-happy.png":[392,997,684,1144],"Momoko-Cat-Tail.png":[591,1392,894,1748],"Momoko-boots.png":[381,1674,687,1809],"Momoko-neutral.png":[374,978,698,1149],"Momoko-ninja-hoodie.png":[325,1213,743,1535],"Momoko-Mew-booties.png":[384,1709,689,1802],"Momoko-ninja-boots.png":[383,1548,690,1804],"Momoko-Default-hair.png":[245,825,831,1273],"Momoko-Mew-Garter.png":[544,1513,686,1585],"Momoko-base.png":[336,855,736,1794],"Momoko-Mew-gloves.png":[335,1397,736,1491],"Momoko-Cafe-Uniform-Back-Bow.png":[311,1293,736,1611],"Momoko-frills-shop.png":[293,1317,791,1676],"Momoko-Mew-Top.png":[451,1245,622,1334],"Momoko-pink-boots.png":[380,1697,689,1809],"Momoko-stockings.png":[387,1580,682,1794],"Momoko-bangs.png":[330,797,749,1285],"Momoko-reference.png":[245,797,831,1809],"Momoko-Cafe-Uniform-Headdress.png":[291,778,790,1077],"Momoko-fishnets.png":[388,1398,683,1797],"Momoko-Cafe-Uniform-Shoes.png":[383,1737,689,1805],"Momoko-Cafe-Uniform-Dress.png":[343,1204,735,1489],"Momoko-Cat-Ears.png":[333,782,748,962],"Momoko-back-frills.png":[293,1332,791,1676],"Momoko-front-frills.png":[310,1317,763,1450],"Momoko-dress.png":[328,1217,743,1515],"Momoko-hoodie.png":[317,1208,749,1540],"Momoko-Mew-Skirt.png":[344,1352,739,1523],"Momoko-angry.png":[374,987,698,1170],"Momoko-Cafe-Uniform-Socks.png":[386,1695,685,1793],"Momoko-Mew-Choker.png":[499,1218,572,1257]};
 
 // v24.406 Shiyu original 1080x1920 layered artwork, back-to-front z-order.
 const SHIYU_ASSETS = {
@@ -4775,7 +4784,7 @@ const GACHA_RARITY_WEIGHTS = Object.freeze({
 });
 const GACHA_SUPER_DUCKS = new Set(["peep-duck", "miko-duck", "io-duck", "miho-duck", "annika-duck", "shiyu-duck", "angel-character-duck", "momoko-duck", "goose", "rainbow-duck"]);
 const GACHA_GATED_SUPER_DUCKS = new Set(["peep-duck", "miko-duck", "io-duck", "miho-duck", "annika-duck", "shiyu-duck", "angel-character-duck", "momoko-duck", "goose"]);
-const GACHA_EXCLUDED_DUCKS = new Set(["tiny-duck", "tiny-duck-stack", "pile-of-tiny-ducks", "lukio-duck", "shinobu-duck", "cheryln-duck", "hibiki-duck", "devlin-duck", "yuzuru-duck", "westley-duck", "circe-duck", "quin-duck", "kiri-duck", "midori-duck", "luka-duck", "cybil-duck", "nico-duck", "nene-duck", "moriko-duck", "jenson-duck", "shin-duck", "bubble-duck", "lain-duck", "tamao-duck", "ranger-duck", "lovell-duck", "collin-duck", "beau-duck", "ein-duck", "ideno-duck", "hinaru-duck", "yukine-duck"]);
+const GACHA_EXCLUDED_DUCKS = new Set(["tiny-duck", "tiny-duck-stack", "pile-of-tiny-ducks", "lukio-duck", "shinobu-duck", "cheryln-duck", "hibiki-duck", "devlin-duck", "yuzuru-duck", "westley-duck", "circe-duck", "quin-duck", "kiri-duck", "midori-duck", "luka-duck", "cybil-duck", "nico-duck", "nene-duck", "moriko-duck", "jenson-duck", "shin-duck", "bubble-duck", "lain-duck", "tamao-duck", "ranger-duck", "lovell-duck", "collin-duck", "beau-duck", "ein-duck", "ideno-duck", "hinaru-duck", "yukine-duck", "minako-duck", "osamu-duck"]);
 const DUCK_TROPHY_MILESTONES = Object.freeze([
   { count: 1, tier: "bronze", label: "Bronze" },
   { count: 25, tier: "silver", label: "Silver" },
@@ -5005,8 +5014,10 @@ function normalizeCharacterState() {
   const momokoUnlocks = new Set([...(Array.isArray(save.characterUnlockedItems.momoko)?save.characterUnlockedItems.momoko:[]),...MOMOKO_STARTER_WARDROBE]);
   if(Math.max(1,Number(save.duckQuest?.momoko?.level)||1)>=40) MOMOKO_MEW_WARDROBE.forEach(id=>momokoUnlocks.add(id));
   if(Math.max(0,Number(save.momokoCafeOrders)||0)>=5) MOMOKO_CAFE_WARDROBE.forEach(id=>momokoUnlocks.add(id));
+  if(save.loveInterests?.minako?.outfitUnlocked===true) MOMOKO_MINAKO_WARDROBE.forEach(id=>momokoUnlocks.add(id));
+  if(save.loveInterests?.osamu?.outfitUnlocked===true) MOMOKO_OSAMU_WARDROBE.forEach(id=>momokoUnlocks.add(id));
   save.characterUnlockedItems.momoko=[...momokoUnlocks];
-
+  if(window.DuckieCompanions) window.DuckieCompanions.ensure(save);
   // v24.83: Io's ahoge used to be forced on every render. Preserve the
   // existing look once, then let the player remove/add the now-free Closet piece.
   if (!save.ioAhogeClosetMigrationV2483) {
@@ -5493,7 +5504,35 @@ const toast = document.querySelector("#toast");
 
 function persist() {
   refreshIoOutfitBackup();
+  mergeDuckQuestOwnedFields();
   localStorage.setItem(STORAGE_KEY, JSON.stringify(save));
+}
+
+// Duck Quest writes rewards straight to localStorage while this page keeps an
+// in-memory copy. Fold those monotonic fields in so a stale write can't undo them.
+function mergeDuckQuestOwnedFields() {
+  let stored = null;
+  try { stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); } catch (_) {}
+  if (!stored || typeof stored !== "object") return;
+  if (window.DuckieCompanions) save.companions = window.DuckieCompanions.merge(stored.companions, save.companions);
+  if (stored.loveInterests && typeof stored.loveInterests === "object") {
+    save.loveInterests = save.loveInterests && typeof save.loveInterests === "object" ? save.loveInterests : {};
+    for (const [id, theirs] of Object.entries(stored.loveInterests)) {
+      if (!theirs || typeof theirs !== "object") continue;
+      const mine = save.loveInterests[id] && typeof save.loveInterests[id] === "object" ? save.loveInterests[id] : {};
+      const out = { ...theirs, ...mine };
+      for (const [k, v] of Object.entries(theirs)) {
+        if (v === true) out[k] = true;
+        else if (typeof v === "number" && typeof mine[k] === "number") out[k] = Math.max(v, mine[k]);
+      }
+      save.loveInterests[id] = out;
+    }
+  }
+  const theirItems = stored.characterUnlockedItems?.momoko;
+  if (Array.isArray(theirItems)) {
+    save.characterUnlockedItems = save.characterUnlockedItems || {};
+    save.characterUnlockedItems.momoko = [...new Set([...(save.characterUnlockedItems.momoko || []), ...theirItems])];
+  }
 }
 
 // V24.423 — synchronize Momoko's café uniform unlock from the Bao Café iframe.
@@ -10907,6 +10946,10 @@ function duckDiscoveryHint(duck) {
   switch (duck.acquisition) {
     case "love-interest-jenson":
       return "Meet Jenson while exploring Duck Quest as Miko to unlock this special duck.";
+    case "love-interest-minako":
+      return "Meet Minako while exploring Duck Quest as Momoko to unlock this special duck.";
+    case "love-interest-osamu":
+      return "Meet Osamu while exploring Duck Quest as Momoko to unlock this special duck.";
     case "love-interest-moriko":
       return "Meet Moriko while exploring Duck Quest as Miko to unlock this special duck.";
     case "love-interest-nene":

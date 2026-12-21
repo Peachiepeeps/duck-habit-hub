@@ -3976,6 +3976,14 @@ window.DuckieQuestLoveRewardSync = function(incoming){
     const incomingShiyu=Array.isArray(incoming.characterUnlockedItems?.shiyu)?incoming.characterUnlockedItems.shiyu:[];
     hubSave.characterUnlockedItems.shiyu=[...new Set([...currentShiyu,...incomingShiyu])];
 
+    const currentMomoko=Array.isArray(hubSave.characterUnlockedItems.momoko)?hubSave.characterUnlockedItems.momoko:[];
+    const incomingMomoko=Array.isArray(incoming.characterUnlockedItems?.momoko)?incoming.characterUnlockedItems.momoko:[];
+    if(currentMomoko.length||incomingMomoko.length)hubSave.characterUnlockedItems.momoko=[...new Set([...currentMomoko,...incomingMomoko])];
+
+    if(window.DuckieCompanions&&(hubSave.companions||incoming.companions)){
+      hubSave.companions=window.DuckieCompanions.merge(hubSave.companions,incoming.companions);
+    }
+
     const currentDucks=Array.isArray(hubSave.unlockedDucks)?hubSave.unlockedDucks:[];
     const incomingDucks=Array.isArray(incoming.unlockedDucks)?incoming.unlockedDucks:[];
     hubSave.unlockedDucks=[...new Set([...currentDucks,...incomingDucks])];
