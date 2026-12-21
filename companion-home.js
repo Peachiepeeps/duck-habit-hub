@@ -10,10 +10,10 @@
 
   const ART = "assets/companions/";
   const INFO = {
-    parapara: { name: "Para-Para", normal: "Para-Para.png", alt: "Para-para-bounce.png", mode: "bounce", size: [235, 228], slot: [0.30, 0.012] },
-    nemunemu: { name: "Nemu-Nemu", normal: "Nemu-Nemu.png", alt: "Nemu-nemu-bounce.png", mode: "bounce", size: [247, 159], slot: [0.40, 0.03] },
-    renji:    { name: "Renji",     normal: "Renji.png",     alt: "Renji-neutral.png",     mode: "alt",    size: [153, 250],     slot: [0.58, 0.02] },
-    mimori:   { name: "Mimori",    normal: "Mimori.png",    alt: "Mimori-laugh.png",      mode: "alt",    size: [264, 199], slot: [0.62, -0.045] },
+    parapara: { name: "Para-Para", normal: "Para-Para.png", alt: "Para-para-bounce.png", mode: "bounce", size: [235, 228], slot: [0.20, 0.012] },
+    nemunemu: { name: "Nemu-Nemu", normal: "Nemu-Nemu.png", alt: "Nemu-nemu-bounce.png", mode: "bounce", size: [247, 159], slot: [0.68, 0.03] },
+    renji:    { name: "Renji",     normal: "Renji.png",     alt: "Renji-neutral.png",     mode: "alt",    size: [153, 250],     slot: [0.32, 0.035] },
+    mimori:   { name: "Mimori",    normal: "Mimori.png",    alt: "Mimori-laugh.png",      mode: "alt",    size: [264, 199], slot: [0.80, -0.035] },
     mushi:    { name: "Mushi",     normal: "Mushi.png",     alt: "Mushi-pout.png",        mode: "alt",    size: [359, 295], slot: [0.56, 0.012] },
     peepers:  { name: "Peepers",   normal: "Peeper.png",    alt: "Peepers-squish.png",    mode: "bounce", size: [83, 82],   slot: [0.3, 0.012] }
   };
@@ -201,6 +201,20 @@
   function syncPaw() {
     const interactive = typeof isHomeRoomInteractive === "function" ? isHomeRoomInteractive() : currentRoomView === "main";
     paw.classList.toggle("on", owned().length > 0 && (interactive || overlay.classList.contains("on")) && !window.DuckieCompanionScene);
+    placePaw();
+  }
+
+  // Sits just under the mirror art (which is anchored to the room image, not the
+  // stage) and is kept clear of the bottom-right shelf/arrow controls.
+  function placePaw() {
+    const room = document.querySelector("#roomImage");
+    const s = stage.getBoundingClientRect();
+    if (!room || !s.height) return;
+    const r = room.getBoundingClientRect(), pawH = paw.offsetHeight || s.width * 0.095;
+    let top = r.top + r.height * 0.755 - s.top;
+    const shelf = document.querySelector("#taskShelfButton");
+    if (shelf && shelf.offsetParent) top = Math.min(top, shelf.getBoundingClientRect().top - s.top - pawH - 4);
+    paw.style.top = Math.round(top) + "px";
   }
 
   // ---- portraits ----------------------------------------------------------
