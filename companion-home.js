@@ -10,11 +10,11 @@
 
   const ART = "assets/companions/";
   const INFO = {
-    parapara: { name: "Para-Para", normal: "Para-Para.png", alt: "Para-para-bounce.png", mode: "bounce", size: [235, 228], slot: [0.34, 0.012] },
-    nemunemu: { name: "Nemu-Nemu", normal: "Nemu-Nemu.png", alt: "Nemu-nemu-bounce.png", mode: "bounce", size: [247, 159], slot: [0.52, 0.03] },
-    renji:    { name: "Renji",     normal: "Renji.png",     alt: "Renji-neutral.png",     mode: "alt",    size: [153, 250],     slot: [0.70, 0.02] },
-    mimori:   { name: "Mimori",    normal: "Mimori.png",    alt: "Mimori-laugh.png",      mode: "alt",    size: [264, 199], slot: [0.66, -0.045] },
-    mushi:    { name: "Mushi",     normal: "Mushi.png",     alt: "Mushi-pout.png",        mode: "alt",    size: [359, 295], slot: [0.4, 0.012] },
+    parapara: { name: "Para-Para", normal: "Para-Para.png", alt: "Para-para-bounce.png", mode: "bounce", size: [235, 228], slot: [0.30, 0.012] },
+    nemunemu: { name: "Nemu-Nemu", normal: "Nemu-Nemu.png", alt: "Nemu-nemu-bounce.png", mode: "bounce", size: [247, 159], slot: [0.40, 0.03] },
+    renji:    { name: "Renji",     normal: "Renji.png",     alt: "Renji-neutral.png",     mode: "alt",    size: [153, 250],     slot: [0.58, 0.02] },
+    mimori:   { name: "Mimori",    normal: "Mimori.png",    alt: "Mimori-laugh.png",      mode: "alt",    size: [264, 199], slot: [0.62, -0.045] },
+    mushi:    { name: "Mushi",     normal: "Mushi.png",     alt: "Mushi-pout.png",        mode: "alt",    size: [359, 295], slot: [0.56, 0.012] },
     peepers:  { name: "Peepers",   normal: "Peeper.png",    alt: "Peepers-squish.png",    mode: "bounce", size: [83, 82],   slot: [0.3, 0.012] }
   };
   const ORDER = ["parapara", "nemunemu", "renji", "mimori", "mushi", "peepers"];
@@ -88,11 +88,11 @@
   // ---- stage sprites ------------------------------------------------------
   const style = document.createElement("style");
   style.textContent = `
-  #companionLayer{position:absolute;inset:0;z-index:16;pointer-events:none}
+  #companionLayer{position:absolute;inset:0;z-index:25;pointer-events:none}
   .cmp-sprite{position:absolute;inset:0;pointer-events:none}
   .cmp-sprite img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none;-webkit-user-drag:none}
   .cmp-sprite button{position:absolute;pointer-events:auto;background:transparent;border:0;padding:0;cursor:pointer;min-width:44px;min-height:44px;transform:translate(var(--tx,0),var(--ty,0))}
-  #companionPaw{position:absolute;z-index:91;left:86%;top:76.5%;width:9.5%;aspect-ratio:1;border-radius:50%;border:2px solid #E8B8CB;background:#FFF1F6;font-size:clamp(14px,4.5vw,22px);cursor:pointer;display:none;padding:0}
+  #companionPaw{position:absolute;z-index:91;left:86%;top:69%;width:9.5%;aspect-ratio:1;border-radius:50%;border:2px solid #E8B8CB;background:#FFF1F6;font-size:clamp(14px,4.5vw,22px);cursor:pointer;display:none;padding:0}
   #companionPaw.on{display:block}
   #cmpOverlay{position:absolute;inset:0;z-index:320;background:rgba(80,50,60,.35);display:none;align-items:center;justify-content:center}
   #cmpOverlay.on{display:flex}
