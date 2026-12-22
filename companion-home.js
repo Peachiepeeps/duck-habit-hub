@@ -291,7 +291,7 @@
     if (n === 1) {
       const b = document.querySelector("#roomBookImage"), r = b && b.getBoundingClientRect();
       if (!r || !r.width) return null;
-      return { x: (r.left + r.width / 2 - s.left) / s.width + 0.12, y: (r.bottom - s.top) / s.height - 0.02, z: 7, view: "main", parent: stage };
+      return { x: (r.left + r.width / 2 - s.left) / s.width + 0.105, y: (r.bottom - s.top) / s.height - 0.01, z: 7, view: "main", parent: stage };
     }
     if (wingUnlocked()) return { x: 0.74, y: 0.285, z: 42, view: "wing", parent: document.querySelector("#duckDisplayWing") };
     return { x: 0.1, y: 0.27, z: 7, view: "main", parent: stage };
