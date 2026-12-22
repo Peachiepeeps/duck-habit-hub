@@ -1282,7 +1282,7 @@ kiri: {
   }
 
   // Scene sprites stand on Momoko's ground line, lifted so their feet clear the lighter-brown ground.
-  const SCENE_SPRITE_LIFT_PX = 56;
+  const SCENE_SPRITE_LIFT_PX = 86;
   function heroAlignedBottom(battlefield){
     const hero = battlefield.querySelector(".peep-combatant .battle-hero-composite");
     if (!hero || !battlefield.clientHeight) return null;

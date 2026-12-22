@@ -98,11 +98,13 @@
   padding:0;
   margin:0;
   color:#8a1f4d;
+  font-family:"Courier New",monospace;
   font-weight:900;
-  font-size:1.12em;
+  font-size:1.2em;
   text-transform:none;
   letter-spacing:normal;
-  -webkit-text-stroke:0;
+  text-shadow:.6px 0 0 currentColor,-.6px 0 0 currentColor,0 .6px 0 currentColor;
+  -webkit-text-stroke:.5px currentColor;
 }
 #battleScreen .battle-ui.love-interest-dialogue-active .battle-message{
   min-height:68px!important;
