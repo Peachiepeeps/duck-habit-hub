@@ -11,7 +11,7 @@
   const ART = "assets/companions/";
   const INFO = {
     parapara: { name: "Para-Para", normal: "Para-Para.png", alt: "Para-para-bounce.png", mode: "bounce", size: [235, 228], slot: [0.30, 0.012] },
-    nemunemu: { name: "Nemu-Nemu", normal: "Nemu-Nemu.png", alt: "Nemu-nemu-bounce.png", mode: "bounce", size: [247, 159], slot: [0.69, 0.03] },
+    nemunemu: { name: "Nemu-Nemu", normal: "Nemu-Nemu.png", alt: "Nemu-nemu-bounce.png", mode: "bounce", size: [247, 159], slot: [0.62, 0.03] },
     renji:    { name: "Renji",     normal: "Renji.png",     alt: "Renji-neutral.png",     mode: "alt",    size: [153, 250],     slot: [0.46, 0.035] },
     mimori:   { name: "Mimori",    normal: "Mimori.png",    alt: "Mimori-laugh.png",      mode: "alt",    size: [264, 199], slot: [0.80, 0.012] },
     mushi:    { name: "Mushi",     normal: "Mushi.png",     alt: "Mushi-pout.png",        mode: "alt",    size: [359, 295], slot: [0.56, 0.012] },
