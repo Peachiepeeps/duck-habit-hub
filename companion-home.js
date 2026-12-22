@@ -54,7 +54,7 @@
       img.onload = () => {
         let box = fallbackBox(id);
         try {
-          const s = 8, cw = Math.round(img.naturalWidth / s), ch = Math.round(img.naturalHeight / s);
+          const s = 1, cw = Math.round(img.naturalWidth / s), ch = Math.round(img.naturalHeight / s);
           const cv = document.createElement("canvas");
           cv.width = cw; cv.height = ch;
           const ctx = cv.getContext("2d");
