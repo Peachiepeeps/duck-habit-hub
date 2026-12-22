@@ -1699,7 +1699,7 @@ kiri: {
   };
   const PARENT_WELCOME = {
     parapara: { title: 'Welcome Home, Para-Para!', body: 'Para-Para can now join Momoko in her Home Hub! Choose him from your inventory to welcome him home!', src: 'assets/companions/Para-Para.png', bounds: [199,1588,434,1816], palette: { card: '#FDEEF5', border: '#D95370', text: '#A53E5C', frame: '#E8B8CB', button: '#D95370' } },
-    renji:    { title: 'Welcome Home, Renji!',     body: 'Renji can now join Momoko in her Home Hub! Choose him from your inventory to welcome him home!',     src: 'assets/companions/Renji.png',     bounds: [559,1559,712,1809], palette: { card: '#FFF3CB', border: '#E6C461', text: '#957832', frame: '#E6C461', button: '#E6C461' } }
+    renji:    { title: 'Welcome Home, Renji!',     body: 'Renji can now join Momoko in her Home Hub! Choose him from your inventory to welcome him home!',     src: 'assets/companions/Renji.png',     bounds: [559,1559,712,1809], palette: { card: '#FFF3CB', border: '#E6C461', text: '#957832', frame: '#E6C461', button: '#F5B800', buttonText: '#3B2A00' } }
   };
   const PARENT_INTRO_CHANCE = 0.05;
 
@@ -1830,7 +1830,7 @@ kiri: {
             body.textContent = info.body; body.style.cssText = `margin:0 0 10px;font-size:13px;line-height:1.35;color:${pal.text};`;
       const ok = document.createElement('button');
       ok.type = 'button'; ok.textContent = 'Okay!';
-            ok.style.cssText = `background:${pal.button};color:#fff;border:0;border-radius:999px;padding:7px 24px;font-weight:700;cursor:pointer;`;
+            ok.style.cssText = `background:${pal.button};color:${pal.buttonText || '#fff'};border:0;border-radius:999px;padding:7px 24px;font-weight:700;cursor:pointer;`;
       const sprite = trimmedSpriteCanvas(info.src, 120);
             sprite.style.cssText = `display:block;width:120px;height:120px;margin:0 auto;border-radius:20px;border:2px solid ${pal.frame};background:#FFFFFF;`;
       card.append(x, sprite, h, body, ok);
