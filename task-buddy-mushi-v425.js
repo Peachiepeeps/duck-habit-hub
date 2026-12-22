@@ -40,11 +40,13 @@
  function el(tag,cl,tx){const n=document.createElement(tag);if(cl)n.className=cl;if(tx!==undefined)n.textContent=tx;return n}
  function happiness(id){return Number(buddyProgress?.[id]?.happiness)||0}
  function eligible(){
-  if(active||done())return false;
+  if(active)return false;
+  const force=localStorage.getItem('duckieMushiScene_force')==='1';
+  if(!force&&done())return false;
   if(owner!=='shiyu'&&owner!=='yukine')return false;
   const other=owner==='shiyu'?'yukine':'shiyu';
-  if(roommates[owner]!==other)return false;
-  if(happiness('shiyu')<100||happiness('yukine')<100)return false;
+  if(!force&&roommates[owner]!==other)return false;
+  if(!force&&(happiness('shiyu')<100||happiness('yukine')<100))return false;
   if(typeof reacting!=='undefined'&&reacting)return false;
   if(typeof angelDemonGiftInProgress!=='undefined'&&angelDemonGiftInProgress)return false;
   const roomScreen=$('room-screen'),overlay=$('overlay');
@@ -80,7 +82,7 @@
   box.append(x,img,h,p,ok);back.append(box);document.body.append(back);
  }
  function play(){
-  active=true;
+  active=true;localStorage.removeItem('duckieMushiScene_force');
   const other=owner==='shiyu'?'yukine':'shiyu';
   const host=$('host-sprite'),guest=$('guest-sprite'),book=$('book');
   const stage=$('stage');

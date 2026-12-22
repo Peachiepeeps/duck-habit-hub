@@ -60,6 +60,7 @@
     const h3 = document.createElement("h4"); h3.textContent = "Tools"; panel.appendChild(h3);
     const tr = document.createElement("div"); tr.className = "row"; panel.appendChild(tr);
     add(tr, "Affection 49/50 taps (Para)", () => { C.unlock(save, "parapara"); C.get(save, "parapara").lifetimeTaps = 49; });
+    add(tr, "Replay Mushi scene (then open Shiyu's or Yukine's Buddy Room)", () => { localStorage.setItem("duckieMushiScene_force", "1"); });
     add(tr, "Reset companions", () => { delete save.companions; C.ensure(save); });
   }
 })();
