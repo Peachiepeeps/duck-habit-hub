@@ -291,7 +291,7 @@
       if (!r || !r.width) return null;
       return { x: (r.left + r.width / 2 - s.left) / s.width + 0.105, y: (r.bottom - s.top) / s.height - 0.01, z: 7, view: "main", parent: stage };
     }
-    return { x: 0.117, y: 0.54, z: 12, view: "main", parent: stage };
+    return { x: 0.117, y: 0.415, z: 12, view: "main", parent: stage };
   }
   function huntOn() {
     return (window.DuckieHuntForce || C.huntActive(save)) && save.selectedCharacter === "peep" && !window.DuckieCompanionScene && view.name === "closed";
