@@ -1862,9 +1862,26 @@ kiri: {
     return ids[Math.floor(Math.random() * ids.length)];
   }
 
+  // Test-only: ?parentTest=minako-first|minako-intro forces that scene once at the next Momoko encounter.
+  function takeParentTestScene(){
+    try {
+      const requested = new URLSearchParams(location.search).get('parentTest');
+      if (requested && requested.startsWith('minako') && !sessionStorage.getItem('duckieParentTestUsed:' + requested)) {
+        sessionStorage.setItem('duckieParentTestUsed:' + requested, '1');
+        return requested === 'minako' ? 'minako-first' : requested;
+      }
+    } catch (e) {}
+    return null;
+  }
+
   function maybeBeforeNextEncounter(continueFn){
     if (bypassNextRoll) { bypassNextRoll = false; return false; }
     if (open || !(isMiko() || activeCharacterId()==='annika' || activeCharacterId()==='shiyu' || activeCharacterId()==='momoko')) return false;
+
+    if (activeCharacterId()==='momoko') {
+      const forced = takeParentTestScene();
+      if (forced && PARENT_SCRIPTS.minako) return showScene(forced, continueFn);
+    }
 
     const data=load();
     const ids = eligibleScenes();
