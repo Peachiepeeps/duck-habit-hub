@@ -164,6 +164,7 @@
     const banners=document.getElementById("companionBanners");
     if(banners) box.after(banners);
   }
+  window.DuckieTrimSprite=trimmed;
   window.DuckieCompanionNotes={
     mushi:lines=>showNote({title:"Mushi's Bonus Rewards",lines,img:PALETTE.mushi.img}),
     mimoriReady:()=>showNote({title:"",lines:["Mimori's Emergency Regeneration is ready again!"],img:PALETTE.mimori.img}),

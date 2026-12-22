@@ -289,7 +289,9 @@
     if(!el){
       el=document.createElement("div");el.id="peepers-banner";
       el.style.cssText="display:flex;align-items:center;gap:8px;margin:4px 0;padding:4px 8px;border-radius:10px;background:#FFFAEC;border:1.5px solid #DFC5A0;color:#9C7746;font-weight:700;font-size:13px";
-      const im=document.createElement("img");im.src="assets/companions/Peeper.png";im.alt="";im.style.cssText="width:28px;height:28px;object-fit:contain;border-radius:8px";
+      const im=document.createElement("img");im.alt="";im.style.cssText="width:28px;height:28px;object-fit:contain;border-radius:8px";
+      if(window.DuckieTrimSprite) window.DuckieTrimSprite("assets/companions/Peeper.png","full",u=>{im.src=u;});
+      else im.src="assets/companions/Peeper.png";
       const tx=document.createElement("span");tx.className="peepers-banner-text";
       el.append(im,tx);
       const anchor=ui.battleMessage;

@@ -15,7 +15,7 @@ try{
   console.warn('Duckie Days push setup could not start in the service worker:',error);
 }
 
-const APP_CACHE='duck-habit-hub-app-v24-480';
+const APP_CACHE='duck-habit-hub-app-v24-481';
 const MEDIA_CACHE='duck-habit-hub-media-v24-424';
 const MAX_MEDIA_ENTRIES=400;
 let mediaWrites=0;
@@ -99,8 +99,8 @@ const APP_SHELL=[
  './bao-cafe/assets/Frappe-idle-1.png',
  './duck-quest/css/bao-cafe-v299.css?v=24-309',
  './duck-quest/css/fixes-v318.css?v=24.318',
- './duck-quest/css/companion-banners.css?v=24.480',
- './duck-quest/js/companion-banners.js?v=24.480',
+ './duck-quest/css/companion-banners.css?v=24.481',
+ './duck-quest/js/companion-banners.js?v=24.481',
  './duck-quest/css/character-roster-v411.css?v=24.421',
  './duck-quest/js/bao-cafe-v299.js?v=24.408',
  './duck-quest/js/lover-assist-v385.js?v=24.413',
