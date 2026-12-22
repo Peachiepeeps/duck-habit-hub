@@ -1265,16 +1265,42 @@ kiri: {
     return el;
   }
 
+  // Whole-pixel source scale shared by scene sprites and Momoko's battle sprite,
+  // so she is the same size in both.
+  function sceneSourcePixelScale(battlefield){
+    const referenceHeight = 96;
+    const referenceDisplayHeight = Math.max(120, battlefield.clientHeight * 0.76);
+    return Math.max(1, Math.round(referenceDisplayHeight / referenceHeight));
+  }
+
+  // Momoko's battle sprite uses the same pixel size as her scene sprite.
+  // Call with the battle composite container; other heroes keep their CSS sizing.
+  function sizeMomokoBattleSprite(wrap){
+    const battlefield = document.querySelector("#battlefield");
+    const img = wrap?.querySelector("img");
+    if (!battlefield || !img) return;
+    const apply = () => {
+      if (!img.naturalWidth || !img.naturalHeight) return;
+      const pixelScale = sceneSourcePixelScale(battlefield);
+      const w = `${Math.round(img.naturalWidth * pixelScale)}px`;
+      const h = `${Math.round(img.naturalHeight * pixelScale)}px`;
+      wrap.style.setProperty("width", w, "important");
+      wrap.style.setProperty("height", h, "important");
+      img.style.setProperty("width", w, "important");
+      img.style.setProperty("height", h, "important");
+    };
+    if (img.complete && img.naturalWidth) apply();
+    else img.addEventListener("load", apply, { once: true });
+  }
+  window.DuckieSizeMomokoBattleSprite = sizeMomokoBattleSprite;
+
   function sizeSceneSprite(img, sceneId, charId){
     const battlefield = document.querySelector("#battlefield");
     if (!img || !battlefield || !img.naturalWidth || !img.naturalHeight) return;
     // All battle portraits were drawn pixel-for-pixel against Miko's source
     // sprite. Scale one source pixel by the same amount for every character so
     // taller/shorter source canvases keep their intended height differences.
-    const referenceHeight = 96;
-    const referenceDisplayHeight = Math.max(120, battlefield.clientHeight * 0.76);
-    // Whole-pixel source scale keeps every source pixel the same size on screen.
-    const sourcePixelScale = Math.max(1, Math.round(referenceDisplayHeight / referenceHeight));
+    const sourcePixelScale = sceneSourcePixelScale(battlefield);
     const adjustment = sceneSpriteAdjustments(sceneId, charId);
     const scale = Number(adjustment?.scale) || 1;
     img.style.width = `${Math.round(img.naturalWidth * sourcePixelScale * scale)}px`;

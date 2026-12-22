@@ -4769,6 +4769,21 @@ function activeHeroVisual(){
   return activeCharacterId==="peep" ? ui.peepSprite : ui.battleHeroComposite;
 }
 
+function syncMomokoBattleSize(){
+  const wrap=ui.battleHeroComposite;
+  if(!wrap) return;
+  const img=wrap.querySelector("img");
+  if(activeCharacterId==="momoko" && window.DuckieSizeMomokoBattleSprite){
+    window.DuckieSizeMomokoBattleSprite(wrap);
+    return;
+  }
+  ["width","height"].forEach(prop=>{
+    wrap.style.removeProperty(prop);
+    img?.style.removeProperty(prop);
+  });
+}
+window.addEventListener("resize",()=>{ if(activeCharacterId==="momoko") syncMomokoBattleSize(); });
+
 function renderHeroVisuals(){
   const usesComposite=activeCharacterId!=="peep";
   const isMiko=activeCharacterId==="miko";
@@ -4804,6 +4819,7 @@ function renderHeroVisuals(){
     renderHeroComposite(ui.menuHeroComposite,idle);
     renderHeroComposite(ui.battleHeroComposite,idle);
     renderHeroComposite(ui.resultHeroComposite,idle);
+    syncMomokoBattleSize();
   }
   applyQuestIconBorder(ui.heroSpriteWrap, activeCharacterId);
 }
