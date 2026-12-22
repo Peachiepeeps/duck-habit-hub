@@ -1283,7 +1283,7 @@ kiri: {
   }
 
   // Scene sprites stand on Momoko's ground line, lifted so their feet clear the lighter-brown ground.
-  const SCENE_SPRITE_LIFT_PX = 33;
+  const SCENE_SPRITE_LIFT_PX = 22;
   function heroAlignedBottom(battlefield){
     if (!battlefield.clientHeight) return null;
     // Fall back to the scene's default 4% line when Momoko's battle sprite is not mounted (e.g. parent scenes).
@@ -1767,6 +1767,32 @@ kiri: {
     save(data);
   }
 
+  // Trims the transparent border from the full-size PNG, then draws the creature centred in a square canvas.
+  function trimmedSpriteCanvas(src, size){
+    const canvas = document.createElement('canvas');
+    canvas.width = size; canvas.height = size;
+    canvas.setAttribute('role', 'img');
+    const img = new Image();
+    img.onload = () => {
+      const w = img.naturalWidth, h = img.naturalHeight;
+      const k = Math.min(1, 480 / h), sw = Math.round(w * k), sh = Math.round(h * k);
+      const tmp = document.createElement('canvas');
+      tmp.width = sw; tmp.height = sh;
+      const t = tmp.getContext('2d');
+      t.drawImage(img, 0, 0, sw, sh);
+      const d = t.getImageData(0, 0, sw, sh).data;
+      let x0 = sw, y0 = sh, x1 = 0, y1 = 0;
+      for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) {
+        if (d[(y * sw + x) * 4 + 3] > 16) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      }
+      if (x1 < x0) return;
+      const cw = x1 - x0 + 1, ch = y1 - y0 + 1, k2 = size * 0.84 / Math.max(cw, ch);
+      canvas.getContext('2d').drawImage(tmp, x0, y0, cw, ch, (size - cw * k2) / 2, (size - ch * k2) / 2 + 0.06 * size, cw * k2, ch * k2);
+    };
+    img.src = src;
+    return canvas;
+  }
+
   function cropSpriteElement(src, bounds, height){
     const [x0, y0, x1, y1] = bounds;
     const scale = height / (y1 - y0);
@@ -1789,20 +1815,20 @@ kiri: {
       const card = document.createElement('div');
       card.setAttribute('role', 'dialog');
       card.setAttribute('aria-modal', 'true');
-      card.style.cssText = 'position:relative;box-sizing:border-box;width:min(86%,320px);max-height:92vh;overflow:auto;padding:18px 16px 14px;text-align:center;background:#E9E3FA;color:#4B3B7A;border:3px solid #8E7CC3;border-radius:18px;box-shadow:0 4px 14px rgba(0,0,0,.25);font-family:inherit;';
+      card.style.cssText = 'position:relative;box-sizing:border-box;width:min(86%,320px);max-height:92vh;overflow:auto;padding:18px 16px 14px;text-align:center;background:#FAD6E7;color:#A53E5C;border:3px solid #D95370;border-radius:18px;box-shadow:0 4px 14px rgba(0,0,0,.25);font-family:inherit;';
       const x = document.createElement('button');
       x.type = 'button'; x.setAttribute('aria-label', 'Close');
       x.textContent = '×';
-      x.style.cssText = 'position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:2px solid #8E7CC3;background:#fff;color:#4B3B7A;font-size:18px;line-height:1;padding:0;cursor:pointer;';
+      x.style.cssText = 'position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:2px solid #D95370;background:#fff;color:#A53E5C;font-size:18px;line-height:1;padding:0;cursor:pointer;';
       const h = document.createElement('h2');
-      h.textContent = info.title; h.style.cssText = 'margin:6px 0;font-size:19px;color:#4B3B7A;';
+      h.textContent = info.title; h.style.cssText = 'margin:6px 0;font-size:19px;color:#A53E5C;';
       const body = document.createElement('p');
-      body.textContent = info.body; body.style.cssText = 'margin:0 0 10px;font-size:13px;line-height:1.35;color:#4B3B7A;';
+      body.textContent = info.body; body.style.cssText = 'margin:0 0 10px;font-size:13px;line-height:1.35;color:#A53E5C;';
       const ok = document.createElement('button');
       ok.type = 'button'; ok.textContent = 'Okay!';
-      ok.style.cssText = 'background:#8E7CC3;color:#fff;border:0;border-radius:999px;padding:7px 24px;font-weight:700;cursor:pointer;';
-      const sprite = cropSpriteElement(info.src, info.bounds, 120);
-      sprite.style.cssText += 'border-radius:20px;border:2px solid #C9BEEB;background:#F5F2FD;margin:0 auto;';
+      ok.style.cssText = 'background:#D95370;color:#fff;border:0;border-radius:999px;padding:7px 24px;font-weight:700;cursor:pointer;';
+      const sprite = trimmedSpriteCanvas(info.src, 120);
+      sprite.style.cssText = 'display:block;width:120px;height:120px;margin:0 auto;border-radius:20px;border:2px solid #E8B8CB;background:#FFF1F6;';
       card.append(x, sprite, h, body, ok);
       overlay.append(card);
       document.body.append(overlay);
