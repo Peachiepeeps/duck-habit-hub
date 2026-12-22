@@ -295,5 +295,14 @@
     el.querySelector(".peepers-banner-text").textContent=bannerText(boost,st.value);
   }
 
+  // Mimic Encounter Boost (§5.1/5.2): additive probability points as fractions, 0 unless
+  // Peepers is active and Mimic is the selected boost for this cycle.
+  function mimicBonus(full){
+    if(currentBoost()!=="mimic") return 0;
+    const v=state().value/100;
+    return full?v:v/2;
+  }
+  window.DuckiePeepersMimic={half:()=>mimicBonus(false),full:()=>mimicBonus(true)};
+
   restorePending();
 })();

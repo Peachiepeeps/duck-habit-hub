@@ -251,7 +251,7 @@
   }
   function showGiftBox(){
     stopGiftAnimation();
-    const style=rollGiftStyle(), reward=rollGiftReward(style), mimic=Math.random()<0.25;
+    const style=rollGiftStyle(), reward=rollGiftReward(style), mimic=Math.random()<Math.min(1,0.25+(window.DuckiePeepersMimic?.full()||0));
     pendingChest={kind:"gift-box",giftStyle:style,giftReward:reward,revealGiftMimic:mimic,opened:false};
     clearGiftRewardVisual();
     ui.chestLayer.classList.remove("hidden","merchant-active-v197","luv-birdie-active-v262");ui.chestLayer.classList.add("gift-box-active-v262");

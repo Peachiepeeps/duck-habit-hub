@@ -9611,7 +9611,7 @@ setInterval(()=>{
     ui.commandGrid.classList.add('hidden');
     closeCommandWindow();
     const variant=mimicVariantById(styleId);
-    showChest({kind, revealMimic:Math.random()<variant.revealChance, mimicChestStyle:styleId});
+    showChest({kind, revealMimic:Math.random()<Math.min(1,variant.revealChance+((styleId==='lucky'||styleId==='healthy')?(window.DuckiePeepersMimic?.half()||0):0)), mimicChestStyle:styleId});
     setMessage(introText);
   }
 
