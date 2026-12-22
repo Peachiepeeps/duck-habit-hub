@@ -1246,8 +1246,6 @@ kiri: {
       if (charId === "shiyu") return { scale: 1, bottom: "11%" };
       if (charId === "yukine") return { scale: 1.08, bottom: "11%" };
     }
-    // Minako's figure is drawn smaller inside her 71x96 canvas than Momoko's, so she reads squished beside her.
-    if (charId === "minako") return { scale: 1.12 };
     return { scale: 1 };
   }
 
@@ -1284,7 +1282,7 @@ kiri: {
   }
 
   // Scene sprites stand on Momoko's ground line, lifted so their feet clear the lighter-brown ground.
-  const SCENE_SPRITE_LIFT_PX = 26;
+  const SCENE_SPRITE_LIFT_PX = 56;
   function heroAlignedBottom(battlefield){
     const hero = battlefield.querySelector(".peep-combatant .battle-hero-composite");
     if (!hero || !battlefield.clientHeight) return null;
