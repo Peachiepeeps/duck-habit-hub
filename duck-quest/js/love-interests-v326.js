@@ -1283,7 +1283,7 @@ kiri: {
   }
 
   // Scene sprites stand on Momoko's ground line, lifted so their feet clear the lighter-brown ground.
-  const SCENE_SPRITE_LIFT_PX = 86;
+  const SCENE_SPRITE_LIFT_PX = 56;
   function heroAlignedBottom(battlefield){
     if (!battlefield.clientHeight) return null;
     // Fall back to the scene's default 4% line when Momoko's battle sprite is not mounted (e.g. parent scenes).
@@ -1483,8 +1483,8 @@ kiri: {
         message.textContent = clean;
       } else {
         const name = document.createElement("strong");
-        name.textContent = `${step.speaker}: `;
-        message.append(name, document.createTextNode(clean));
+        name.textContent = `${step.speaker}:`;
+        message.append(name, document.createTextNode(` ${clean}`));
       }
       actions.innerHTML = "";
       const row = document.createElement("div");
