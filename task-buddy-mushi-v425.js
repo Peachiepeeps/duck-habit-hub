@@ -133,7 +133,7 @@
 .mushi-next{position:absolute;right:8px;bottom:8px;background:#aa68af;color:#fff;border:0;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;line-height:1.3}
 .mushi-welcome-back{position:fixed;inset:0;z-index:500;display:flex;align-items:center;justify-content:center}
 .mushi-welcome{position:relative;width:min(86%,320px);background:#FAD6E7;border:3px solid #D95370;border-radius:18px;color:#A53E5C;text-align:center;padding:18px 16px 14px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-.mushi-welcome canvas{width:120px;height:120px;display:block;margin:0 auto;border-radius:20px;border:2px solid #E8B8CB;background:#fff}
+.mushi-welcome canvas{width:120px;height:120px;display:block;margin:0 auto;border-radius:20px;border:2px solid #E8B8CB;background:#FFF1F6}
 .mushi-welcome h2{margin:6px 0;font-size:19px}
 .mushi-welcome p{margin:0 0 10px;font-size:13px;line-height:1.35}
 .mushi-x{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:2px solid #D95370;background:#fff;color:#A53E5C;font-size:18px;line-height:1;padding:0}
