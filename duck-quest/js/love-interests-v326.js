@@ -1246,6 +1246,8 @@ kiri: {
       if (charId === "shiyu") return { scale: 1, bottom: "11%" };
       if (charId === "yukine") return { scale: 1.08, bottom: "11%" };
     }
+    // Minako's figure is drawn smaller inside her 71x96 canvas than Momoko's, so she reads squished beside her.
+    if (charId === "minako") return { scale: 1.12 };
     return { scale: 1 };
   }
 
@@ -1281,13 +1283,14 @@ kiri: {
     img.style.bottom = adjustment?.bottom || heroAlignedBottom(battlefield) || "4%";
   }
 
-  // Scene sprites share Momoko's ground line: use the same computed bottom as her battle composite.
+  // Scene sprites stand on Momoko's ground line, lifted so their feet clear the lighter-brown ground.
+  const SCENE_SPRITE_LIFT_PX = 26;
   function heroAlignedBottom(battlefield){
     const hero = battlefield.querySelector(".peep-combatant .battle-hero-composite");
     if (!hero || !battlefield.clientHeight) return null;
     const bottomPx = parseFloat(getComputedStyle(hero).bottom);
     if (!Number.isFinite(bottomPx)) return null;
-    return `${Math.max(0, (bottomPx / battlefield.clientHeight) * 100).toFixed(2)}%`;
+    return `${Math.max(0, ((bottomPx + SCENE_SPRITE_LIFT_PX) / battlefield.clientHeight) * 100).toFixed(2)}%`;
   }
 
   function setSceneSpriteSource(img, src, sceneId, charId){
@@ -1778,27 +1781,28 @@ kiri: {
     state.rightPose = defaultScenePose(scene.rightId);
     updateSceneSprites(state);
     setTimeout(() => {
+      // Same layout as Mushi's welcome card (task-buddy-mushi-v425.js); Para's colours stay Para-themed.
       const overlay = document.createElement('div');
       overlay.className = 'companion-welcome-overlay';
-      overlay.style.cssText = 'position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.35);';
+      overlay.style.cssText = 'position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;';
       const card = document.createElement('div');
       card.setAttribute('role', 'dialog');
       card.setAttribute('aria-modal', 'true');
-      card.style.cssText = 'position:relative;box-sizing:border-box;width:min(92vw,360px);max-height:92vh;overflow:auto;padding:22px 18px 18px;text-align:center;background:#FAD6E7;color:#A53E5C;border:4px solid #D95370;border-radius:12px;font-family:inherit;';
+      card.style.cssText = 'position:relative;box-sizing:border-box;width:min(86%,320px);max-height:92vh;overflow:auto;padding:18px 16px 14px;text-align:center;background:#E9E3FA;color:#4B3B7A;border:3px solid #8E7CC3;border-radius:18px;box-shadow:0 4px 14px rgba(0,0,0,.25);font-family:inherit;';
       const x = document.createElement('button');
       x.type = 'button'; x.setAttribute('aria-label', 'Close');
       x.textContent = '×';
-      x.style.cssText = 'position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:3px solid #D95370;background:#fff;color:#A53E5C;font-size:20px;line-height:1;cursor:pointer;';
-      const h = document.createElement('h3');
-      h.textContent = info.title; h.style.cssText = 'margin:0 28px 12px;color:#A53E5C;';
+      x.style.cssText = 'position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:2px solid #8E7CC3;background:#fff;color:#4B3B7A;font-size:18px;line-height:1;padding:0;cursor:pointer;';
+      const h = document.createElement('h2');
+      h.textContent = info.title; h.style.cssText = 'margin:6px 0;font-size:19px;color:#4B3B7A;';
       const body = document.createElement('p');
-      body.textContent = info.body; body.style.cssText = 'margin:12px 0 16px;color:#A53E5C;';
+      body.textContent = info.body; body.style.cssText = 'margin:0 0 10px;font-size:13px;line-height:1.35;color:#4B3B7A;';
       const ok = document.createElement('button');
-      ok.type = 'button'; ok.className = 'pixel-button primary'; ok.textContent = 'Okay!';
-      const wrap = document.createElement('div');
-      wrap.style.cssText = 'display:flex;justify-content:center;';
-      wrap.append(ok);
-      card.append(x, h, cropSpriteElement(info.src, info.bounds, 150), body, wrap);
+      ok.type = 'button'; ok.textContent = 'Okay!';
+      ok.style.cssText = 'background:#8E7CC3;color:#fff;border:0;border-radius:999px;padding:7px 24px;font-weight:700;cursor:pointer;';
+      const sprite = cropSpriteElement(info.src, info.bounds, 120);
+      sprite.style.cssText += 'border-radius:20px;border:2px solid #C9BEEB;background:#F5F2FD;margin:0 auto;';
+      card.append(x, sprite, h, body, ok);
       overlay.append(card);
       document.body.append(overlay);
       let done = false;
