@@ -1770,24 +1770,27 @@ kiri: {
   // Trims the transparent border from the full-size PNG, then draws the creature centred in a square canvas.
   function trimmedSpriteCanvas(src, size){
     const canvas = document.createElement('canvas');
-    canvas.width = size; canvas.height = size;
+    const px = size * 2;
+    canvas.width = px; canvas.height = px;
     canvas.setAttribute('role', 'img');
     const img = new Image();
     img.onload = () => {
       const w = img.naturalWidth, h = img.naturalHeight;
-      const k = Math.min(1, 480 / h), sw = Math.round(w * k), sh = Math.round(h * k);
-      const tmp = document.createElement('canvas');
-      tmp.width = sw; tmp.height = sh;
-      const t = tmp.getContext('2d');
-      t.drawImage(img, 0, 0, sw, sh);
-      const d = t.getImageData(0, 0, sw, sh).data;
-      let x0 = sw, y0 = sh, x1 = 0, y1 = 0;
-      for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) {
-        if (d[(y * sw + x) * 4 + 3] > 16) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      const src2 = document.createElement('canvas');
+      src2.width = w; src2.height = h;
+      const s = src2.getContext('2d', { willReadFrequently: true });
+      s.drawImage(img, 0, 0);
+      const d = s.getImageData(0, 0, w, h).data;
+      let x0 = w, y0 = h, x1 = 0, y1 = 0;
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        if (d[(y * w + x) * 4 + 3] > 16) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
       }
       if (x1 < x0) return;
-      const cw = x1 - x0 + 1, ch = y1 - y0 + 1, k2 = size * 0.84 / Math.max(cw, ch);
-      canvas.getContext('2d').drawImage(tmp, x0, y0, cw, ch, (size - cw * k2) / 2, (size - ch * k2) / 2 + 0.06 * size, cw * k2, ch * k2);
+      const cw = x1 - x0 + 1, ch = y1 - y0 + 1, k = px * 0.84 / Math.max(cw, ch);
+      const c = canvas.getContext('2d');
+      c.imageSmoothingEnabled = true;
+      c.imageSmoothingQuality = 'high';
+      c.drawImage(src2, x0, y0, cw, ch, (px - cw * k) / 2, (px - ch * k) / 2 + 0.06 * px, cw * k, ch * k);
     };
     img.src = src;
     return canvas;
