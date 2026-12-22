@@ -1831,7 +1831,7 @@ kiri: {
       ok.type = 'button'; ok.textContent = 'Okay!';
       ok.style.cssText = 'background:#D95370;color:#fff;border:0;border-radius:999px;padding:7px 24px;font-weight:700;cursor:pointer;';
       const sprite = trimmedSpriteCanvas(info.src, 120);
-      sprite.style.cssText = 'display:block;width:120px;height:120px;margin:0 auto;border-radius:20px;border:2px solid #E8B8CB;background:#FFF1F6;';
+      sprite.style.cssText = 'display:block;width:120px;height:120px;margin:0 auto;border-radius:20px;border:2px solid #E8B8CB;background:#FFFFFF;';
       card.append(x, sprite, h, body, ok);
       overlay.append(card);
       document.body.append(overlay);

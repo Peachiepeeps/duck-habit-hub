@@ -107,7 +107,11 @@
   -webkit-text-stroke:0;
 }
 #battleScreen .battle-ui.love-interest-dialogue-active .battle-message{
-  min-height:68px!important;
+  box-sizing:border-box!important;
+  height:124px!important;
+  min-height:124px!important;
+  max-height:124px!important;
+  overflow:auto;
   padding:12px 14px!important;
   padding-right:14px!important;
   font-size:1rem!important;
@@ -159,7 +163,9 @@
     gap:8px!important;
   }
   #battleScreen .battle-ui.love-interest-dialogue-active .battle-message{
-    min-height:64px!important;
+    height:140px!important;
+    min-height:140px!important;
+    max-height:140px!important;
     padding:10px 11px!important;
     padding-right:11px!important;
     font-size:.88rem!important;
