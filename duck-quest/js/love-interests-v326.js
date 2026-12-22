@@ -1818,7 +1818,7 @@ kiri: {
       const card = document.createElement('div');
       card.setAttribute('role', 'dialog');
       card.setAttribute('aria-modal', 'true');
-      card.style.cssText = 'position:relative;box-sizing:border-box;width:min(86%,320px);max-height:92vh;overflow:auto;padding:18px 16px 14px;text-align:center;background:#FAD6E7;color:#A53E5C;border:3px solid #D95370;border-radius:18px;box-shadow:0 4px 14px rgba(0,0,0,.25);font-family:inherit;';
+      card.style.cssText = 'position:relative;box-sizing:border-box;width:min(86%,320px);max-height:92vh;overflow:auto;padding:18px 16px 14px;text-align:center;background:#FDEEF5;color:#A53E5C;border:3px solid #D95370;border-radius:18px;box-shadow:0 4px 14px rgba(0,0,0,.25);font-family:inherit;';
       const x = document.createElement('button');
       x.type = 'button'; x.setAttribute('aria-label', 'Close');
       x.textContent = '×';
