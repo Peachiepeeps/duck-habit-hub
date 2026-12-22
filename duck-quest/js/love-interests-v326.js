@@ -1862,14 +1862,11 @@ kiri: {
     return ids[Math.floor(Math.random() * ids.length)];
   }
 
-  // Test-only: ?parentTest=minako-first|minako-intro forces that scene once at the next Momoko encounter.
+  // Test-only: ?parentTest=minako-first|minako-intro forces that scene at every Momoko encounter while the param is in the URL. Remove before release.
   function takeParentTestScene(){
     try {
       const requested = new URLSearchParams(location.search).get('parentTest');
-      if (requested && requested.startsWith('minako') && !sessionStorage.getItem('duckieParentTestUsed:' + requested)) {
-        sessionStorage.setItem('duckieParentTestUsed:' + requested, '1');
-        return requested === 'minako' ? 'minako-first' : requested;
-      }
+      if (requested && requested.startsWith('minako')) return requested === 'minako' ? 'minako-first' : requested;
     } catch (e) {}
     return null;
   }
