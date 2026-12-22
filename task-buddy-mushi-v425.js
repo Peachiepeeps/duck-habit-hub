@@ -72,7 +72,8 @@
    const d=t.getImageData(0,0,sw,sh).data;let x0=sw,y0=sh,x1=0,y1=0;
    for(let y=0;y<sh;y++)for(let x=0;x<sw;x++)if(d[(y*sw+x)*4+3]>16){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
    if(x1<x0)return;
-   const cw=x1-x0+1,ch=y1-y0+1;img.width=cw;img.height=ch;img.getContext('2d').drawImage(tmp,x0,y0,cw,ch,0,0,cw,ch);
+   const cw=x1-x0+1,ch=y1-y0+1,S=240,k2=S*0.84/Math.max(cw,ch);img.width=S;img.height=S;
+   img.getContext('2d').drawImage(tmp,x0,y0,cw,ch,(S-cw*k2)/2,(S-ch*k2)/2+0.06*S,cw*k2,ch*k2);
   };src.src='assets/companions/Mushi.png';
   const h=el('h2',null,'Welcome Home, Mushi!');
   const p=el('p',null,'Mushi can now join Shiyu in her Home Hub! Choose her from your inventory to welcome her home!');
@@ -132,7 +133,7 @@
 .mushi-next{position:absolute;right:8px;bottom:8px;background:#aa68af;color:#fff;border:0;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;line-height:1.3}
 .mushi-welcome-back{position:fixed;inset:0;z-index:500;display:flex;align-items:center;justify-content:center}
 .mushi-welcome{position:relative;width:min(86%,320px);background:#FAD6E7;border:3px solid #D95370;border-radius:18px;color:#A53E5C;text-align:center;padding:18px 16px 14px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-.mushi-welcome canvas{height:110px;width:auto;max-width:80%;display:block;margin:0 auto}
+.mushi-welcome canvas{width:120px;height:120px;display:block;margin:0 auto;border-radius:20px;border:2px solid #E8B8CB;background:#fff}
 .mushi-welcome h2{margin:6px 0;font-size:19px}
 .mushi-welcome p{margin:0 0 10px;font-size:13px;line-height:1.35}
 .mushi-x{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:2px solid #D95370;background:#fff;color:#A53E5C;font-size:18px;line-height:1;padding:0}
