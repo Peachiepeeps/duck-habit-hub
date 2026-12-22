@@ -213,7 +213,7 @@
     const s = stage.getBoundingClientRect();
     if (!room || !s.height) return;
     const r = room.getBoundingClientRect(), pawH = paw.offsetHeight || s.width * 0.095;
-    let top = r.top + r.height * 0.755 - s.top;
+    let top = r.top + r.height * 0.785 - s.top;
     const shelf = document.querySelector("#taskShelfButton");
     if (shelf && shelf.offsetParent) top = Math.min(top, shelf.getBoundingClientRect().top - s.top - pawH - 4);
     paw.style.top = Math.round(top) + "px";
