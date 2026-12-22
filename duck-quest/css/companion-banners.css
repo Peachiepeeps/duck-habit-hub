@@ -3,7 +3,7 @@
 .cb-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:3px 0}
 .cb-card{box-sizing:border-box;display:flex;align-items:flex-start;gap:6px;padding:3px 5px;border:1.5px solid;border-radius:9px;min-width:0}
 .cb-card.cb-odd{grid-column:1 / -1;justify-self:center;width:calc(50% - 1.5px)}
-.cb-portrait{box-sizing:border-box;width:40px;height:40px;padding:2px;object-fit:contain;background:#FFFFFF;border:1.5px solid #222;border-radius:6px;flex:none}
+.cb-portrait{box-sizing:border-box;width:32px;height:32px;padding:1px;object-fit:contain;background:#FFFFFF;border:1.5px solid #222;border-radius:6px;flex:none}
 .cb-lines{display:flex;flex-direction:column;min-width:0;flex:1}
 .cb-lines span{white-space:nowrap;overflow:hidden;text-overflow:clip}
 .cb-lines i{display:block;height:1px;margin:1px 0}

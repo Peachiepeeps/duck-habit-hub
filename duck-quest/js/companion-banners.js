@@ -47,11 +47,19 @@
         for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++)if(d[(y*w+xx)*4+3]>16){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(y<y0)y0=y;if(y>y1)y1=y;}
         if(x1<0) return;
         const bw=x1-x0+1,bh=y1-y0+1;
-        // Icons keep the whole creature, padded onto a square so every portrait shares one shape.
+        // Icons show head and upper body filling a square, so every portrait shares one shape.
         const o=document.createElement("canvas");
         if(part==="icon"){
-          const s=Math.max(bw,bh);o.width=s;o.height=s;
-          o.getContext("2d").drawImage(im,x0,y0,bw,bh,Math.round((s-bw)/2),Math.round((s-bh)/2),bw,bh);
+          const ch=Math.ceil(bh*0.62);
+          if(bw>ch){
+            // Wide, low sprites (sleeping Nemu) keep the whole creature centered in the square.
+            const s=Math.max(bw,bh);o.width=s;o.height=s;
+            o.getContext("2d").drawImage(im,x0,y0,bw,bh,Math.round((s-bw)/2),Math.round((s-bh)/2),bw,bh);
+          }else{
+            const s=Math.min(bw,ch),sx=x0+Math.round((bw-s)/2);
+            o.width=s;o.height=s;
+            o.getContext("2d").drawImage(im,sx,y0,s,s,0,0,s,s);
+          }
         }else{
           o.width=bw;o.height=bh;o.getContext("2d").drawImage(im,x0,y0,bw,bh,0,0,bw,bh);
         }
