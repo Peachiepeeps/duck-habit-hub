@@ -1285,10 +1285,11 @@ kiri: {
   // Scene sprites stand on Momoko's ground line, lifted so their feet clear the lighter-brown ground.
   const SCENE_SPRITE_LIFT_PX = 86;
   function heroAlignedBottom(battlefield){
+    if (!battlefield.clientHeight) return null;
+    // Fall back to the scene's default 4% line when Momoko's battle sprite is not mounted (e.g. parent scenes).
     const hero = battlefield.querySelector(".peep-combatant .battle-hero-composite");
-    if (!hero || !battlefield.clientHeight) return null;
-    const bottomPx = parseFloat(getComputedStyle(hero).bottom);
-    if (!Number.isFinite(bottomPx)) return null;
+    const heroBottom = hero ? parseFloat(getComputedStyle(hero).bottom) : NaN;
+    const bottomPx = Number.isFinite(heroBottom) ? heroBottom : battlefield.clientHeight * 0.04;
     // Whole pixels avoid sub-pixel placement, which resamples the sprite and blurs it.
     return `${Math.max(0, Math.round(bottomPx + SCENE_SPRITE_LIFT_PX))}px`;
   }
