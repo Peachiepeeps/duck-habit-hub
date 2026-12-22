@@ -136,6 +136,9 @@
   .cmp-note{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:330;width:80%;background:#FFE9F1;border:1px solid #F0C4D6;color:#8A4A63;border-radius:14px;padding:8px 10px;font-size:12px;text-align:center}
   .cmp-pop{text-align:center;font-size:15px;margin:8px 0}
   .cmp-pop canvas{width:42%;aspect-ratio:1;border-radius:18px;background:#fff;border:2px solid #E8B8CB}
+  #cmpBubble{position:absolute;z-index:91;right:3%;max-width:42%;padding:8px 12px;border-radius:16px;background:#fff;border:2px solid #E8B8CB;color:#8A4A63;font-weight:800;font-size:13px;line-height:1.2;cursor:pointer;display:none;box-shadow:0 2px 0 #F0C4D6;font-family:inherit}
+  #cmpBubble.on{display:block}
+  #cmpBubble::after{content:"";position:absolute;right:18px;bottom:-9px;width:14px;height:14px;background:#fff;border-right:2px solid #E8B8CB;border-bottom:2px solid #E8B8CB;transform:rotate(45deg)}
   `;
   document.head.appendChild(style);
 
@@ -144,7 +147,10 @@
   const sprites = {};
 
   function spriteVisible(id) {
-    return rec(id).unlocked && placed(id) && owner(id) === save.selectedCharacter && currentRoomView === "main";
+    if (!(owner(id) === save.selectedCharacter && currentRoomView === "main")) return false;
+    const sc = window.DuckieCompanionScene;
+    if (sc && sc.show === id) return true;
+    return rec(id).unlocked && placed(id);
   }
 
   // The owner's canvas has ~6% transparent padding under the shoes, so the
@@ -205,11 +211,69 @@
   paw.setAttribute("aria-label", "Companions");
   stage.appendChild(paw);
   const overlay = el("div"); overlay.id = "cmpOverlay"; stage.appendChild(overlay);
+  const bubble = el("button"); bubble.id = "cmpBubble"; bubble.type = "button"; stage.appendChild(bubble);
+
+  // ---- sibling reunions (§3.2 / §3.4) -----------------------------------------
+  const REUNION = {
+    parapara: { sib: "nemunemu", intro: "Para Para called over his sister to come meet you!", bubble: "Can I come in?", welcome: "Nemu has joined your home! Would you like her to go take a nap, or stay here?" },
+    renji:    { sib: "mimori",   intro: "Someone has come looking for Renji!",                 bubble: "Can I visit?",   welcome: "Mimori has joined your home! Would you like her to go take a nap, or stay here?" }
+  };
+  function startReunion(from) {
+    const cfg = REUNION[from];
+    if (!cfg || window.DuckieCompanionScene || rec(cfg.sib).unlocked) return;
+    if (!rec(from).flags.siblingReunionPending || owner(from) !== save.selectedCharacter || currentRoomView !== "main") return;
+    window.DuckieCompanionScene = { from, sib: cfg.sib, step: "intro", show: null };
+    open({ name: "reunion-intro", from });
+  }
+  function checkReunions() { Object.keys(REUNION).forEach(startReunion); }
+  window.addEventListener("duckie:companion-sibling-ready", ev => setTimeout(() => startReunion(ev.detail.from), 0));
+  bubble.addEventListener("click", ev => {
+    ev.stopPropagation();
+    const sc = window.DuckieCompanionScene;
+    if (!sc || sc.step !== "bubble") return;
+    sc.step = "welcome"; sc.show = sc.sib;
+    syncSprites(); syncPaw();
+    setTimeout(() => open({ name: "reunion-welcome", from: sc.from }), 700);
+  });
+  function finishReunion(from, nap) {
+    C.completeSiblingReunion(save, from, nap);
+    persist();
+    window.DuckieCompanionScene = null;
+    closeAll();
+    syncSprites(); syncPaw();
+  }
+  function renderReunionIntro(from) {
+    const card = el("div", "cmp-card");
+    card.appendChild(el("div", "cmp-pop", REUNION[from].intro));
+    const ok = el("button", "cmp-btn", "Okay!"); ok.type = "button";
+    ok.addEventListener("click", () => {
+      const sc = window.DuckieCompanionScene; if (!sc) return;
+      sc.step = "bubble"; bubble.textContent = REUNION[from].bubble;
+      closeAll();
+    });
+    card.appendChild(ok);
+    return card;
+  }
+  function renderReunionWelcome(from) {
+    const cfg = REUNION[from], card = el("div", "cmp-card");
+    card.appendChild(el("div", "cmp-pop")).appendChild(portrait(cfg.sib, ""));
+    card.appendChild(el("div", "cmp-pop", cfg.welcome));
+    const row = el("div", "cmp-row");
+    const nap = el("button", "cmp-btn alt", "Take a Nap"), stay = el("button", "cmp-btn", "Stay Here");
+    nap.type = stay.type = "button";
+    nap.addEventListener("click", () => finishReunion(from, true));
+    stay.addEventListener("click", () => finishReunion(from, false));
+    row.append(nap, stay);
+    card.appendChild(row);
+    return card;
+  }
 
   function syncPaw() {
     const interactive = typeof isHomeRoomInteractive === "function" ? isHomeRoomInteractive() : currentRoomView === "main";
     paw.classList.toggle("on", owned().length > 0 && (interactive || overlay.classList.contains("on")) && !window.DuckieCompanionScene);
     placePaw();
+    bubble.classList.toggle("on", !!(window.DuckieCompanionScene && window.DuckieCompanionScene.step === "bubble"));
+    bubble.style.top = (parseFloat(paw.style.top) || 0) - bubble.offsetHeight + paw.offsetHeight * 0.4 + "px";
   }
 
   // Sits just under the mirror art (which is anchored to the room image, not the
@@ -418,13 +482,15 @@
     else if (view.name === "qty") card = renderQty(view);
     else if (view.name === "place") card = confirmCard(view.id, `Would you like ${INFO[view.id].name} to join your Home Hub?`, "Yes!", "Cancel", () => doPlacement(view.id, "placed"), "profile");
     else if (view.name === "remove") card = confirmCard(view.id, `Would you like ${INFO[view.id].name} to go take a nap?`, "Take a Nap", "Stay Here", () => doPlacement(view.id, "inventory"), "profile");
+    else if (view.name === "reunion-intro") card = renderReunionIntro(view.from);
+    else if (view.name === "reunion-welcome") card = renderReunionWelcome(view.from);
     overlay.appendChild(card);
   }
 
   paw.addEventListener("click", ev => { ev.stopPropagation(); if (owned().length) open({ name: "menu" }); });
-  overlay.addEventListener("click", ev => { if (ev.target === overlay) closeAll(); });
+  overlay.addEventListener("click", ev => { if (ev.target === overlay && !view.name.startsWith("reunion")) closeAll(); });
 
-  setInterval(() => { syncSprites(); syncPaw(); if (view.name !== "closed" && !owned().length) closeAll(); }, 400);
+  setInterval(() => { checkReunions(); syncSprites(); syncPaw(); if (view.name !== "closed" && !view.name.startsWith("reunion") && !owned().length) closeAll(); }, 400);
   syncSprites(); syncPaw();
 
   window.DuckieCompanionHome = { open: () => open({ name: "menu" }), sync: () => { syncSprites(); syncPaw(); }, PREFS };
