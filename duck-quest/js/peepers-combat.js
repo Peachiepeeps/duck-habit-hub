@@ -1,8 +1,7 @@
 /* Duckie Days Update 1 — Peepers' Lucky Boost for Peep (04-Combat.md §10).
    Implemented here: selection lifecycle, Attack / Defense / Max HP / Dodge /
    Regeneration / EXP / Coin boosts, the 1% SUPER Lucky Jackpot with a persisted
-   celebration, and the battle banner. Crit, Shiny and Mimic hooks are wired; Loot and Rare
-   are selected and shown but their probability hooks are not wired yet. */
+   celebration, and the battle banner.    Crit, Shiny, Mimic, Loot and Rare hooks are wired. */
 (function(){
   "use strict";
   const A=window.DuckieCompanionAbilities;
@@ -35,6 +34,7 @@
 
   // Selects once per boss cycle while Peepers is active; the saved selection
   // survives refresh and removal inside the same cycle.
+  let planPick=null,pendingPick=null;
   function currentBoost(){
     const s=state();
     const fx=runFx();
@@ -42,7 +42,10 @@
     const sel=s.rec.flags.selection;
     if(sel&&sel.runId===fx.runId&&sel.cycle===fx.cycle) return sel.boost;
     const history=Array.isArray(s.rec.flags.history)?s.rec.flags.history:[];
-    const boost=A.selectBoost(s.affection,history,Math.random);
+    // A fresh run adopts the boost already used to generate its encounter plan.
+    const adopt=pendingPick&&fx.cycle===0&&fx.victories===0?pendingPick.boost:null;
+    pendingPick=null;
+    const boost=adopt||A.selectBoost(s.affection,history,Math.random);
     s.rec.flags.history=[...history,boost].slice(-8);
     s.rec.flags.selection={boost,runId:fx.runId,cycle:fx.cycle};
     scaleMaxHp();
@@ -319,6 +322,75 @@
     currentShinyRate=function(){
       const r=oldShiny.apply(this,arguments);
       return currentBoost()==="shiny"?Math.min(1,r+state().value/100):r;
+    };
+  }
+
+  // Rare Encounter Boost (§5.3): conversion happens while encounters are generated.
+  // Stage plans are built before the run exists, so the boost is preselected there and
+  // adopted by the new run's first currentBoost() call.
+  const ANGEL_AREAS=["meadow","ocean","candy","cloud","city","spooky"];
+  const planArea=()=>typeof selectedArea==="string"?selectedArea:"";
+  function planExtraArea(area){
+    const x=window.DuckieExtraContentV359;
+    return !!(x&&Array.isArray(x.ids)&&x.ids.find(k=>x.specs?.[k]?.area===area));
+  }
+  function overwriteChance(area){
+    const q1=["meadow","candy","city"].includes(area)?.38:0;
+    const q2=planExtraArea(area)?.40:0;
+    return 1-(1-q1)*(1-q2);
+  }
+  function rareValue(){
+    if(planPick) return planPick.boost==="rare"?state().value:0;
+    return currentBoost()==="rare"?state().value:0;
+  }
+  if(typeof makeEncounterPlan==="function"){
+    const oldPlan=makeEncounterPlan;
+    makeEncounterPlan=function(){
+      const s=state();
+      planPick=null;
+      if(s.active){
+        const history=Array.isArray(s.rec.flags.history)?s.rec.flags.history:[];
+        planPick={boost:A.selectBoost(s.affection,history,Math.random)};
+      }
+      try{return oldPlan.apply(this,arguments);}
+      finally{pendingPick=planPick;planPick=null;}
+    };
+  }
+  if(typeof makeStageEncounter==="function"){
+    const oldStage=makeStageEncounter;
+    makeStageEncounter=function(){
+      const v=rareValue();
+      const G=window.DuckieGimmickRare;
+      const cd=G?G.cooldown():0;
+      const result=oldStage.apply(this,arguments);
+      if(!(v>0)||!result||result.type!=="enemy"||result.enemyId==="porcupin"||result.enemyId==="plushbun") return result;
+      const area=planArea();
+      const wonder=window.DUCKIE_ENCOUNTER_FIXES_V289?.wonderRate?.()||.04;
+      const conv=A.stageRareConversion({
+        p:.07,
+        a:activeCharacterId==="angel"&&ANGEL_AREAS.includes(area)?.05:0,
+        gb:.05,m:1/50,
+        g:G&&cd===0&&G.hasEligible()?G.rate():0,
+        b:Math.max(0,wonder-.04),s:.06,q:overwriteChance(area),v
+      });
+      const roll=Math.random();
+      if(roll<conv.porcupin){if(G)G.setCooldown(cd);return {type:"enemy",enemyId:"porcupin"};}
+      if(roll<conv.porcupin+conv.plushbun){if(G)G.setCooldown(cd);return {type:"enemy",enemyId:"plushbun"};}
+      if(roll<conv.porcupin+conv.plushbun+conv.gimmick&&G){const g=G.roll();if(g)return g;}
+      return result;
+    };
+  }
+  // Endless: Porcupin is the only rare outcome; 35 equal-weight entries in the endless pool.
+  if(typeof buildEncounterFromPool==="function"){
+    const oldBuild=buildEncounterFromPool;
+    buildEncounterFromPool=function(pool,mode){
+      const result=oldBuild.apply(this,arguments);
+      if(mode!=="endless"||!result||result.type!=="enemy"||result.enemyId==="porcupin") return result;
+      const v=currentBoost()==="rare"?state().value:0;
+      if(!(v>0)) return result;
+      const M=(1-1/50)*.67,r=M/35,o=M*34/35;
+      const delta=Math.min(v/100,o,1-r);
+      return Math.random()<delta/o?{type:"enemy",enemyId:"porcupin"}:result;
     };
   }
 

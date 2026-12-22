@@ -15,7 +15,7 @@ try{
   console.warn('Duckie Days push setup could not start in the service worker:',error);
 }
 
-const APP_CACHE='duck-habit-hub-app-v24-430';
+const APP_CACHE='duck-habit-hub-app-v24-431';
 const MEDIA_CACHE='duck-habit-hub-media-v24-424';
 const MAX_MEDIA_ENTRIES=400;
 let mediaWrites=0;
@@ -220,7 +220,7 @@ const APP_SHELL=[
  './duck-quest/js/quest-v265.js?v=24.408',
  './duck-quest/js/quest-v269.js?v=24-269',
  './duck-quest/js/quest-v270.js?v=24-284',
- './duck-quest/js/gimmick-encounters-v288.js?v=24.426',
+ './duck-quest/js/gimmick-encounters-v288.js?v=24.429',
  './duck-quest/js/sock-gremlin-v297.js?v=24.359',
  './duck-quest/js/special-catch-v298.js?v=24-298',
  './duck-quest/js/ufono-v298.js?v=24.356',

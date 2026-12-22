@@ -106,3 +106,27 @@ test("Rotten Egg branch and shared Rare budget", () => {
   assert.strictEqual(A.applyRareBudget({ rare: [0], ordinary: [0.5] }, 20).delta, 0);
   assert.strictEqual(A.applyRareBudget({ rare: [0.1], ordinary: [0.05] }, 20).delta, 0.05);
 });
+
+test("stage rare conversion: rare mass grows by delta, ordinary shrinks by delta", () => {
+  const base = { p: .07, a: .05, gb: .05, m: .02, g: .04, b: 0, s: .06, q: .38 };
+  const v = 12;
+  const c = A.stageRareConversion({ ...base, v });
+  near(c.delta, .12);
+  const M = (1 - base.p) * (1 - base.a) * (1 - base.gb) * (1 - base.m) * .67;
+  const ordinary = M * (1 - base.s) * (1 - base.g);
+  const rPlush = M * base.s * (1 - base.g);
+  const rare = (base.p + rPlush) * (1 - base.q) + M * base.g;
+  const x = c.porcupin + c.plushbun;
+  const rareAfter = (base.p + rPlush + 0) * (1 - base.q) + M * base.g
+    + (c.porcupin * ordinary + c.plushbun * ordinary) * (1 - base.q) + c.gimmick * ordinary;
+  near(rareAfter - rare, c.delta);
+  assert.ok(x > 0 && c.gimmick > 0);
+});
+
+test("stage rare conversion: cooldown removes gimmicks; no ordinary mass means no bonus", () => {
+  const c = A.stageRareConversion({ p: .07, gb: .05, m: .02, g: 0, s: .06, q: 0, v: 10 });
+  assert.strictEqual(c.gimmick, 0);
+  assert.ok(c.porcupin > 0);
+  const none = A.stageRareConversion({ p: 0, g: 0, s: 0, v: 10 });
+  assert.strictEqual(none.delta, 0);
+});

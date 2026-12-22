@@ -214,7 +214,33 @@
     };
   }
 
+  // Stage encounter slot: converts an ordinary single-enemy result into a rare
+  // outcome so that, in the FINAL plan, rare mass grows by delta and ordinary
+  // mass shrinks by delta (spec 5.3). Inputs are per-slot probabilities:
+  //   p porcupin bypass, a angel pre-roll, gb gift-box pre-roll, m mystery chest,
+  //   g effective gimmick rate (0 while on cooldown or no eligible gimmick),
+  //   b wonder bonus, s plushbun share, q chance a later plan overwrite turns an
+  //   enemy slot back into an ordinary enemy, single = share of non-mystery
+  //   rolls that are a single enemy.
+  function stageRareConversion({ p, a = 0, gb = 0, m = 0, g = 0, b = 0, s = 0, q = 0, single = 0.67, v }){
+    const M = (1 - p) * (1 - a) * (1 - gb) * (1 - m) * single;
+    const rPorc = p, rPlush = M * s * (1 - g) * (1 - b), rGim = M * g;
+    const ordinary = M * (1 - s) * (1 - g) * (1 - b);
+    const Rf = rGim + (rPorc + rPlush) * (1 - q);
+    const Of = ordinary + (rPorc + rPlush) * q;
+    const none = { porcupin: 0, plushbun: 0, gimmick: 0, delta: 0 };
+    if (!(Rf > 0) || !(Of > 0) || !(ordinary > 0)) return none;
+    const delta = Math.min(v / 100, Of, 1 - Rf);
+    if (!(delta > 0)) return none;
+    const k = delta / Rf / ordinary;
+    let out = { porcupin: rPorc * k, plushbun: rPlush * k, gimmick: rGim * k };
+    const total = out.porcupin + out.plushbun + out.gimmick;
+    if (total > 1) out = { porcupin: out.porcupin / total, plushbun: out.plushbun / total, gimmick: out.gimmick / total };
+    return { ...out, delta };
+  }
+
   const api = {
+    stageRareConversion,
     TABLES, BOOSTS, JACKPOT_CHANCE, tierIndex, pick,
     rollDodge, swiftMomentumBonus, earnsMomentum, applyMomentumDamage,
     defenseWithNemu, rollSleep, tickSleep, atkWithRenji, rollCounterattack, counterDamage,
