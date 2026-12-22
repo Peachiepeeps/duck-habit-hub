@@ -89,17 +89,16 @@
   host.classList.add('with-guest');guest.hidden=false;guest.style.setProperty('right','24%','important');
   host.dataset.character=owner;guest.dataset.character=other;
   const box=el('div','mushi-scene-box');
-  const name=el('strong'),text=el('p'),step=el('small');
+  const name=el('strong'),text=el('p');
   const next=el('button','mushi-next');next.type='button';
-  box.append(name,text,step,next);stage.insertAdjacentElement('afterend',box);
+  box.append(name,text,next);stage.insertAdjacentElement('afterend',box);
   if(book)book.style.pointerEvents='none';
   let i=0;
   const art=(id,key)=>ART[id][key]||ART[id].idle;
   function draw(){
    const [who,ex,line,thought]=LINES[i];
-   name.textContent=who==='shiyu'?'Shiyu':'Yukine';
-   text.textContent=thought?'(thought) '+line:'“'+line+'”';
-   step.textContent=(i+1)+'/'+LINES.length;
+   name.textContent=who==='shiyu'?'Shiyu':'Yukine';if(thought)name.append(el('em',null,' *thinking*'));
+   text.textContent=thought?line:'“'+line+'”';text.style.fontStyle=thought?'italic':'';
    next.textContent=i===LINES.length-1?'Finish':'Next ▸';
    for(const id of [owner,other]){
     const img=id===owner?host:guest;
