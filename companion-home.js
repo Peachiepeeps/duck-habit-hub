@@ -111,10 +111,11 @@
   .cmp-link{display:block;width:100%;margin:8px auto 0;border:2px solid #F0C4D6;border-radius:14px;background:#FFF8EC;color:#B04A73;font-weight:700;font-size:14px;cursor:pointer;text-align:center;padding:7px 6px;box-sizing:border-box;box-shadow:0 2px 0 #F0C4D6}
   .cmp-link[disabled]{opacity:.4;cursor:default}
   .cmp-aff{white-space:nowrap;font-size:13px;font-weight:700;margin-bottom:4px;text-align:center}
+  .cmp-pwrap{position:relative}
+  .cmp-badge{position:absolute;left:6px;bottom:6px;font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;border:1.5px solid;line-height:1.3}
+  .cmp-badge.on{color:#2F7A4C;background:#E4F6EA;border-color:#A9DDBB}
+  .cmp-badge.off{color:#8d7c83;background:#F1EBEE;border-color:#D8CCD1}
   .cmp-abil{margin-top:14px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.35}
-  .cmp-abil .st{align-self:center;font-weight:800;font-size:13px;padding:3px 16px;border-radius:999px;border:2px solid}
-  .cmp-abil .st.on{color:#2F7A4C;background:#E4F6EA;border-color:#A9DDBB}
-  .cmp-abil .st.off{color:#8d7c83;background:#F1EBEE;border-color:#D8CCD1}
   .cmp-ab-item{background:#fff;border:2px solid #F6D3E0;border-radius:14px;padding:10px 12px}
   .cmp-ab-item b{display:block;color:#B04A73;font-size:14px}
   .cmp-ab-item span{display:block;margin-top:3px;font-size:13px;color:#7a5565}
@@ -284,8 +285,9 @@
     card.appendChild(xBtn(() => open({ name: "menu" })));
     card.appendChild(el("div", "cmp-name-h", INFO[id].name));
     const top = el("div", "cmp-prof");
-    const left = el("div");
+    const left = el("div", "cmp-pwrap");
     const pc = portrait(id); left.appendChild(pc);
+    left.appendChild(el("span", "cmp-badge " + (isPlaced ? "on" : "off"), isPlaced ? "● Active" : "● Inactive"));
     const home = el("button", "cmp-link", isPlaced ? "Take a Nap" : "Come Home?"); home.type = "button";
     home.disabled = !isPlaced && !canPlace;
     if (home.disabled) home.title = "Only this companion's owner can invite them home.";
@@ -300,7 +302,6 @@
     top.append(left, right);
     card.appendChild(top);
     const ab = el("div", "cmp-abil");
-    ab.appendChild(el("div", "st " + (isPlaced ? "on" : "off"), isPlaced ? "● Active" : "● Inactive"));
     abilityLines(id, r.affection).forEach(t => {
       const [head, ...rest] = t.split(" — ");
       const item = el("div", "cmp-ab-item");
