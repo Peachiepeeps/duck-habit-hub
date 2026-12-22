@@ -57,7 +57,7 @@
 
   function portrait(pal){
     const im=document.createElement("img");
-    im.alt="";im.className="cb-portrait";trimmed(pal.img,"full",u=>{im.src=u;});
+    im.alt="";im.className="cb-portrait";trimmed(pal.img,"top",u=>{im.src=u;});
     return im;
   }
   function momokoCards(){
