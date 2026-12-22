@@ -1725,7 +1725,7 @@ kiri: {
   };
   const PARENT_WELCOME = {
     parapara: { title: 'Welcome Home, Para-Para!', body: 'Para-Para can now join Momoko in her Home Hub! Choose him from your inventory to welcome him home!', src: 'assets/companions/Para-Para.png', bounds: [199,1588,434,1816], palette: { card: '#FDEEF5', border: '#D95370', text: '#A53E5C', frame: '#E8B8CB', button: '#D95370' } },
-    renji:    { title: 'Welcome Home, Renji!',     body: 'Renji can now join Momoko in her Home Hub! Choose him from your inventory to welcome him home!',     src: 'assets/companions/Renji.png',     bounds: [559,1559,712,1809], palette: { card: '#FFF3CB', border: '#E6C461', text: '#957832', frame: '#E6C461', button: '#F5B800', buttonText: '#3B2A00' } }
+    renji:    { title: 'Welcome Home, Renji!',     body: 'Renji can now join Momoko in her Home Hub! Choose him from your inventory to welcome him home!',     src: 'assets/companions/Renji.png',     bounds: [559,1559,712,1809], palette: { card: '#FFF3CB', border: '#E6C461', text: '#957832', frame: '#E6C461', button: '#F5B800', buttonText: '#FFFFFF' } }
   };
   const PARENT_INTRO_CHANCE = 0.05;
 

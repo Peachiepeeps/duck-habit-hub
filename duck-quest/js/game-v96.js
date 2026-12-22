@@ -796,7 +796,7 @@ const MOMOKO_SPRITES={
 const MOMOKO_SKILLS=[
   {id:"momoko-water-splash",name:"Water Splash!",unlock:1,type:"damage",multiplier:1,
    sprite:MOMOKO_SPRITES.summon,attackDownChance:.20,attackDownTurns:1,
-   description:"Light water damage to one enemy, with a 20% chance to weaken its next attack."},
+   description:"Water damage to one enemy. 20% chance to weaken its next attack."},
   {id:"momoko-kitty-claws",name:"Kitty Claws!",unlock:10,type:"damage",multiplier:1.65,critChance:.25,
    sprite:MOMOKO_SPRITES.cat,description:"A powerful pink claw swipe with a 25% critical-hit chance."},
   {id:"momoko-rising-tide",name:"Rising Tide!",unlock:25,type:"damage",multiplier:1.55,stunChance:.25,stunTurns:1,
