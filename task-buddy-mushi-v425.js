@@ -117,6 +117,9 @@
     popup();
    },500);
   }
+  let maxH=0;
+  for(i=0;i<LINES.length;i++){draw();maxH=Math.max(maxH,box.offsetHeight)}
+  i=0;box.style.height=maxH+'px';box.style.boxSizing='border-box';
   next.onclick=()=>{if(i>=LINES.length-1){finish();return}i++;draw()};
   draw();
  }
