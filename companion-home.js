@@ -112,7 +112,7 @@
   .cmp-link[disabled]{opacity:.4;cursor:default}
   .cmp-aff{white-space:nowrap;font-size:13px;font-weight:700;margin-bottom:4px;text-align:center}
   .cmp-pwrap{position:relative}
-  .cmp-badge{position:absolute;left:6px;bottom:6px;font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;border:1.5px solid;line-height:1.3}
+  .cmp-badge{position:absolute;left:6px;top:6px;font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;border:1.5px solid;line-height:1.3}
   .cmp-badge.on{color:#2F7A4C;background:#E4F6EA;border-color:#A9DDBB}
   .cmp-badge.off{color:#8d7c83;background:#F1EBEE;border-color:#D8CCD1}
   .cmp-abil{margin-top:14px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.35}
