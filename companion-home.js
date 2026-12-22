@@ -105,9 +105,10 @@
   .cmp-name{width:88%;text-align:center;border:2px solid #E8B8CB;border-radius:14px;background:#fff;font-weight:700;font-size:13px;padding:3px 4px;box-sizing:border-box}
   .cmp-prof{display:grid;grid-template-columns:45% 1fr;gap:12px;align-items:start}
   .cmp-prof h3{margin:0 0 6px;font-size:18px;text-align:center}
+  .cmp-name-h{margin:0 40px 12px;text-align:center;font-size:22px;font-weight:800;letter-spacing:.03em;color:#B04A73;background:#fff;border:2px solid #F0C4D6;border-radius:16px;padding:5px 8px;box-shadow:0 2px 0 #F0C4D6,0 0 0 3px #FFE3EE}
   .cmp-bar{height:14px;border-radius:9px;background:#fff;border:1px solid #E8B8CB;overflow:hidden}
   .cmp-bar i{display:block;height:100%;background:#EE8FB0}
-  .cmp-link{display:block;margin:6px auto 0;border:0;background:none;color:#B04A73;font-weight:700;font-size:14px;cursor:pointer;text-align:center;padding:4px}
+  .cmp-link{display:block;width:100%;margin:8px auto 0;border:2px solid #F0C4D6;border-radius:14px;background:#FFF8EC;color:#B04A73;font-weight:700;font-size:14px;cursor:pointer;text-align:center;padding:7px 6px;box-sizing:border-box;box-shadow:0 2px 0 #F0C4D6}
   .cmp-link[disabled]{opacity:.4;cursor:default}
   .cmp-abil{margin-top:12px;background:#fff;border-radius:14px;padding:10px;font-size:13px;line-height:1.35}
   .cmp-abil .st{float:right;font-weight:700;font-size:12px}
@@ -277,6 +278,7 @@
     const r = rec(id), isPlaced = placed(id), canPlace = owner(id) === save.selectedCharacter;
     const card = el("div", "cmp-card");
     card.appendChild(xBtn(() => open({ name: "menu" })));
+    card.appendChild(el("div", "cmp-name-h", INFO[id].name));
     const top = el("div", "cmp-prof");
     const left = el("div");
     const pc = portrait(id); left.appendChild(pc);
@@ -284,14 +286,13 @@
     home.disabled = !isPlaced && !canPlace;
     if (home.disabled) home.title = "Only this companion's owner can invite them home.";
     home.addEventListener("click", () => open({ name: isPlaced ? "remove" : "place", id }));
-    left.appendChild(home);
     const right = el("div");
-    right.append(el("h3", "", INFO[id].name), el("div", "", "Affection:"), el("div", "", `${fmt(r.affection)}/${fmt(C.MAX_AFFECTION)}`));
+    right.append(el("div", "", "Affection:"), el("div", "", `${fmt(r.affection)}/${fmt(C.MAX_AFFECTION)}`));
     const bar = el("div", "cmp-bar"); const fill = el("i"); fill.style.width = (r.affection / C.MAX_AFFECTION * 100) + "%"; bar.appendChild(fill);
     right.appendChild(bar);
     const give = el("button", "cmp-link", "Give Gift"); give.type = "button";
     give.addEventListener("click", () => open({ name: "gift", id, sel: null }));
-    right.appendChild(give);
+    right.append(give, home);
     top.append(left, right);
     card.appendChild(top);
     const ab = el("div", "cmp-abil");
