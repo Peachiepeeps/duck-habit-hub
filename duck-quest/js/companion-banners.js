@@ -7,12 +7,13 @@
   const A=window.DuckieCompanionAbilities;
   if(!A||typeof document==="undefined") return;
 
+  // crop: [top,bottom] fractions of the sprite's opaque bbox height shown in the icon.
   const PALETTE={
-    parapara:{bg:"#FAD6E7",border:"#D95370",text:"#A53E5C",img:"assets/companions/Para-Para.png"},
-    nemunemu:{bg:"#D6E9FA",border:"#7885C9",text:"#4C5796",img:"assets/companions/Nemu-Nemu.png"},
-    renji:{bg:"#FFF3CB",border:"#E6C461",text:"#957832",img:"assets/companions/Renji.png"},
-    mimori:{bg:"#EDD5F2",border:"#B979B5",text:"#863B80",img:"assets/companions/Mimori.png"},
-    mushi:{bg:"#FFD1C2",border:"#E6947F",text:"#A44935",img:"assets/companions/Mushi.png"}
+    parapara:{bg:"#FAD6E7",border:"#D95370",text:"#A53E5C",img:"assets/companions/Para-Para.png",crop:[0,0.92]},
+    nemunemu:{bg:"#D6E9FA",border:"#7885C9",text:"#4C5796",img:"assets/companions/Nemu-Nemu.png",crop:[0,1]},
+    renji:{bg:"#FFF3CB",border:"#E6C461",text:"#957832",img:"assets/companions/Renji.png",crop:[0,0.8]},
+    mimori:{bg:"#EDD5F2",border:"#B979B5",text:"#863B80",img:"assets/companions/Mimori.png",crop:[0,0.9]},
+    mushi:{bg:"#FFD1C2",border:"#E6947F",text:"#A44935",img:"assets/companions/Mushi.png",crop:[0,0.84]}
   };
   const ORDER=["parapara","nemunemu","renji","mimori"];
   const T=A.TABLES;
@@ -47,19 +48,12 @@
         for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++)if(d[(y*w+xx)*4+3]>16){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(y<y0)y0=y;if(y>y1)y1=y;}
         if(x1<0) return;
         const bw=x1-x0+1,bh=y1-y0+1;
-        // Icons show head and upper body filling a square, so every portrait shares one shape.
+        // Icons take a vertical band of the sprite (per companion), padded onto a square.
         const o=document.createElement("canvas");
-        if(part==="icon"){
-          const ch=Math.ceil(bh*0.62);
-          if(bw>ch){
-            // Wide, low sprites (sleeping Nemu) keep the whole creature centered in the square.
-            const s=Math.max(bw,bh);o.width=s;o.height=s;
-            o.getContext("2d").drawImage(im,x0,y0,bw,bh,Math.round((s-bw)/2),Math.round((s-bh)/2),bw,bh);
-          }else{
-            const s=Math.min(bw,ch),sx=x0+Math.round((bw-s)/2);
-            o.width=s;o.height=s;
-            o.getContext("2d").drawImage(im,sx,y0,s,s,0,0,s,s);
-          }
+        if(Array.isArray(part)){
+          const cy0=y0+Math.round(part[0]*bh),cy1=y0+Math.round(part[1]*bh),ch=Math.max(1,cy1-cy0);
+          const s=Math.max(bw,ch);o.width=s;o.height=s;
+          o.getContext("2d").drawImage(im,x0,cy0,bw,ch,Math.round((s-bw)/2),Math.round((s-ch)/2),bw,ch);
         }else{
           o.width=bw;o.height=bh;o.getContext("2d").drawImage(im,x0,y0,bw,bh,0,0,bw,bh);
         }
@@ -71,7 +65,7 @@
 
   function portrait(pal){
     const im=document.createElement("img");
-    im.alt="";im.className="cb-portrait";trimmed(pal.img,"icon",u=>{im.src=u;});
+    im.alt="";im.className="cb-portrait";trimmed(pal.img,pal.crop,u=>{im.src=u;});
     return im;
   }
   function momokoCards(){
@@ -161,14 +155,14 @@
 
   // --- Victory notes (Mushi / Mimori) ---------------------------------------------------
   function clearNote(){document.getElementById("companionNote")?.remove();}
-  function showNote({title,lines,img}){
+  function showNote({title,lines,img,crop}){
     clearNote();
     const anchor=document.getElementById("battleMessage");
     if(!anchor) return;
     const box=document.createElement("div");
     box.id="companionNote";box.className="cb-note";box.setAttribute("role","status");
     const crop=document.createElement("div");crop.className="cb-note-sprite";
-    const im=document.createElement("img");im.alt="";crop.append(im);trimmed(img,"icon",u=>{im.src=u;});
+    const im=document.createElement("img");im.alt="";crop.append(im);trimmed(img,crop,u=>{im.src=u;});
     const txt=document.createElement("div");txt.className="cb-note-text";
     if(title){const t=document.createElement("strong");t.textContent=title;txt.append(t);}
     for(const l of lines){const d=document.createElement("div");d.textContent=l;txt.append(d);}
@@ -180,8 +174,8 @@
   }
   window.DuckieTrimSprite=trimmed;
   window.DuckieCompanionNotes={
-    mushi:lines=>showNote({title:"Mushi's Bonus Rewards",lines,img:PALETTE.mushi.img}),
-    mimoriReady:()=>showNote({title:"",lines:["Mimori's Emergency Regeneration is ready again!"],img:PALETTE.mimori.img}),
+    mushi:lines=>showNote({title:"Mushi's Bonus Rewards",lines,img:PALETTE.mushi.img,crop:PALETTE.mushi.crop}),
+    mimoriReady:()=>showNote({title:"",lines:["Mimori's Emergency Regeneration is ready again!"],img:PALETTE.mimori.img,crop:PALETTE.mimori.crop}),
     clear:clearNote
   };
 
