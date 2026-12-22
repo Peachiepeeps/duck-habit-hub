@@ -15,7 +15,7 @@ try{
   console.warn('Duckie Days push setup could not start in the service worker:',error);
 }
 
-const APP_CACHE='duck-habit-hub-app-v24-429';
+const APP_CACHE='duck-habit-hub-app-v24-430';
 const MEDIA_CACHE='duck-habit-hub-media-v24-424';
 const MAX_MEDIA_ENTRIES=400;
 let mediaWrites=0;
@@ -210,7 +210,7 @@ const APP_SHELL=[
  './duck-quest/css/quest-v276.css?v=24-276',
  './duck-quest/css/quest-v277.css?v=24-277',
  './duck-quest/css/quest-v278.css?v=24-280',
- './duck-quest/js/game-v96.js?v=24.427&buddy=v11',
+ './duck-quest/js/game-v96.js?v=24.428&buddy=v11',
  './duck-quest/js/hatchery-v179.js?v=24-345',
  './duck-quest/js/hatchery-egg-position-v192.js?v=24-343',
  './duck-quest/assets/eggs/Hatching-background-six-v343.png',
@@ -237,7 +237,7 @@ const APP_SHELL=[
  './duck-quest/js/universal-clothing-drops-v311.js?v=24.311',
  './duck-quest/js/fixes-v311.js?v=24.352',
  './duck-quest/js/sweetheart-v352.js?v=24.352',
- './duck-quest/js/trading-card-drops-v235.js?v=24.351',
+ './duck-quest/js/trading-card-drops-v235.js?v=24.352',
  './duck-quest/js/new-enemies-v313.js?v=24.313',
  './duck-quest/js/fixes-v347.js?v=24.349',
  './duck-quest/js/fixes-v313.js?v=24.313',

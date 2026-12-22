@@ -310,6 +310,9 @@
     mult:()=>currentBoost()==="critDamage"?1+state().value/100:1
   };
 
+  // Loot Boost: additive points on existing random battle loot rolls (item, card, bonus chest tokens/eggs); read at reward generation.
+  window.DuckiePeepersLoot={bonus:()=>currentBoost()==="loot"?state().value/100:0};
+
   // Shiny Encounter Boost: every encounter shiny roll reads currentShinyRate(); hatching uses BASE_SHINY_RATE and is unaffected.
   if(typeof currentShinyRate==="function"){
     const oldShiny=currentShinyRate;

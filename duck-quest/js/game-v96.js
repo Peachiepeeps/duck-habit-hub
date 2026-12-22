@@ -7987,7 +7987,7 @@ function generateRewards(chest) {
   }
 
   for(let i=0;i<itemRolls;i++) {
-    if(Math.random()<=itemChance) {
+    if(Math.random()<=Math.min(1,itemChance+(window.DuckiePeepersLoot?.bonus()||0))) {
       let item=weightedItemWithCharm();
       if((chest.kind==="boss" || chest.kind==="double-trouble") && items.some(x=>x.id===item.id)) {
         for(let retry=0; retry<5 && items.some(x=>x.id===item.id); retry++) item=weightedItemWithCharm();
@@ -9175,9 +9175,9 @@ setInterval(()=>{
     if(chest?.eventType==='lucky-picnic'){if(Math.random()<.16)add(SPECIAL_REWARD_ITEMS.commonEgg);if(Math.random()<.22)add(SPECIAL_REWARD_ITEMS.token)}
     else if(chest?.eventType==='wishing-fountain'){if(Math.random()<.18)add(SPECIAL_REWARD_ITEMS.commonEgg);if(Math.random()<.05)add(SPECIAL_REWARD_ITEMS.rareEgg);if(Math.random()<.24)add(SPECIAL_REWARD_ITEMS.token);if(Math.random()<.05)r.freeDashRuns++}
     else if(chest?.kind==='hidden-treasure'){add(SPECIAL_REWARD_ITEMS.token,2);add(SPECIAL_REWARD_ITEMS.rareEgg);if(Math.random()<.18)r.freeDashRuns++}
-    else if(chest?.kind==='double-trouble'){if(Math.random()<.42)add(SPECIAL_REWARD_ITEMS.token);if(Math.random()<.18)add(SPECIAL_REWARD_ITEMS.commonEgg);if(Math.random()<.04)add(SPECIAL_REWARD_ITEMS.rareEgg)}
-    else if(chest?.kind==='rare'){if(Math.random()<.38)add(SPECIAL_REWARD_ITEMS.token);if(Math.random()<.20)add(SPECIAL_REWARD_ITEMS.commonEgg);if(Math.random()<.05)add(SPECIAL_REWARD_ITEMS.rareEgg);if(Math.random()<.04)r.freeDashRuns++}
-    else if(chest?.kind==='boss'){if(Math.random()<.32)add(SPECIAL_REWARD_ITEMS.token);if(Math.random()<.18)add(SPECIAL_REWARD_ITEMS.commonEgg);if(Math.random()<.08)add(SPECIAL_REWARD_ITEMS.rareEgg);if(Math.random()<.05)r.freeDashRuns++}
+    else if(chest?.kind==='double-trouble'){if(Math.random()<Math.min(1,.42+(window.DuckiePeepersLoot?.bonus()||0)))add(SPECIAL_REWARD_ITEMS.token);if(Math.random()<Math.min(1,.18+(window.DuckiePeepersLoot?.bonus()||0)))add(SPECIAL_REWARD_ITEMS.commonEgg);if(Math.random()<Math.min(1,.04+(window.DuckiePeepersLoot?.bonus()||0)))add(SPECIAL_REWARD_ITEMS.rareEgg)}
+    else if(chest?.kind==='rare'){if(Math.random()<Math.min(1,.38+(window.DuckiePeepersLoot?.bonus()||0)))add(SPECIAL_REWARD_ITEMS.token);if(Math.random()<Math.min(1,.20+(window.DuckiePeepersLoot?.bonus()||0)))add(SPECIAL_REWARD_ITEMS.commonEgg);if(Math.random()<Math.min(1,.05+(window.DuckiePeepersLoot?.bonus()||0)))add(SPECIAL_REWARD_ITEMS.rareEgg);if(Math.random()<.04)r.freeDashRuns++}
+    else if(chest?.kind==='boss'){if(Math.random()<Math.min(1,.32+(window.DuckiePeepersLoot?.bonus()||0)))add(SPECIAL_REWARD_ITEMS.token);if(Math.random()<Math.min(1,.18+(window.DuckiePeepersLoot?.bonus()||0)))add(SPECIAL_REWARD_ITEMS.commonEgg);if(Math.random()<Math.min(1,.08+(window.DuckiePeepersLoot?.bonus()||0)))add(SPECIAL_REWARD_ITEMS.rareEgg);if(Math.random()<.05)r.freeDashRuns++}
     else {if(Math.random()<.08)add(SPECIAL_REWARD_ITEMS.token);if(Math.random()<.035)add(SPECIAL_REWARD_ITEMS.commonEgg);if(Math.random()<.006)add(SPECIAL_REWARD_ITEMS.rareEgg)}return r};
   const oldApplyRewards=applyRewards;applyRewards=function(r){oldApplyRewards(r);if(Number(r?.freeDashRuns)>0){ensureExpansionSave();questSave.dash.freeRuns+=Math.max(0,Math.floor(Number(r.freeDashRuns)||0));persistAll();refreshFeatureBadges()}};
 
