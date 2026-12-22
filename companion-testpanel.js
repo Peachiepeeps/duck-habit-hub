@@ -69,6 +69,17 @@
     add(tr, "Replay Nemu-Nemu reunion (Momoko's Home Hub)", replay("parapara", "nemunemu"));
     add(tr, "Replay Mimori reunion (Momoko's Home Hub)", replay("renji", "mimori"));
     add(tr, "Replay Peepers hunt (Peep's Home Hub, test only)", () => { window.DuckieHuntForce = { n: 0 }; });
+    add(tr, "Toggle test duck on top shelf ledge (display only, not saved)", () => {
+      const old = document.getElementById("cmpTestShelfDuck");
+      if (old) { old.remove(); return; }
+      const p = SHELF_DUCK_PERCHES[0];
+      const img = document.createElement("img");
+      img.id = "cmpTestShelfDuck";
+      img.src = DUCKS["lain-duck"].file;
+      img.className = "furniture-perched-duck shelf-perched-duck";
+      img.style.cssText = "left:" + p.left + "%;top:" + p.top + "%;width:" + p.width + "%";
+      document.getElementById("furnitureDuckLayer").append(img);
+    });
     add(tr, "Reset companions", () => { delete save.companions; C.ensure(save); });
   }
 })();
