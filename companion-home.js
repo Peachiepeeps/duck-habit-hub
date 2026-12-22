@@ -286,7 +286,7 @@
     if (n === 0) {
       const l = document.querySelector("#peepLayers"), r = l && l.getBoundingClientRect();
       const cx = r && r.width ? (r.left + r.width / 2 - s.left) / s.width : 0.5;
-      return { x: Math.max(0.06, cx - 0.053), y: feetFraction(), z: 19, view: "main", parent: stage };
+      return { x: Math.max(0.06, cx - 0.069), y: feetFraction(), z: 19, view: "main", parent: stage };
     }
     if (n === 1) {
       const b = document.querySelector("#roomBookImage"), r = b && b.getBoundingClientRect();
