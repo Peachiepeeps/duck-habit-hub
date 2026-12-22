@@ -1273,7 +1273,8 @@ kiri: {
     // taller/shorter source canvases keep their intended height differences.
     const referenceHeight = 96;
     const referenceDisplayHeight = Math.max(120, battlefield.clientHeight * 0.76);
-    const sourcePixelScale = referenceDisplayHeight / referenceHeight;
+    // Whole-pixel source scale keeps every source pixel the same size on screen.
+    const sourcePixelScale = Math.max(1, Math.round(referenceDisplayHeight / referenceHeight));
     const adjustment = sceneSpriteAdjustments(sceneId, charId);
     const scale = Number(adjustment?.scale) || 1;
     img.style.width = `${Math.round(img.naturalWidth * sourcePixelScale * scale)}px`;
@@ -1288,7 +1289,8 @@ kiri: {
     if (!hero || !battlefield.clientHeight) return null;
     const bottomPx = parseFloat(getComputedStyle(hero).bottom);
     if (!Number.isFinite(bottomPx)) return null;
-    return `${Math.max(0, ((bottomPx + SCENE_SPRITE_LIFT_PX) / battlefield.clientHeight) * 100).toFixed(2)}%`;
+    // Whole pixels avoid sub-pixel placement, which resamples the sprite and blurs it.
+    return `${Math.max(0, Math.round(bottomPx + SCENE_SPRITE_LIFT_PX))}px`;
   }
 
   function setSceneSpriteSource(img, src, sceneId, charId){
