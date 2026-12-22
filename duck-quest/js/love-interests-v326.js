@@ -1381,7 +1381,7 @@ kiri: {
     // Hide the entire normal battle layer while the scene portraits are on the
     // battlefield. In particular, hiding the whole commandStage removes the
     // giant empty mobile command area and guarantees there is only ONE Miko.
-    const selectors = ["#battlefield > .peep-combatant", "#enemyCombatant", "#enemyCombatant2", "#buddyCombatant", "#chestLayer", "#commandStage", "#postFloorActions", "#questCardRewardV311"];
+    const selectors = ["#battlefield > .peep-combatant", "#enemyCombatant", "#enemyCombatant2", "#buddyCombatant", "#chestLayer", "#commandStage", "#postFloorActions", "#questCardRewardV311", "#companionBanners", "#companionNote"];
     selectors.forEach(selector => {
       const node = document.querySelector(selector);
       if (!node) return;
