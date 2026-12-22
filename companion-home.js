@@ -111,10 +111,13 @@
   .cmp-link{display:block;width:100%;margin:8px auto 0;border:2px solid #F0C4D6;border-radius:14px;background:#FFF8EC;color:#B04A73;font-weight:700;font-size:14px;cursor:pointer;text-align:center;padding:7px 6px;box-sizing:border-box;box-shadow:0 2px 0 #F0C4D6}
   .cmp-link[disabled]{opacity:.4;cursor:default}
   .cmp-aff{white-space:nowrap;font-size:13px;font-weight:700;margin-bottom:4px;text-align:center}
-  .cmp-abil{margin-top:14px;background:#fff;border-radius:14px;padding:14px;font-size:14px;line-height:1.4}
-  .cmp-abil .st{float:right;font-weight:700;font-size:12px}
-  .cmp-abil .st.on{color:#3F8A5B}.cmp-abil .st.off{color:#9a8a90}
-  .cmp-abil p{margin:4px 0}
+  .cmp-abil{margin-top:14px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.35}
+  .cmp-abil .st{align-self:center;font-weight:800;font-size:13px;padding:3px 16px;border-radius:999px;border:2px solid}
+  .cmp-abil .st.on{color:#2F7A4C;background:#E4F6EA;border-color:#A9DDBB}
+  .cmp-abil .st.off{color:#8d7c83;background:#F1EBEE;border-color:#D8CCD1}
+  .cmp-ab-item{background:#fff;border:2px solid #F6D3E0;border-radius:14px;padding:10px 12px}
+  .cmp-ab-item b{display:block;color:#B04A73;font-size:14px}
+  .cmp-ab-item span{display:block;margin-top:3px;font-size:13px;color:#7a5565}
   .cmp-jack{margin-top:10px;background:#FFF3C4;border:1px solid #E6C461;border-radius:14px;padding:10px;font-size:13px;color:#7A5F1B}
   .cmp-jack b{display:block;margin-bottom:3px}
   .cmp-gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:290px;overflow-y:auto}
@@ -297,9 +300,14 @@
     top.append(left, right);
     card.appendChild(top);
     const ab = el("div", "cmp-abil");
-    const st = el("span", "st " + (isPlaced ? "on" : "off"), isPlaced ? "Active" : "Inactive");
-    ab.appendChild(st);
-    abilityLines(id, r.affection).forEach(t => ab.appendChild(el("p", "", t)));
+    ab.appendChild(el("div", "st " + (isPlaced ? "on" : "off"), isPlaced ? "● Active" : "● Inactive"));
+    abilityLines(id, r.affection).forEach(t => {
+      const [head, ...rest] = t.split(" — ");
+      const item = el("div", "cmp-ab-item");
+      item.appendChild(el("b", "", head));
+      if (rest.length) item.appendChild(el("span", "", rest.join(" — ")));
+      ab.appendChild(item);
+    });
     card.appendChild(ab);
     if (id === "peepers") {
       const j = el("div", "cmp-jack"), tbl = A.TABLES, aff = r.affection;
