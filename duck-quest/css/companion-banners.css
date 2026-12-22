@@ -20,8 +20,8 @@
 
 .cb-note{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px;margin:8px auto 0;max-width:100%;
   background:#FFF5F9;border:2px dashed #F3A6C8;border-radius:12px;color:#7A4A5E;font-size:13px;text-align:left}
-.cb-note-sprite{width:48px;height:48px;overflow:hidden;flex:none}
-.cb-note-sprite img{display:block;width:96px;height:auto;margin-left:-24px}
+.cb-note-sprite{width:48px;height:48px;display:flex;align-items:center;justify-content:center;flex:none}
+.cb-note-sprite img{display:block;max-width:48px;max-height:48px;width:auto;height:auto;object-fit:contain}
 .cb-note-text{display:flex;flex-direction:column;gap:2px}
 
 /* Recover the banner's height from the four small buttons only; Attack keeps its height. */

@@ -32,9 +32,32 @@
     return [`Regeneration: ${p(T.mimoriRegenPct,aff)}%`,`Emergency HP: ${p(T.mimoriEmergencyPct,aff)}%`,!!fx().emergencyUsed];
   }
 
+  // Source art is a full-canvas sheet with the companion in a corner, so crop to opaque pixels.
+  const trimCache={};
+  function trimmed(src,part,cb){
+    const key=src+"|"+part;
+    if(trimCache[key]) return cb(trimCache[key]);
+    const im=new Image();
+    im.onload=()=>{
+      try{
+        const w=im.naturalWidth,h=im.naturalHeight,c=document.createElement("canvas");
+        c.width=w;c.height=h;const x=c.getContext("2d");x.drawImage(im,0,0);
+        const d=x.getImageData(0,0,w,h).data;
+        let x0=w,y0=h,x1=-1,y1=-1;
+        for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++)if(d[(y*w+xx)*4+3]>16){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(y<y0)y0=y;if(y>y1)y1=y;}
+        if(x1<0) return;
+        const bw=x1-x0+1,bh=y1-y0+1,ch=part==="top"?Math.ceil(bh/2):bh;
+        const o=document.createElement("canvas");o.width=bw;o.height=ch;
+        o.getContext("2d").drawImage(im,x0,y0,bw,ch,0,0,bw,ch);
+        cb(trimCache[key]=o.toDataURL());
+      }catch(e){}
+    };
+    im.src=src;
+  }
+
   function portrait(pal){
     const im=document.createElement("img");
-    im.src=pal.img;im.alt="";im.className="cb-portrait";
+    im.alt="";im.className="cb-portrait";trimmed(pal.img,"full",u=>{im.src=u;});
     return im;
   }
   function momokoCards(){
@@ -131,7 +154,7 @@
     const box=document.createElement("div");
     box.id="companionNote";box.className="cb-note";box.setAttribute("role","status");
     const crop=document.createElement("div");crop.className="cb-note-sprite";
-    const im=document.createElement("img");im.src=img;im.alt="";crop.append(im);
+    const im=document.createElement("img");im.alt="";crop.append(im);trimmed(img,"top",u=>{im.src=u;});
     const txt=document.createElement("div");txt.className="cb-note-text";
     if(title){const t=document.createElement("strong");t.textContent=title;txt.append(t);}
     for(const l of lines){const d=document.createElement("div");d.textContent=l;txt.append(d);}
