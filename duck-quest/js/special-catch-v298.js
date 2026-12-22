@@ -8,9 +8,9 @@
     catch(error){return Math.max(0,Math.floor(Number(hubSave?.inventory?.[id])||0));}
   }
 
-  function offer({container,enemy,onComplete}){
+  function offer({container,enemy,onComplete,attempted:wasAttempted=false,resultText:savedText="",onAttempt}){
     if(!container||!enemy||typeof onComplete!=="function") return;
-    let attempted=false,done=false,resultText="";
+    let attempted=Boolean(wasAttempted),done=false,resultText=savedText||"";
     const section=document.createElement("section");
     section.className="special-catch-v298";
     container.append(section);
@@ -37,6 +37,7 @@
           attempted=true;
           section.querySelectorAll("button").forEach(x=>x.disabled=true);
           if(!consumeHubItem(pon.id,1)){attempted=false;render();return;}
+          try{onAttempt?.("");}catch(error){}
           try{animateBuddyPon(pon);}catch(error){}
           setMessage(`${heroDisplayName()} threw a ${pon.name}!`);
           await sleep(760);
@@ -49,6 +50,7 @@
             resultText=`Oh no! ${enemy.name}${enemy.shiny?" ✨":""} slipped out of the ${pon.name}.`;
             setMessage(resultText);
           }
+          try{onAttempt?.(resultText);}catch(error){}
           persistAll();render();
         },{once:true});
         choices.append(b);

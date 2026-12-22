@@ -354,7 +354,10 @@
   }
   function show(encounter){prep(encounter);const kind=encounter.gimmick;state().stats[kind]=Math.max(0,Number(state().stats[kind])||0)+1;persistAll();if(kind==='rotten-egg')rottenEgg();else if(kind==='lucky-cat')luckyCat();else if(kind==='ghost-girl')ghostGirl();else if(kind==='pippa')pippa();else if(kind==='artist-friend')artistFriend();else if(kind==='sock-gremlin'||kind==='bownny')window.DuckieSockGremlinV297?.show?.({animateScene,menu,button,finish,bownny:kind==='bownny'});else if(kind==='ufono')window.DuckieUFONOV298?.show?.({animateScene,menu,button,finish});else if(kind==='quackers')quackersPond();else angyDuck();}
 
-  function eligibleGimmicks(){return activeCharacterId==='miko'?GIMMICKS:GIMMICKS.filter(id=>id!=='sock-gremlin'&&id!=='bownny');}
+  // Fashion wanderers need an achievable 3-tag outfit from the active OC's owned wardrobe; otherwise they are
+  // left out of the pool before selection, so the cooldown is never consumed.
+  function fashionReady(){try{return Boolean(window.DuckieSockFashionShared?.achievable(hubSave,activeCharacterId));}catch(error){return false;}}
+  function eligibleGimmicks(){return fashionReady()?GIMMICKS:GIMMICKS.filter(id=>id!=='sock-gremlin'&&id!=='bownny');}
   function rollGimmickEncounter(){const pool=eligibleGimmicks();if(!pool.length)return null;generationCooldown=COOLDOWN_NORMAL_ENCOUNTERS;return {type:'gimmick',gimmick:pick(pool)};}
   // Read/write hooks used by the Peepers Rare Encounter budget; cooldown semantics stay owned by this file.
   window.DuckieGimmickRare={cooldown:()=>generationCooldown,setCooldown:n=>{generationCooldown=Math.max(0,Number(n)||0);},rate:currentGimmickRate,hasEligible:()=>eligibleGimmicks().length>0,roll:rollGimmickEncounter};

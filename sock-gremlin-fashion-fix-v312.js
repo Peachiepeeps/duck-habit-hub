@@ -19,6 +19,8 @@
     catch(error){return null;}
   }
 
+  function participantOf(state){return state?.participantId||state?.activeCharacterId||"miko";}
+
   function isChallengeUrl(){
     try{return new URLSearchParams(location.search).get("sock-gremlin")==="1";}
     catch(error){return false;}
@@ -87,13 +89,13 @@
     const oldOutfit=state[ORIGINAL_KEY]||state.originalOutfitV311;
     if(oldOutfit){
       if(!save.characterOutfits||typeof save.characterOutfits!=="object")save.characterOutfits={};
-      save.characterOutfits.miko=clone(oldOutfit);
+      save.characterOutfits[participantOf(state)]=clone(oldOutfit);
       changed=true;
     }
 
     const oldUniversal=state[ORIGINAL_UNIVERSAL_KEY]||state.originalUniversalLoadoutV311;
     if(oldUniversal && save.universalClothingV311?.loadouts){
-      save.universalClothingV311.loadouts.miko=clone(oldUniversal);
+      save.universalClothingV311.loadouts[participantOf(state)]=clone(oldUniversal);
       changed=true;
     }
 
@@ -117,30 +119,33 @@
     const state=challenge();
     if(!state||state.status!=="closet"||!isChallengeUrl())return;
 
-    window[ACTIVE_FLAG]=true;
+    const pid=participantOf(state);
+    window[ACTIVE_FLAG]=pid==="miko";
 
     // Save the player's real appearance before touching the challenge outfit.
     if(!state[ORIGINAL_KEY]){
-      state[ORIGINAL_KEY]=clone(save?.characterOutfits?.miko||DEFAULT_MIKO_OUTFIT);
+      state[ORIGINAL_KEY]=clone(save?.characterOutfits?.[pid]||(pid==="miko"?DEFAULT_MIKO_OUTFIT:{}));
     }
 
     if(save.universalClothingV311?.loadouts){
       if(!state[ORIGINAL_UNIVERSAL_KEY]){
         state[ORIGINAL_UNIVERSAL_KEY]=clone(
-          save.universalClothingV311.loadouts.miko||emptyUniversalLoadout()
+          save.universalClothingV311.loadouts[pid]||emptyUniversalLoadout()
         );
       }
-      save.universalClothingV311.loadouts.miko=emptyUniversalLoadout();
+      save.universalClothingV311.loadouts[pid]=emptyUniversalLoadout();
     }
 
     if(!save.characterOutfits||typeof save.characterOutfits!=="object")save.characterOutfits={};
-    save.characterOutfits.miko=bareMikoOutfit();
+    // Only Miko starts fully bare; other OCs keep their own base outfit and are
+    // judged on Universal Clothing alone.
+    if(pid==="miko")save.characterOutfits.miko=bareMikoOutfit();
 
     try{currentExpression="expression-neutral";}catch(error){}
 
     const note=document.querySelector("#closetPanel .save-note");
     if(note){
-      note.textContent="Fashion challenge outfit is temporary — your regular Miko outfit will return after judging.";
+      note.textContent="Fashion challenge outfit is temporary — your regular outfit will return after judging.";
     }
 
     persistSafe();
@@ -169,6 +174,12 @@
     // If v24.311/312 captured a real pre-challenge outfit but navigation was
     // interrupted before restoration, recover it automatically.
     restoreStoredOriginal(state,{clear:true,rerender:false});
+    const previous=state.previousHubCharacter;
+    if(state.status==="closet"&&previous&&previous!==save.selectedCharacter&&CHARACTERS[previous]&&save.unlockedCharacters?.includes(previous)){
+      save.selectedCharacter=previous;
+      try{syncSelectedCharacterRoom();}catch(error){}
+      persistSafe();
+    }
   }
 
   function resetLegacyStuckMiko(){
