@@ -2,7 +2,13 @@
    Remove this file and its script tag in index.html before release. */
 (function () {
   "use strict";
-  if (!/[?&]cmptest=1\b/.test(location.search)) return;
+  // The app's update check rewrites the URL query, so remember the flag.
+  // Use ?cmptest=0 to turn the panel off again.
+  try {
+    if (/[?&]cmptest=1\b/.test(location.search)) localStorage.setItem("cmptest", "1");
+    if (/[?&]cmptest=0\b/.test(location.search)) localStorage.removeItem("cmptest");
+    if (localStorage.getItem("cmptest") !== "1") return;
+  } catch (e) { return; }
   const C = window.DuckieCompanions;
   if (!C || typeof save === "undefined") return;
 
