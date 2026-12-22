@@ -110,7 +110,8 @@
   .cmp-bar i{display:block;height:100%;background:#EE8FB0}
   .cmp-link{display:block;width:100%;margin:8px auto 0;border:2px solid #F0C4D6;border-radius:14px;background:#FFF8EC;color:#B04A73;font-weight:700;font-size:14px;cursor:pointer;text-align:center;padding:7px 6px;box-sizing:border-box;box-shadow:0 2px 0 #F0C4D6}
   .cmp-link[disabled]{opacity:.4;cursor:default}
-  .cmp-abil{margin-top:12px;background:#fff;border-radius:14px;padding:10px;font-size:13px;line-height:1.35}
+  .cmp-aff{white-space:nowrap;font-size:13px;font-weight:700;margin-bottom:4px;text-align:center}
+  .cmp-abil{margin-top:14px;background:#fff;border-radius:14px;padding:14px;font-size:14px;line-height:1.4}
   .cmp-abil .st{float:right;font-weight:700;font-size:12px}
   .cmp-abil .st.on{color:#3F8A5B}.cmp-abil .st.off{color:#9a8a90}
   .cmp-abil p{margin:4px 0}
@@ -287,7 +288,7 @@
     if (home.disabled) home.title = "Only this companion's owner can invite them home.";
     home.addEventListener("click", () => open({ name: isPlaced ? "remove" : "place", id }));
     const right = el("div");
-    right.append(el("div", "", "Affection:"), el("div", "", `${fmt(r.affection)}/${fmt(C.MAX_AFFECTION)}`));
+    right.append(el("div", "cmp-aff", `Affection: ${fmt(r.affection)}/${fmt(C.MAX_AFFECTION)}`));
     const bar = el("div", "cmp-bar"); const fill = el("i"); fill.style.width = (r.affection / C.MAX_AFFECTION * 100) + "%"; bar.appendChild(fill);
     right.appendChild(bar);
     const give = el("button", "cmp-link", "Give Gift"); give.type = "button";
