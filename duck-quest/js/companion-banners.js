@@ -47,8 +47,9 @@
         for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++)if(d[(y*w+xx)*4+3]>16){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(y<y0)y0=y;if(y>y1)y1=y;}
         if(x1<0) return;
         const bw=x1-x0+1,bh=y1-y0+1,ch=part==="top"?Math.ceil(bh/2):bh;
-        const o=document.createElement("canvas");o.width=bw;o.height=ch;
-        o.getContext("2d").drawImage(im,x0,y0,bw,ch,0,0,bw,ch);
+        // Pad onto a square so every portrait shares one icon shape.
+        const s=Math.max(bw,ch),o=document.createElement("canvas");o.width=s;o.height=s;
+        o.getContext("2d").drawImage(im,x0,y0,bw,ch,Math.round((s-bw)/2),Math.round((s-ch)/2),bw,ch);
         cb(trimCache[key]=o.toDataURL());
       }catch(e){}
     };
