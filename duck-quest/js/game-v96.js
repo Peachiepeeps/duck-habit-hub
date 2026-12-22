@@ -6762,10 +6762,10 @@ async function useAllEnemySkill(skill){
           *(skillState.attackBuffTurns>0?skillState.attackBuffMultiplier:1)
           *(skillState.buddyAttackBuffTurns>0?skillState.buddyAttackMultiplier:1)
           *(skillState.enemyDefenseDownTurns>0?skillState.enemyDefenseMultiplier:1);
-        const crit=Math.random()<0.11;
+        const crit=Math.random()<Math.min(1,0.11+(window.DuckiePeepersCrit?.chance()||0));
         const variance=0.92+Math.random()*0.16;
         const multiplier=failedSpellHuge?4.25:(Number(skill.multiplier)||1);
-        const dmg=Math.max(1,Math.round(boostedAttack*multiplier*variance*(crit?1.5:1)));
+        const dmg=Math.max(1,Math.round(boostedAttack*multiplier*variance*(crit?1.5*(window.DuckiePeepersCrit?.mult()||1):1)));
         await hurtEnemy(dmg);
         momokoSkillOnEnemyHit(skill,target);
 
@@ -6925,9 +6925,9 @@ async function useSkill(skill) {
         *(skillState.attackBuffTurns>0?skillState.attackBuffMultiplier:1)
         *(skillState.buddyAttackBuffTurns>0?skillState.buddyAttackMultiplier:1)
         *(skillState.enemyDefenseDownTurns>0?skillState.enemyDefenseMultiplier:1);
-      const crit=Math.random()<0.11;
+      const crit=Math.random()<Math.min(1,0.11+(window.DuckiePeepersCrit?.chance()||0));
       const variance=0.9+Math.random()*0.2;
-      const dmg=Math.max(1,Math.round(boostedAttack*variance*(crit?1.5:1)));
+      const dmg=Math.max(1,Math.round(boostedAttack*variance*(crit?1.5*(window.DuckiePeepersCrit?.mult()||1):1)));
       setMessage(`${skillDisplayName(skill)} ${heroDisplayName()} gives ${currentEnemy.name} a careful smack!${crit?" CRITICAL!":""}`);
       await sleep(280);
       await hurtEnemyNonLethal(dmg);
@@ -7000,9 +7000,9 @@ async function useSkill(skill) {
         const multiplier=huge?4.25:(skill.multiplier||1.85);
         const stats=peepStats();
         const boostedAttack=stats.attack*(skillState.attackBuffTurns>0?skillState.attackBuffMultiplier:1)*(skillState.buddyAttackBuffTurns>0?skillState.buddyAttackMultiplier:1)*(skillState.enemyDefenseDownTurns>0?skillState.enemyDefenseMultiplier:1);
-        const crit=Math.random()<0.11;
+        const crit=Math.random()<Math.min(1,0.11+(window.DuckiePeepersCrit?.chance()||0));
         const variance=0.9+Math.random()*0.2;
-        const dmg=Math.max(1,Math.round(boostedAttack*multiplier*variance*(crit?1.5:1)));
+        const dmg=Math.max(1,Math.round(boostedAttack*multiplier*variance*(crit?1.5*(window.DuckiePeepersCrit?.mult()||1):1)));
         setMessage((huge?"Failed Spell goes WILD! HUGE DAMAGE!":"Failed Spell!") + (crit?" CRITICAL!":""));
         await sleep(280);
         await hurtEnemy(dmg);
@@ -7020,9 +7020,9 @@ async function useSkill(skill) {
 
       const stats=peepStats();
       const boostedAttack=stats.attack*(skillState.attackBuffTurns>0?skillState.attackBuffMultiplier:1)*(skillState.buddyAttackBuffTurns>0?skillState.buddyAttackMultiplier:1)*(skillState.enemyDefenseDownTurns>0?skillState.enemyDefenseMultiplier:1);
-      const crit=Math.random()<0.11;
+      const crit=Math.random()<Math.min(1,0.11+(window.DuckiePeepersCrit?.chance()||0));
       const variance=0.9+Math.random()*0.2;
-      const dmg=Math.max(1,Math.round(boostedAttack*multiplier*variance*(crit?1.5:1)));
+      const dmg=Math.max(1,Math.round(boostedAttack*multiplier*variance*(crit?1.5*(window.DuckiePeepersCrit?.mult()||1):1)));
       setMessage(flavor + (crit?" CRITICAL!":""));
       await sleep(280);
       await hurtEnemy(dmg);
@@ -7060,9 +7060,9 @@ async function useSkill(skill) {
 
     const stats=peepStats();
     const boostedAttack=stats.attack*(skillState.attackBuffTurns>0?skillState.attackBuffMultiplier:1)*(skillState.buddyAttackBuffTurns>0?skillState.buddyAttackMultiplier:1)*(skillState.enemyDefenseDownTurns>0?skillState.enemyDefenseMultiplier:1);
-    const crit=Math.random()<(Number(skill.critChance)||0.11);
+    const crit=Math.random()<Math.min(1,(Number(skill.critChance)||0.11)+(window.DuckiePeepersCrit?.chance()||0));
     const variance=0.9+Math.random()*0.2;
-    const dmg=Math.max(1,Math.round(boostedAttack*multiplier*variance*(crit?1.5:1)));
+    const dmg=Math.max(1,Math.round(boostedAttack*multiplier*variance*(crit?1.5*(window.DuckiePeepersCrit?.mult()||1):1)));
     setMessage(flavor + (crit?" CRITICAL!":""));
     await sleep(280);
     await hurtEnemy(dmg);

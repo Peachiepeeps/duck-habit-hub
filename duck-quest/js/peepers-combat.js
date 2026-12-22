@@ -1,8 +1,8 @@
 /* Duckie Days Update 1 — Peepers' Lucky Boost for Peep (04-Combat.md §10).
    Implemented here: selection lifecycle, Attack / Defense / Max HP / Dodge /
    Regeneration / EXP / Coin boosts, the 1% SUPER Lucky Jackpot with a persisted
-   celebration, and the battle banner. Crit, Loot, Shiny, Rare and Mimic boosts are
-   selected and shown but their probability hooks are not wired yet. */
+   celebration, and the battle banner. Crit, Shiny and Mimic hooks are wired; Loot and Rare
+   are selected and shown but their probability hooks are not wired yet. */
 (function(){
   "use strict";
   const A=window.DuckieCompanionAbilities;
@@ -303,6 +303,21 @@
     return full?v:v/2;
   }
   window.DuckiePeepersMimic={half:()=>mimicBonus(false),full:()=>mimicBonus(true)};
+
+  // Critical boosts (§10.2): chance is additive points, damage multiplies the crit multiplier once.
+  window.DuckiePeepersCrit={
+    chance:()=>currentBoost()==="critChance"?state().value/100:0,
+    mult:()=>currentBoost()==="critDamage"?1+state().value/100:1
+  };
+
+  // Shiny Encounter Boost: every encounter shiny roll reads currentShinyRate(); hatching uses BASE_SHINY_RATE and is unaffected.
+  if(typeof currentShinyRate==="function"){
+    const oldShiny=currentShinyRate;
+    currentShinyRate=function(){
+      const r=oldShiny.apply(this,arguments);
+      return currentBoost()==="shiny"?Math.min(1,r+state().value/100):r;
+    };
+  }
 
   restorePending();
 })();
