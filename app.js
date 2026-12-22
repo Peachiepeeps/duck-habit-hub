@@ -8766,12 +8766,12 @@ const EMPTY_ROOM_FURNITURE = Object.freeze({
 const SHELF_DUCK_PERCHES = Object.freeze([
   // v24.117: these centers are calibrated to the actual six shelf ledges.
   // The visible bottom of a 500×500 duck sprite now lands on each black shelf line.
-  { left: 10.1, top: 31.3, width: 11.5 },
-  { left: 10.1, top: 43.8, width: 11.5 },
-  { left: 10.1, top: 56.8, width: 11.5 },
-  { left: 10.1, top: 69.3, width: 11.5 },
-  { left: 10.1, top: 81.2, width: 11.5 },
-  { left: 10.1, top: 94.4, width: 11.5 }
+  { left: 8.5, top: 31.3, width: 11.5 },
+  { left: 8.5, top: 43.8, width: 11.5 },
+  { left: 8.5, top: 56.8, width: 11.5 },
+  { left: 8.5, top: 69.3, width: 11.5 },
+  { left: 8.5, top: 81.2, width: 11.5 },
+  { left: 8.5, top: 94.4, width: 11.5 }
 ]);
 
 const DRESSER_DUCK_PERCH = Object.freeze({
