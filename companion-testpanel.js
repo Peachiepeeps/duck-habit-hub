@@ -61,6 +61,13 @@
     const tr = document.createElement("div"); tr.className = "row"; panel.appendChild(tr);
     add(tr, "Affection 49/50 taps (Para)", () => { C.unlock(save, "parapara"); C.get(save, "parapara").lifetimeTaps = 49; });
     add(tr, "Replay Mushi scene (then open Shiyu's or Yukine's Buddy Room)", () => { localStorage.setItem("duckieMushiScene_force", "1"); });
+    const replay = (parent, sib) => () => {
+      C.unlock(save, parent); C.setPlacement(save, parent, "placed");
+      window.DuckieReunionForce = parent;
+      setTimeout(() => window.dispatchEvent(new CustomEvent("duckie:companion-sibling-ready", { detail: { from: parent } })), 50);
+    };
+    add(tr, "Replay Nemu-Nemu reunion (Momoko's Home Hub)", replay("parapara", "nemunemu"));
+    add(tr, "Replay Mimori reunion (Momoko's Home Hub)", replay("renji", "mimori"));
     add(tr, "Reset companions", () => { delete save.companions; C.ensure(save); });
   }
 })();

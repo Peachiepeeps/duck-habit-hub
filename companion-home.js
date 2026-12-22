@@ -219,10 +219,11 @@
     renji:    { sib: "mimori",   intro: "Someone has come looking for Renji!",                 bubble: "Can I visit?",   welcome: "Mimori has joined your home! Would you like her to go take a nap, or stay here?" }
   };
   function startReunion(from) {
-    const cfg = REUNION[from];
-    if (!cfg || window.DuckieCompanionScene || rec(cfg.sib).unlocked) return;
-    if (!rec(from).flags.siblingReunionPending || owner(from) !== save.selectedCharacter || currentRoomView !== "main") return;
-    window.DuckieCompanionScene = { from, sib: cfg.sib, step: "intro", show: null };
+    const cfg = REUNION[from], force = window.DuckieReunionForce === from;
+    if (!cfg || window.DuckieCompanionScene || (!force && rec(cfg.sib).unlocked)) return;
+    if ((!force && !rec(from).flags.siblingReunionPending) || owner(from) !== save.selectedCharacter || currentRoomView !== "main") return;
+    window.DuckieReunionForce = null;
+    window.DuckieCompanionScene = { from, sib: cfg.sib, step: "intro", show: null, replay: force };
     open({ name: "reunion-intro", from });
   }
   function checkReunions() { Object.keys(REUNION).forEach(startReunion); }
@@ -236,7 +237,9 @@
     setTimeout(() => open({ name: "reunion-welcome", from: sc.from }), 700);
   });
   function finishReunion(from, nap) {
+    const replay = window.DuckieCompanionScene && window.DuckieCompanionScene.replay;
     C.completeSiblingReunion(save, from, nap);
+    if (replay) C.setPlacement(save, REUNION[from].sib, nap ? "inventory" : "placed");
     persist();
     window.DuckieCompanionScene = null;
     closeAll();
