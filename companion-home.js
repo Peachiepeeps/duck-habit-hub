@@ -98,7 +98,7 @@
   #cmpOverlay.on{display:flex}
   .cmp-card{position:relative;width:88%;max-height:86%;overflow:auto;background:#FFF1F6;border:2px solid #F0C4D6;border-radius:22px;padding:14px;color:#6B3F52;font-family:inherit;box-sizing:border-box}
   .cmp-x{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:0;background:#F6CFDD;color:#8A4A63;font-weight:700;cursor:pointer;line-height:1}
-  .cmp-title{text-align:center;font-weight:800;font-size:22px;margin:2px 40px 12px;letter-spacing:.06em;color:#B04A73;background:#fff;border:2px solid #F0C4D6;border-radius:16px;padding:5px 8px;box-shadow:0 2px 0 #F0C4D6,0 0 0 3px #FFE3EE}
+  .cmp-title{text-align:center;font-weight:800;font-size:20px;margin:2px 40px 12px;letter-spacing:.06em;color:#B04A73;background:#fff;border:2px solid #F0C4D6;border-radius:16px;padding:1px 8px;box-shadow:0 2px 0 #F0C4D6,0 0 0 3px #FFE3EE}
   .cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 12px}
   .cmp-tile{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;cursor:pointer;color:inherit}
   .cmp-portrait{width:100%;aspect-ratio:1;border-radius:20px;border:2px solid #E8B8CB;background:#fff;display:block}
