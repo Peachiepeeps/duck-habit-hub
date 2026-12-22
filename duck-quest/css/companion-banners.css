@@ -1,17 +1,17 @@
 /* Companion battle banners / victory notes (Update 1, 04-Combat.md §11–12). */
 .cb-host{box-sizing:border-box;width:100%;margin:4px 0;font-weight:700;font-size:12px;line-height:1.1}
 .cb-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:3px 0}
-.cb-card{box-sizing:border-box;min-height:34px;display:flex;align-items:center;gap:5px;padding:2px 5px;border:1.5px solid;border-radius:9px;min-width:0}
+.cb-card{box-sizing:border-box;min-height:28px;display:flex;align-items:center;gap:5px;padding:1px 5px;border:1.5px solid;border-radius:9px;min-width:0}
 .cb-card.cb-odd{grid-column:1 / -1;justify-self:center;width:calc(50% - 1.5px)}
-.cb-portrait{width:28px;height:28px;object-fit:contain;border-radius:8px;flex:none}
+.cb-portrait{box-sizing:border-box;width:24px;height:24px;padding:2px;object-fit:contain;background:#FFF9EE;border:1.5px solid #E9D8BD;border-radius:7px;flex:none}
 .cb-lines{display:flex;flex-direction:column;min-width:0;flex:1}
 .cb-lines span{white-space:nowrap;overflow:hidden;text-overflow:clip}
 .cb-lines i{display:block;height:1px;margin:1px 0}
 .cb-dim{opacity:.45}
-@media (max-width:360px){.cb-host{font-size:11px}.cb-portrait{width:24px;height:24px}}
+@media (max-width:360px){.cb-host{font-size:11px}.cb-portrait{width:20px;height:20px;padding:1.5px}}
 
 .cb-mushi{display:flex;align-items:center;gap:8px;padding:4px 8px;border:1.5px solid;border-radius:10px}
-.cb-mushi .cb-portrait{width:30px;height:30px}
+.cb-mushi .cb-portrait{width:26px;height:26px}
 .cb-mushi-lines{flex-direction:row;align-items:center;gap:8px;flex-wrap:nowrap;overflow:hidden}
 .cb-mushi-lines span{overflow:visible}
 .cb-divider{display:block;width:1.5px;align-self:stretch;min-height:14px;flex:none}
@@ -25,5 +25,5 @@
 .cb-note-text{display:flex;flex-direction:column;gap:2px}
 
 /* Recover the banner's height from the four small buttons only; Attack keeps its height. */
-#battleScreen .command-grid{grid-template-rows:minmax(62px,.82fr) repeat(2,minmax(max(46px,calc(72px - var(--cb-h,0px) / 2)),1fr))}
-@media (max-width:520px){#battleScreen .command-grid{grid-template-rows:minmax(58px,.78fr) repeat(2,minmax(max(46px,calc(68px - var(--cb-h,0px) / 2)),1fr))}}
+#battleScreen .command-grid{grid-template-rows:minmax(72px,1.3fr) repeat(2,minmax(max(46px,calc(72px - var(--cb-h,0px) / 2)),1fr))}
+@media (max-width:520px){#battleScreen .command-grid{grid-template-rows:minmax(68px,1.25fr) repeat(2,minmax(max(46px,calc(68px - var(--cb-h,0px) / 2)),1fr))}}
