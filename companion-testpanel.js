@@ -68,6 +68,7 @@
     };
     add(tr, "Replay Nemu-Nemu reunion (Momoko's Home Hub)", replay("parapara", "nemunemu"));
     add(tr, "Replay Mimori reunion (Momoko's Home Hub)", replay("renji", "mimori"));
+    add(tr, "Replay Peepers hunt (Peep's Home Hub, test only)", () => { window.DuckieHuntForce = { n: 0 }; });
     add(tr, "Reset companions", () => { delete save.companions; C.ensure(save); });
   }
 })();

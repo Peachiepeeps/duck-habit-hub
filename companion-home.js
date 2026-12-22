@@ -138,6 +138,7 @@
   .cmp-pop canvas{display:block;margin:0 auto;width:42%;aspect-ratio:1;border-radius:18px;background:#fff;border:2px solid #E8B8CB}
   #cmpBubble{position:absolute;z-index:91;right:3%;max-width:30%;padding:7px 10px;border-radius:16px;background:#fff;border:2px solid #E8B8CB;color:#8A4A63;font-weight:800;font-size:13px;line-height:1.2;cursor:pointer;display:none;box-shadow:0 2px 0 #F0C4D6;font-family:inherit}
   #cmpBubble.on{display:block}
+  .cmp-hunting .hotspot,.cmp-hunting .peep-hotspot,.cmp-hunting #taskShelfButton,.cmp-hunting #wingDuckSlots,.cmp-hunting #wingDuckSlots *{pointer-events:none!important}
   #cmpBubble::after{content:"";position:absolute;right:18px;bottom:-9px;width:14px;height:14px;background:#fff;border-right:2px solid #E8B8CB;border-bottom:2px solid #E8B8CB;transform:rotate(45deg)}
   `;
   document.head.appendChild(style);
@@ -268,6 +269,85 @@
     stay.addEventListener("click", () => finishReunion(from, false));
     row.append(nap, stay);
     card.appendChild(row);
+    return card;
+  }
+
+  // ---- Peepers hide-and-seek (§3.6) ---------------------------------------------
+  // Spots (user-directed): 1 behind Peep's foot, 2 almost fully behind the menu book,
+  // 3 on the Shelf of Ducks (behind anything placed there; falls back to the room's
+  // top-left furniture if the shelf room is not unlocked). While Peepers is visible, every
+  // other clickable room item is disabled (.cmp-hunting) so only Peepers can be tapped.
+  const HUNT_MSG = ["You spotted Peepers! But it escaped.", "You spotted Peepers! But it escaped.", "Peepers had fun, and decided to stay!"];
+  let hunt = null;
+  const wingUnlocked = () => Boolean(save.roomExpansion && save.roomExpansion.unlocked);
+  function huntSpot(n) {
+    const s = stage.getBoundingClientRect();
+    if (!s.width || !s.height) return null;
+    if (n === 0) {
+      const l = document.querySelector("#peepLayers"), r = l && l.getBoundingClientRect();
+      const cx = r && r.width ? (r.left + r.width / 2 - s.left) / s.width : 0.5;
+      return { x: Math.max(0.06, cx - 0.09), y: feetFraction() + 0.005, z: 19, view: "main", parent: stage };
+    }
+    if (n === 1) {
+      const b = document.querySelector("#roomBookImage"), r = b && b.getBoundingClientRect();
+      if (!r || !r.width) return null;
+      return { x: (r.left + r.width / 2 - s.left) / s.width + 0.12, y: (r.bottom - s.top) / s.height - 0.02, z: 7, view: "main", parent: stage };
+    }
+    if (wingUnlocked()) return { x: 0.74, y: 0.285, z: 42, view: "wing", parent: document.querySelector("#duckDisplayWing") };
+    return { x: 0.1, y: 0.27, z: 7, view: "main", parent: stage };
+  }
+  function huntOn() {
+    return (window.DuckieHuntForce || C.huntActive(save)) && save.selectedCharacter === "peep" && !window.DuckieCompanionScene && view.name === "closed";
+  }
+  function huntClear() {
+    if (hunt) { hunt.art.remove(); hunt.hit.remove(); hunt = null; }
+    stage.classList.remove("cmp-hunting");
+  }
+  async function syncHunt() {
+    if (!huntOn()) { huntClear(); return; }
+    const n = window.DuckieHuntForce ? window.DuckieHuntForce.n : C.huntProgress(save), spot = huntSpot(n);
+    if (!spot || currentRoomView !== spot.view || !spot.parent) { huntClear(); return; }
+    if (hunt && (hunt.n !== n || hunt.parent !== spot.parent)) huntClear();
+    if (!hunt) {
+      const box = await loadBox("peepers");
+      if (hunt || !huntOn()) return;
+      const art = el("div", "cmp-sprite"); art.style.zIndex = spot.z;
+      const img = el("img"); img.alt = ""; img.src = ART + INFO.peepers.normal;
+      art.appendChild(img);
+      const hit = el("div", "cmp-sprite"); hit.style.zIndex = 120;
+      const btn = el("button"); btn.type = "button"; btn.setAttribute("aria-label", "Something is hiding here");
+      btn.style.left = box.x0 * 100 + "%"; btn.style.top = box.y0 * 100 + "%";
+      btn.style.width = (box.x1 - box.x0) * 100 + "%"; btn.style.height = (box.y1 - box.y0) * 100 + "%";
+      let taken = false;
+      btn.addEventListener("click", ev => {
+        ev.stopPropagation();
+        const force = window.DuckieHuntForce;
+        if (taken || (!force && !C.huntActive(save))) return;
+        taken = true;
+        let r;
+        if (force) { force.n += 1; r = { count: force.n, final: force.n >= C.HUNT_DISCOVERIES }; if (r.final) window.DuckieHuntForce = null; }
+        else { r = C.registerHuntDiscovery(save); if (!r) return; persist(); }
+        huntClear();
+        open({ name: "reunion-hunt", count: r.count, final: r.final });
+        syncSprites(); syncPaw();
+      });
+      hit.appendChild(btn);
+      spot.parent.appendChild(art);
+      stage.appendChild(hit);
+      hunt = { art, hit, box, n, parent: spot.parent };
+    }
+    const dx = spot.x - (hunt.box.x0 + hunt.box.x1) / 2, dy = spot.y - hunt.box.y1;
+    const t = `translate(${dx * 100}%,${dy * 100}%)`;
+    hunt.art.style.transform = t; hunt.hit.style.transform = t;
+    stage.classList.add("cmp-hunting");
+  }
+  function renderHuntFound(v) {
+    const card = el("div", "cmp-card");
+    card.appendChild(el("div", "cmp-pop")).appendChild(portrait("peepers", ""));
+    card.appendChild(el("div", "cmp-pop", HUNT_MSG[v.count - 1]));
+    const ok = el("button", "cmp-btn", "Okay!"); ok.type = "button";
+    ok.addEventListener("click", () => { closeAll(); syncSprites(); syncPaw(); });
+    card.appendChild(ok);
     return card;
   }
 
@@ -487,14 +567,15 @@
     else if (view.name === "remove") card = confirmCard(view.id, `Would you like ${INFO[view.id].name} to go take a nap?`, "Take a Nap", "Stay Here", () => doPlacement(view.id, "inventory"), "profile");
     else if (view.name === "reunion-intro") card = renderReunionIntro(view.from);
     else if (view.name === "reunion-welcome") card = renderReunionWelcome(view.from);
+    else if (view.name === "reunion-hunt") card = renderHuntFound(view);
     overlay.appendChild(card);
   }
 
   paw.addEventListener("click", ev => { ev.stopPropagation(); if (owned().length) open({ name: "menu" }); });
   overlay.addEventListener("click", ev => { if (ev.target === overlay && !view.name.startsWith("reunion")) closeAll(); });
 
-  setInterval(() => { checkReunions(); syncSprites(); syncPaw(); if (view.name !== "closed" && !view.name.startsWith("reunion") && !owned().length) closeAll(); }, 400);
+  setInterval(() => { checkReunions(); syncSprites(); syncHunt().catch(() => {}); syncPaw(); if (view.name !== "closed" && !view.name.startsWith("reunion") && !owned().length) closeAll(); }, 400);
   syncSprites(); syncPaw();
 
-  window.DuckieCompanionHome = { open: () => open({ name: "menu" }), sync: () => { syncSprites(); syncPaw(); }, PREFS };
+  window.DuckieCompanionHome = { open: () => open({ name: "menu" }), sync: () => { syncSprites(); syncHunt().catch(() => {}); syncPaw(); }, PREFS };
 })();

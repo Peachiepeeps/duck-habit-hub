@@ -165,8 +165,37 @@
     return unlocked;
   }
 
+  // Peepers hide-and-seek (03-Companions.md §3.6). One roll per eligible Peep run.
+  // Flags only ever grow (true / larger numbers) so cloud merges cannot undo them.
+  const HUNT_CHANCE = 0.05, HUNT_DISCOVERIES = 3;
+  function rollPeepersHunt(save, rng){
+    const rec = get(save, "peepers");
+    if (!rec || rec.unlocked || rec.flags.huntStarted) return false;
+    rec.flags.huntRolls = (Number(rec.flags.huntRolls) || 0) + 1;
+    if ((rng || Math.random)() < HUNT_CHANCE) { rec.flags.huntStarted = true; return true; }
+    return false;
+  }
+  function huntActive(save){
+    const rec = get(save, "peepers");
+    return !!rec && !rec.unlocked && rec.flags.huntStarted === true;
+  }
+  function huntProgress(save){
+    return int(get(save, "peepers").flags.huntDiscoveries, 0, HUNT_DISCOVERIES);
+  }
+  // Returns { count, final } or null when there is no hunt to advance.
+  function registerHuntDiscovery(save, now){
+    if (!huntActive(save)) return null;
+    const rec = get(save, "peepers");
+    const count = Math.min(HUNT_DISCOVERIES, huntProgress(save) + 1);
+    rec.flags.huntDiscoveries = count;
+    const final = count >= HUNT_DISCOVERIES;
+    if (final) unlock(save, "peepers", now);
+    return { count, final };
+  }
+
   root.DuckieCompanions = {
-    ROSTER, MAX_AFFECTION, DAILY_TAP_CAP, SIBLING_TAP_THRESHOLD, TIER_STARTS,
+    ROSTER, MAX_AFFECTION, DAILY_TAP_CAP, SIBLING_TAP_THRESHOLD, TIER_STARTS, HUNT_CHANCE, HUNT_DISCOVERIES,
+    rollPeepersHunt, huntActive, huntProgress, registerHuntDiscovery,
     localDayKey, ensure, get, merge, unlock, tier, setPlacement, registerTap, completeSiblingReunion
   };
   if (typeof module !== "undefined" && module.exports) module.exports = root.DuckieCompanions;

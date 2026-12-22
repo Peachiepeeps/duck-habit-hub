@@ -152,3 +152,21 @@ test("introduction: never before first reunion, unlocks only the companion, does
     assert.notStrictEqual(api.resolve("minako"), "minako-intro");
   } finally { Math.random = realRandom; }
 });
+
+test("Peepers hunt: 5% roll, three discoveries, unlock stays in inventory", () => {
+  const S = { companions: {} };
+  assert.strictEqual(C.rollPeepersHunt(S, () => 0.9), false);
+  assert.strictEqual(C.huntActive(S), false);
+  assert.strictEqual(C.registerHuntDiscovery(S), null);
+  assert.strictEqual(C.rollPeepersHunt(S, () => 0.04), true);
+  assert.strictEqual(C.rollPeepersHunt(S, () => 0.0), false);
+  assert.strictEqual(C.huntActive(S), true);
+  assert.deepStrictEqual({ ...C.registerHuntDiscovery(S) }, { count: 1, final: false });
+  assert.deepStrictEqual({ ...C.registerHuntDiscovery(S) }, { count: 2, final: false });
+  assert.strictEqual(C.get(S, "peepers").unlocked, false);
+  assert.deepStrictEqual({ ...C.registerHuntDiscovery(S) }, { count: 3, final: true });
+  assert.strictEqual(C.get(S, "peepers").unlocked, true);
+  assert.strictEqual(C.huntActive(S), false);
+  assert.strictEqual(C.registerHuntDiscovery(S), null);
+  assert.strictEqual(C.rollPeepersHunt(S, () => 0.0), false);
+});
