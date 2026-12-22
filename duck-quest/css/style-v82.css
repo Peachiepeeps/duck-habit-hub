@@ -1953,6 +1953,12 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
   bottom:9% !important;
 }
 
+/* Momoko's source canvas draws her smaller than Peep/Shiyu at the same width, so widen her composite. */
+.battlefield.momoko-active .peep-combatant .battle-hero-composite{width:41% !important}
+@media (max-width:600px){
+  .battlefield.momoko-active .peep-combatant .battle-hero-composite{width:44% !important}
+}
+
 /* Miko: size every 96px-tall frame by HEIGHT, not width.
    Mock/Gun have wider canvases, so width-sizing made him shrink on attack. */
 .battlefield.miko-active .peep-combatant .battle-hero-composite,
