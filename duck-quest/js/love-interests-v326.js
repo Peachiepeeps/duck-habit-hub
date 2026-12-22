@@ -1912,11 +1912,12 @@ kiri: {
     return ids[Math.floor(Math.random() * ids.length)];
   }
 
-  // Test-only: ?parentTest=minako-first|minako-intro forces that scene at every Momoko encounter while the param is in the URL. Remove before release.
+  // Test-only: ?parentTest=minako-first|osamu-intro etc. forces that scene at every Momoko encounter while the param is in the URL. Remove before release.
   function takeParentTestScene(){
     try {
       const requested = new URLSearchParams(location.search).get('parentTest');
-      if (requested && requested.startsWith('minako')) return requested === 'minako' ? 'minako-first' : requested;
+      const parent = requested && requested.split('-')[0];
+      if (parent && PARENT_SCRIPTS[parent]) return requested === parent ? `${parent}-first` : requested;
     } catch (e) {}
     return null;
   }
