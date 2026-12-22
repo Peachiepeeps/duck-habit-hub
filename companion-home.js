@@ -291,7 +291,15 @@
       if (!r || !r.width) return null;
       return { x: (r.left + r.width / 2 - s.left) / s.width + 0.105, y: (r.bottom - s.top) / s.height - 0.01, z: 7, view: "main", parent: stage };
     }
-    return { x: 0.117, y: 0.415, z: 12, view: "main", parent: stage };
+    // Align with the first shelf perch (same math the perched ducks use) so a placed duck sits right over him.
+    const dl = document.querySelector("#furnitureDuckLayer"), lr = dl && dl.getBoundingClientRect();
+    if (!lr || !lr.width) return { x: 0.117, y: 0.395, z: 12, view: "main", parent: stage };
+    const pp = SHELF_DUCK_PERCHES[0];
+    return {
+      x: (lr.left + lr.width * pp.left / 100 - s.left) / s.width,
+      y: (lr.top + lr.height * pp.top / 100 + lr.width * pp.width / 200 - s.top) / s.height,
+      z: 12, view: "main", parent: stage
+    };
   }
   function huntOn() {
     return (window.DuckieHuntForce || C.huntActive(save)) && save.selectedCharacter === "peep" && !window.DuckieCompanionScene && view.name === "closed";
