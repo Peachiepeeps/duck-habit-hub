@@ -14,7 +14,7 @@
     nemunemu: { name: "Nemu-Nemu", normal: "Nemu-Nemu.png", alt: "Nemu-nemu-bounce.png", mode: "bounce", size: [247, 159], slot: [0.62, 0.03] },
     renji:    { name: "Renji",     normal: "Renji.png",     alt: "Renji-neutral.png",     mode: "alt",    size: [153, 250],     slot: [0.43, 0.035] },
     mimori:   { name: "Mimori",    normal: "Mimori.png",    alt: "Mimori-laugh.png",      mode: "alt",    size: [264, 199], slot: [0.80, 0.012] },
-    mushi:    { name: "Mushi",     normal: "Mushi.png",     alt: "Mushi-pout.png",        mode: "alt",    size: [359, 295], slot: [0.44, 0.012] },
+    mushi:    { name: "Mushi",     normal: "Mushi.png",     alt: "Mushi-pout.png",        mode: "alt",    size: [359, 295], slot: [0.39, 0.012] },
     peepers:  { name: "Peepers",   normal: "Peeper.png",    alt: "Peepers-squish.png",    mode: "bounce", size: [83, 82],   slot: [0.3, 0.012] }
   };
   const ORDER = ["parapara", "nemunemu", "renji", "mimori", "mushi", "peepers"];
