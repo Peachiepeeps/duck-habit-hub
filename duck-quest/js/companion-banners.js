@@ -53,7 +53,7 @@
         if(Array.isArray(part)){
           const cy0=y0+Math.round(part[0]*bh),cy1=y0+Math.round(part[1]*bh),ch=Math.max(1,cy1-cy0);
           const s=Math.max(bw,ch);o.width=s;o.height=s;
-          o.getContext("2d").drawImage(im,x0,cy0,bw,ch,Math.round((s-bw)/2),Math.round((s-ch)/2),bw,ch);
+          o.getContext("2d").drawImage(im,x0,cy0,bw,ch,Math.round((s-bw)/2),s-ch,bw,ch);
         }else{
           o.width=bw;o.height=bh;o.getContext("2d").drawImage(im,x0,y0,bw,bh,0,0,bw,bh);
         }
@@ -161,12 +161,12 @@
     if(!anchor) return;
     const box=document.createElement("div");
     box.id="companionNote";box.className="cb-note";box.setAttribute("role","status");
-    const crop=document.createElement("div");crop.className="cb-note-sprite";
-    const im=document.createElement("img");im.alt="";crop.append(im);trimmed(img,crop,u=>{im.src=u;});
+    const spriteBox=document.createElement("div");spriteBox.className="cb-note-sprite";
+    const im=document.createElement("img");im.alt="";spriteBox.append(im);trimmed(img,crop,u=>{im.src=u;});
     const txt=document.createElement("div");txt.className="cb-note-text";
     if(title){const t=document.createElement("strong");t.textContent=title;txt.append(t);}
     for(const l of lines){const d=document.createElement("div");d.textContent=l;txt.append(d);}
-    box.append(crop,txt);
+    box.append(spriteBox,txt);
     anchor.after(box);
     // Banners sit below the note.
     const banners=document.getElementById("companionBanners");
