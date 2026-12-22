@@ -1283,7 +1283,7 @@ kiri: {
   }
 
   // Scene sprites stand on Momoko's ground line, lifted so their feet clear the lighter-brown ground.
-  const SCENE_SPRITE_LIFT_PX = 56;
+  const SCENE_SPRITE_LIFT_PX = 33;
   function heroAlignedBottom(battlefield){
     if (!battlefield.clientHeight) return null;
     // Fall back to the scene's default 4% line when Momoko's battle sprite is not mounted (e.g. parent scenes).
