@@ -135,7 +135,7 @@
   .cmp-qty button{width:34px;height:34px;border-radius:10px;border:2px solid #F0C4D6;background:#fff;font-size:18px;font-weight:700;cursor:pointer}
   .cmp-note{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:330;width:80%;background:#FFE9F1;border:1px solid #F0C4D6;color:#8A4A63;border-radius:14px;padding:8px 10px;font-size:12px;text-align:center}
   .cmp-pop{text-align:center;font-size:15px;margin:8px 0}
-  .cmp-pop canvas{width:42%;aspect-ratio:1;border-radius:18px;background:#fff;border:2px solid #E8B8CB}
+  .cmp-pop canvas{display:block;margin:0 auto;width:42%;aspect-ratio:1;border-radius:18px;background:#fff;border:2px solid #E8B8CB}
   #cmpBubble{position:absolute;z-index:91;right:3%;max-width:30%;padding:7px 10px;border-radius:16px;background:#fff;border:2px solid #E8B8CB;color:#8A4A63;font-weight:800;font-size:13px;line-height:1.2;cursor:pointer;display:none;box-shadow:0 2px 0 #F0C4D6;font-family:inherit}
   #cmpBubble.on{display:block}
   #cmpBubble::after{content:"";position:absolute;right:18px;bottom:-9px;width:14px;height:14px;background:#fff;border-right:2px solid #E8B8CB;border-bottom:2px solid #E8B8CB;transform:rotate(45deg)}
