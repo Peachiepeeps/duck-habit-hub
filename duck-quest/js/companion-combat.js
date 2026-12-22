@@ -210,17 +210,7 @@
       if(progress.level>=MAX_LEVEL){progress.exp=0;break;}
     }
   }
-  function showMushiBox(lines){
-    const host=ui.battlefield||document.querySelector("#battlefield")||document.body;
-    const box=document.createElement("div");
-    box.className="mushi-bonus-box";
-    box.style.cssText="position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:60;background:rgba(255,255,255,.95);border:2px solid #f3a6c8;border-radius:12px;padding:8px 12px;font-size:13px;text-align:center;pointer-events:none";
-    const title=document.createElement("strong");title.textContent="Mushi's Bonus Rewards";
-    box.append(title);
-    lines.forEach(t=>{const d=document.createElement("div");d.textContent=t;box.append(d);});
-    host.append(box);
-    setTimeout(()=>box.remove(),4500);
-  }
+  function showMushiBox(lines){window.DuckieCompanionNotes?.mushi(lines);}
 
   const oldApplyRewards=applyRewards;
   applyRewards=function(rewards){
@@ -231,7 +221,7 @@
     rewards.exp=A.mushiBoost(base,mushi.affection);
     const result=oldApplyRewards.apply(this,arguments);
     const boosted=Math.max(0,Number(rewards.exp)||0);
-    const lines=[`+${boosted-Math.round(base*affectionRewardMultiplier())} EXP for Shiyu`];
+    const lines=[];
     const unlocked=Array.isArray(hubSave.unlockedCharacters)?hubSave.unlockedCharacters:[];
     const recipients=unlocked.filter(id=>id!=="shiyu"&&questSave[id]&&typeof questSave[id]==="object").map(id=>{
       const p=questSave[id];
@@ -241,15 +231,15 @@
     const out=A.distributeMushiShare(share,recipients,Math.random);
     if(out.recipient){
       addExpTo(questSave[out.recipient],out.exp);
-      lines.push(`${QUEST_CHARACTER_NAMES[out.recipient]||out.recipient} +${out.exp} EXP`);
+      lines.push(`${QUEST_CHARACTER_NAMES[out.recipient]||out.recipient} gained +${out.exp} EXP!`);
     }
     if(out.coins>0){
       hubSave.coins=Math.max(0,Number(hubSave.coins)||0)+out.coins;
       currentRun.coinsEarned+=out.coins;
-      lines.push(`+${out.coins} Pink Coins`);
+      lines.push(`Received +${out.coins} Coins!`);
     }
     persistAll();renderMeta();
-    showMushiBox(lines);
+    if(lines.length) showMushiBox(lines);
     return result;
   };
 
@@ -262,7 +252,7 @@
       const r=A.rechargeAfterBoss({active:mimori.active,ready:!fx.emergencyUsed});
       if(mimori.active&&fx.emergencyUsed){
         fx.emergencyUsed=!r.ready;
-        if(r.notify) setMessage("Mimori's Emergency Regeneration is ready again!");
+        if(r.notify) window.DuckieCompanionNotes?.mimoriReady();
       }
     }
     return result;
