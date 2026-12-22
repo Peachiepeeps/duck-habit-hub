@@ -86,7 +86,7 @@
   const other=owner==='shiyu'?'yukine':'shiyu';
   const host=$('host-sprite'),guest=$('guest-sprite'),book=$('book');
   const stage=$('stage');
-  host.classList.add('with-guest');guest.hidden=false;
+  host.classList.add('with-guest');guest.hidden=false;guest.style.setProperty('right','24%','important');
   host.dataset.character=owner;guest.dataset.character=other;
   const box=el('div','mushi-scene-box');
   const name=el('strong'),text=el('p'),step=el('small');
@@ -112,7 +112,7 @@
    setTimeout(()=>{
     box.remove();
     unlockMushi();
-    if(book)book.style.pointerEvents='';
+    if(book)book.style.pointerEvents='';guest.style.removeProperty('right');
     if(typeof resetScene==='function')resetScene();
     active=false;
     popup();
@@ -123,11 +123,11 @@
  }
  const css=el('style');
  css.textContent=`
-.mushi-scene-box{margin-top:8px;background:#fff4fb;border:2px solid #e2bfdc;border-radius:14px;padding:8px 12px;color:#584660;text-align:left;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.mushi-scene-box{position:relative;margin-top:8px;padding-right:84px!important;min-height:58px;background:#fff4fb;border:2px solid #e2bfdc;border-radius:14px;padding:8px 12px;color:#584660;text-align:left;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .mushi-scene-box strong{display:block;font-size:13px}
 .mushi-scene-box p{margin:3px 0 4px;font-size:13px;line-height:1.3}
 .mushi-scene-box small{opacity:.7;font-size:10px}
-.mushi-next{float:right;background:#aa68af;color:#fff;border:0;border-radius:999px;padding:6px 14px;font-weight:700}
+.mushi-next{position:absolute;right:8px;bottom:8px;background:#aa68af;color:#fff;border:0;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;line-height:1.3}
 .mushi-welcome-back{position:fixed;inset:0;z-index:500;display:flex;align-items:center;justify-content:center}
 .mushi-welcome{position:relative;width:min(86%,320px);background:#FAD6E7;border:3px solid #D95370;border-radius:18px;color:#A53E5C;text-align:center;padding:18px 16px 14px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .mushi-welcome canvas{height:110px;width:auto;max-width:80%;display:block;margin:0 auto}
