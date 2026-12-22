@@ -46,10 +46,15 @@
         let x0=w,y0=h,x1=-1,y1=-1;
         for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++)if(d[(y*w+xx)*4+3]>16){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(y<y0)y0=y;if(y>y1)y1=y;}
         if(x1<0) return;
-        const bw=x1-x0+1,bh=y1-y0+1,ch=part==="top"?Math.ceil(bh/2):bh;
-        // Pad onto a square so every portrait shares one icon shape.
-        const s=Math.max(bw,ch),o=document.createElement("canvas");o.width=s;o.height=s;
-        o.getContext("2d").drawImage(im,x0,y0,bw,ch,Math.round((s-bw)/2),Math.round((s-ch)/2),bw,ch);
+        const bw=x1-x0+1,bh=y1-y0+1;
+        // Icons keep the whole creature, padded onto a square so every portrait shares one shape.
+        const o=document.createElement("canvas");
+        if(part==="icon"){
+          const s=Math.max(bw,bh);o.width=s;o.height=s;
+          o.getContext("2d").drawImage(im,x0,y0,bw,bh,Math.round((s-bw)/2),Math.round((s-bh)/2),bw,bh);
+        }else{
+          o.width=bw;o.height=bh;o.getContext("2d").drawImage(im,x0,y0,bw,bh,0,0,bw,bh);
+        }
         cb(trimCache[key]=o.toDataURL());
       }catch(e){}
     };
@@ -58,7 +63,7 @@
 
   function portrait(pal){
     const im=document.createElement("img");
-    im.alt="";im.className="cb-portrait";trimmed(pal.img,"top",u=>{im.src=u;});
+    im.alt="";im.className="cb-portrait";trimmed(pal.img,"icon",u=>{im.src=u;});
     return im;
   }
   function momokoCards(){
@@ -155,7 +160,7 @@
     const box=document.createElement("div");
     box.id="companionNote";box.className="cb-note";box.setAttribute("role","status");
     const crop=document.createElement("div");crop.className="cb-note-sprite";
-    const im=document.createElement("img");im.alt="";crop.append(im);trimmed(img,"top",u=>{im.src=u;});
+    const im=document.createElement("img");im.alt="";crop.append(im);trimmed(img,"icon",u=>{im.src=u;});
     const txt=document.createElement("div");txt.className="cb-note-text";
     if(title){const t=document.createElement("strong");t.textContent=title;txt.append(t);}
     for(const l of lines){const d=document.createElement("div");d.textContent=l;txt.append(d);}
