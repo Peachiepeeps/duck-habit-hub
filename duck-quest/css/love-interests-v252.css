@@ -92,6 +92,14 @@
 #battleScreen .battle-ui.love-interest-dialogue-active #postFloorActions{
   display:none!important;
 }
+#battleScreen .battle-ui.love-interest-dialogue-active .battle-message strong{
+  display:block;
+  font-weight:900;
+  color:#8a1f4d;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  font-size:.82em;
+}
 #battleScreen .battle-ui.love-interest-dialogue-active .battle-message{
   min-height:68px!important;
   padding:12px 14px!important;

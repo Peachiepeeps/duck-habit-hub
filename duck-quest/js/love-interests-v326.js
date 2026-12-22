@@ -1281,14 +1281,13 @@ kiri: {
     img.style.bottom = adjustment?.bottom || heroAlignedBottom(battlefield) || "4%";
   }
 
-  // Scene sprites share Momoko's ground line: match the bottom of her rendered battle composite.
+  // Scene sprites share Momoko's ground line: use the same computed bottom as her battle composite.
   function heroAlignedBottom(battlefield){
     const hero = battlefield.querySelector(".peep-combatant .battle-hero-composite");
     if (!hero || !battlefield.clientHeight) return null;
-    const heroRect = hero.getBoundingClientRect();
-    if (!heroRect.height) return null;
-    const offset = battlefield.getBoundingClientRect().bottom - heroRect.bottom;
-    return `${Math.max(0, (offset / battlefield.clientHeight) * 100).toFixed(2)}%`;
+    const bottomPx = parseFloat(getComputedStyle(hero).bottom);
+    if (!Number.isFinite(bottomPx)) return null;
+    return `${Math.max(0, (bottomPx / battlefield.clientHeight) * 100).toFixed(2)}%`;
   }
 
   function setSceneSpriteSource(img, src, sceneId, charId){
