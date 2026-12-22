@@ -220,6 +220,7 @@
   }
 
   // ---- portraits ----------------------------------------------------------
+  const PORT = { parapara: { s: 0.94, dy: 0.04 }, nemunemu: { bottom: 0.05 }, mimori: { dy: 0.04 }, peepers: { s: 0.6 } };
   async function drawPortrait(canvas, id, src) {
     const box = await loadBox(id);
     const img = new Image();
@@ -227,10 +228,13 @@
       const W = img.naturalWidth, H = img.naturalHeight;
       const sw = (box.x1 - box.x0) * W, sh = (box.y1 - box.y0) * H;
       const size = 240; canvas.width = size; canvas.height = size;
-      const k = Math.min((size * 0.84) / sw, (size * 0.84) / sh);
+      const adj = PORT[id] || {};
+      const k = Math.min((size * 0.84) / sw, (size * 0.84) / sh) * (adj.s || 1);
       const ctx = canvas.getContext("2d");
       ctx.clearRect(0, 0, size, size);
-      ctx.drawImage(img, box.x0 * W, box.y0 * H, sw, sh, (size - sw * k) / 2, (size - sh * k) / 2, sw * k, sh * k);
+      let dy = (size - sh * k) / 2 + (adj.dy || 0) * size;
+      if (adj.bottom != null) dy = size - sh * k - adj.bottom * size;
+      ctx.drawImage(img, box.x0 * W, box.y0 * H, sw, sh, (size - sw * k) / 2, dy, sw * k, sh * k);
     };
     img.src = src || ART + INFO[id].normal;
   }
