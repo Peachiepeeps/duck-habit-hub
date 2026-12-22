@@ -296,7 +296,7 @@
     if (!lr || !lr.width) return { x: 0.117, y: 0.395, z: 12, view: "main", parent: stage };
     const pp = SHELF_DUCK_PERCHES[0];
     return {
-      x: (lr.left + lr.width * pp.left / 100 - s.left) / s.width - 0.016,
+      x: (lr.left + lr.width * pp.left / 100 - s.left) / s.width + 0.016,
       y: (lr.top + lr.height * pp.top / 100 + lr.width * pp.width / 200 - s.top) / s.height,
       z: 12, view: "main", parent: stage
     };
