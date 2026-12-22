@@ -133,7 +133,7 @@
     showSprites();
    },850);
   }
-  setMessage(speaker+': '+words);
+  setMessage(words, speaker);
   const holder=ui.eventChoiceActions;
   if(!holder)return;
   holder.innerHTML='';

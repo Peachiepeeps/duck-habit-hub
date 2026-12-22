@@ -1246,7 +1246,7 @@ kiri: {
       if (charId === "shiyu") return { scale: 1, bottom: "11%" };
       if (charId === "yukine") return { scale: 1.08, bottom: "11%" };
     }
-    return { scale: 1, bottom: "4%" };
+    return { scale: 1 };
   }
 
   function sceneLayer(){
@@ -1278,7 +1278,17 @@ kiri: {
     const scale = Number(adjustment?.scale) || 1;
     img.style.width = `${Math.round(img.naturalWidth * sourcePixelScale * scale)}px`;
     img.style.height = `${Math.round(img.naturalHeight * sourcePixelScale * scale)}px`;
-    img.style.bottom = adjustment?.bottom || "4%";
+    img.style.bottom = adjustment?.bottom || heroAlignedBottom(battlefield) || "4%";
+  }
+
+  // Scene sprites share Momoko's ground line: match the bottom of her rendered battle composite.
+  function heroAlignedBottom(battlefield){
+    const hero = battlefield.querySelector(".peep-combatant .battle-hero-composite");
+    if (!hero || !battlefield.clientHeight) return null;
+    const heroRect = hero.getBoundingClientRect();
+    if (!heroRect.height) return null;
+    const offset = battlefield.getBoundingClientRect().bottom - heroRect.bottom;
+    return `${Math.max(0, (offset / battlefield.clientHeight) * 100).toFixed(2)}%`;
   }
 
   function setSceneSpriteSource(img, src, sceneId, charId){
@@ -1465,7 +1475,14 @@ kiri: {
         }, 850);
       }
       const clean = cleanDialogueText(step.text);
-      message.textContent = step.speaker === "Narrator" ? clean : `${step.speaker}: ${clean}`;
+      message.textContent = "";
+      if (step.speaker === "Narrator") {
+        message.textContent = clean;
+      } else {
+        const name = document.createElement("strong");
+        name.textContent = `${step.speaker}: `;
+        message.append(name, document.createTextNode(clean));
+      }
       actions.innerHTML = "";
       const row = document.createElement("div");
       row.className = "love-interest-dialogue-actions";
