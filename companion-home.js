@@ -220,7 +220,7 @@
   }
 
   // ---- portraits ----------------------------------------------------------
-  const PORT = { parapara: { s: 0.94, dy: 0.04 }, nemunemu: { bottom: 0.05 }, mimori: { dy: 0.04 }, peepers: { s: 0.6 } };
+  const PORT = { parapara: { s: 0.94, dy: 0.04 }, nemunemu: { bottom: 0.05 }, mimori: { dy: 0.04 }, peepers: { s: 0.6, bottom: 0.05 } };
   async function drawPortrait(canvas, id, src) {
     const box = await loadBox(id);
     const img = new Image();
