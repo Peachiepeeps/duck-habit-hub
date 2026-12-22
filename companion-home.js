@@ -274,12 +274,10 @@
 
   // ---- Peepers hide-and-seek (§3.6) ---------------------------------------------
   // Spots (user-directed): 1 behind Peep's foot, 2 almost fully behind the menu book,
-  // 3 on the Shelf of Ducks (behind anything placed there; falls back to the room's
-  // top-left furniture if the shelf room is not unlocked). While Peepers is visible, every
+  // 3 on the left shelf unit (behind anything placed there). While Peepers is visible, every
   // other clickable room item is disabled (.cmp-hunting) so only Peepers can be tapped.
   const HUNT_MSG = ["You spotted Peepers! But it escaped.", "You spotted Peepers! But it escaped.", "Peepers had fun, and decided to stay!"];
   let hunt = null;
-  const wingUnlocked = () => Boolean(save.roomExpansion && save.roomExpansion.unlocked);
   function huntSpot(n) {
     const s = stage.getBoundingClientRect();
     if (!s.width || !s.height) return null;
@@ -293,8 +291,7 @@
       if (!r || !r.width) return null;
       return { x: (r.left + r.width / 2 - s.left) / s.width + 0.105, y: (r.bottom - s.top) / s.height - 0.01, z: 7, view: "main", parent: stage };
     }
-    if (wingUnlocked()) return { x: 0.74, y: 0.285, z: 42, view: "wing", parent: document.querySelector("#duckDisplayWing") };
-    return { x: 0.1, y: 0.27, z: 7, view: "main", parent: stage };
+    return { x: 0.1, y: 0.395, z: 12, view: "main", parent: stage };
   }
   function huntOn() {
     return (window.DuckieHuntForce || C.huntActive(save)) && save.selectedCharacter === "peep" && !window.DuckieCompanionScene && view.name === "closed";
