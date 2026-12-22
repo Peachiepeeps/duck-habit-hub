@@ -4773,16 +4773,11 @@ function syncMomokoBattleSize(){
   const wrap=ui.battleHeroComposite;
   if(!wrap) return;
   const img=wrap.querySelector("img");
-  if(activeCharacterId==="momoko" && window.DuckieSizeMomokoBattleSprite){
-    window.DuckieSizeMomokoBattleSprite(wrap);
-    return;
-  }
   ["width","height"].forEach(prop=>{
     wrap.style.removeProperty(prop);
     img?.style.removeProperty(prop);
   });
 }
-window.addEventListener("resize",()=>{ if(activeCharacterId==="momoko") syncMomokoBattleSize(); });
 
 function renderHeroVisuals(){
   const usesComposite=activeCharacterId!=="peep";
