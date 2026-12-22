@@ -1698,8 +1698,8 @@ kiri: {
     }
   };
   const PARENT_WELCOME = {
-    parapara: { title: 'Welcome Home, Para-Para!', body: 'Para-Para can now join Momoko in her Home Hub! Choose him from your inventory to welcome him home!', src: 'assets/companions/Para-Para.png', bounds: [199,1588,434,1816] },
-    renji:    { title: 'Welcome Home, Renji!',     body: 'Renji can now join Momoko in her Home Hub! Choose him from your inventory to welcome him home!',     src: 'assets/companions/Renji.png',     bounds: [559,1559,712,1809] }
+    parapara: { title: 'Welcome Home, Para-Para!', body: 'Para-Para can now join Momoko in her Home Hub! Choose him from your inventory to welcome him home!', src: 'assets/companions/Para-Para.png', bounds: [199,1588,434,1816], palette: { card: '#FDEEF5', border: '#D95370', text: '#A53E5C', frame: '#E8B8CB', button: '#D95370' } },
+    renji:    { title: 'Welcome Home, Renji!',     body: 'Renji can now join Momoko in her Home Hub! Choose him from your inventory to welcome him home!',     src: 'assets/companions/Renji.png',     bounds: [559,1559,712,1809], palette: { card: '#FFF3CB', border: '#E6C461', text: '#957832', frame: '#E6C461', button: '#E6C461' } }
   };
   const PARENT_INTRO_CHANCE = 0.05;
 
@@ -1811,27 +1811,28 @@ kiri: {
     state.rightPose = defaultScenePose(scene.rightId);
     updateSceneSprites(state);
     setTimeout(() => {
-      // Same layout as Mushi's welcome card (task-buddy-mushi-v425.js); Para's colours stay Para-themed.
+      // Same layout as Mushi's welcome card (task-buddy-mushi-v425.js); colours come from each parent's palette.
+      const pal = info.palette;
       const overlay = document.createElement('div');
       overlay.className = 'companion-welcome-overlay';
       overlay.style.cssText = 'position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;';
       const card = document.createElement('div');
       card.setAttribute('role', 'dialog');
       card.setAttribute('aria-modal', 'true');
-      card.style.cssText = 'position:relative;box-sizing:border-box;width:min(86%,320px);max-height:92vh;overflow:auto;padding:18px 16px 14px;text-align:center;background:#FDEEF5;color:#A53E5C;border:3px solid #D95370;border-radius:18px;box-shadow:0 4px 14px rgba(0,0,0,.25);font-family:inherit;';
+      card.style.cssText = `position:relative;box-sizing:border-box;width:min(86%,320px);max-height:92vh;overflow:auto;padding:18px 16px 14px;text-align:center;background:${pal.card};color:${pal.text};border:3px solid ${pal.border};border-radius:18px;box-shadow:0 4px 14px rgba(0,0,0,.25);font-family:inherit;`;
       const x = document.createElement('button');
       x.type = 'button'; x.setAttribute('aria-label', 'Close');
       x.textContent = '×';
-      x.style.cssText = 'position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:2px solid #D95370;background:#fff;color:#A53E5C;font-size:18px;line-height:1;padding:0;cursor:pointer;';
+            x.style.cssText = `position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:2px solid ${pal.border};background:#fff;color:${pal.text};font-size:18px;line-height:1;padding:0;cursor:pointer;`;
       const h = document.createElement('h2');
-      h.textContent = info.title; h.style.cssText = 'margin:6px 0;font-size:19px;color:#A53E5C;';
+            h.textContent = info.title; h.style.cssText = `margin:6px 0;font-size:19px;color:${pal.text};`;
       const body = document.createElement('p');
-      body.textContent = info.body; body.style.cssText = 'margin:0 0 10px;font-size:13px;line-height:1.35;color:#A53E5C;';
+            body.textContent = info.body; body.style.cssText = `margin:0 0 10px;font-size:13px;line-height:1.35;color:${pal.text};`;
       const ok = document.createElement('button');
       ok.type = 'button'; ok.textContent = 'Okay!';
-      ok.style.cssText = 'background:#D95370;color:#fff;border:0;border-radius:999px;padding:7px 24px;font-weight:700;cursor:pointer;';
+            ok.style.cssText = `background:${pal.button};color:#fff;border:0;border-radius:999px;padding:7px 24px;font-weight:700;cursor:pointer;`;
       const sprite = trimmedSpriteCanvas(info.src, 120);
-      sprite.style.cssText = 'display:block;width:120px;height:120px;margin:0 auto;border-radius:20px;border:2px solid #E8B8CB;background:#FFFFFF;';
+            sprite.style.cssText = `display:block;width:120px;height:120px;margin:0 auto;border-radius:20px;border:2px solid ${pal.frame};background:#FFFFFF;`;
       card.append(x, sprite, h, body, ok);
       overlay.append(card);
       document.body.append(overlay);
