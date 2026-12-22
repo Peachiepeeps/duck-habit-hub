@@ -1953,11 +1953,6 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
   bottom:9% !important;
 }
 
-/* Momoko's source canvas draws her smaller than Peep/Shiyu at the same width, so widen her composite. */
-.battlefield.momoko-active .peep-combatant .battle-hero-composite{width:41% !important}
-@media (max-width:600px){
-  .battlefield.momoko-active .peep-combatant .battle-hero-composite{width:44% !important}
-}
 
 /* Miko: size every 96px-tall frame by HEIGHT, not width.
    Mock/Gun have wider canvases, so width-sizing made him shrink on attack. */
@@ -2838,6 +2833,41 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
   .battlefield.annika-active.ocean-peep-raised .peep-combatant .battle-hero-composite{
     top:auto !important;
     bottom:13% !important;
+  }
+}
+
+/* =========================================================
+   Uniform playable battle sprites
+   Every hero composite is sized by HEIGHT and anchored to the floor
+   exactly like Peep's fighter (desktop 54%/6%, phone 56%/0%), so the
+   playable cast reads at the same scale across all characters.
+   Later and more specific than the per-character rules above.
+   ========================================================= */
+.battlefield:is(.momoko-active,.miko-active,.io-active,.miho-active,.annika-active,.shiyu-active,.angel-active) .peep-combatant .battle-hero-composite,
+.battlefield.ocean-peep-raised:is(.momoko-active,.miko-active,.io-active,.miho-active,.annika-active,.shiyu-active,.angel-active) .peep-combatant .battle-hero-composite{
+  position:absolute !important;
+  left:5% !important;
+  top:auto !important;
+  bottom:6% !important;
+  width:auto !important;
+  height:54% !important;
+  margin:0 !important;
+  display:grid !important;
+  place-items:end start !important;
+}
+.battlefield:is(.momoko-active,.miko-active,.io-active,.miho-active,.annika-active,.shiyu-active,.angel-active) .peep-combatant .battle-hero-composite img,
+.battlefield.ocean-peep-raised:is(.momoko-active,.miko-active,.io-active,.miho-active,.annika-active,.shiyu-active,.angel-active) .peep-combatant .battle-hero-composite img{
+  width:auto !important;
+  height:100% !important;
+  max-width:none !important;
+  max-height:none !important;
+  object-fit:contain !important;
+}
+@media(max-width:600px){
+  .battlefield:is(.momoko-active,.miko-active,.io-active,.miho-active,.annika-active,.shiyu-active,.angel-active) .peep-combatant .battle-hero-composite,
+  .battlefield.ocean-peep-raised:is(.momoko-active,.miko-active,.io-active,.miho-active,.annika-active,.shiyu-active,.angel-active) .peep-combatant .battle-hero-composite{
+    height:56% !important;
+    bottom:0 !important;
   }
 }
 
