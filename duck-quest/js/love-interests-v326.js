@@ -1917,45 +1917,10 @@ kiri: {
     return ids[Math.floor(Math.random() * ids.length)];
   }
 
-  // Test-only: ?parentTest=minako-first|osamu-intro etc. forces that scene at every Momoko encounter while the param is in the URL. Remove before release.
-  function takeParentTestScene(){
-    try {
-      const requested = new URLSearchParams(location.search).get('parentTest');
-      const parent = requested && requested.split('-')[0];
-      if (parent && PARENT_SCRIPTS[parent]) return requested === parent ? `${parent}-first` : requested;
-    } catch (e) {}
-    return null;
-  }
-
-  // Test-only: with ?parentTest=..., unlock Momoko, select her, and place Para-Para in the hub save, then reload once. Remove before release.
-  function seedParentTestSave(){
-    try {
-      if (!new URLSearchParams(location.search).get('parentTest')) return;
-      const key = 'duckHabitHubSave_v1';
-      const hub = JSON.parse(localStorage.getItem(key) || '{}');
-      const unlocked = Array.isArray(hub.unlockedCharacters) ? hub.unlockedCharacters : ['peep'];
-      if (unlocked.includes('momoko') && hub.companions?.items?.parapara?.placement === 'placed') return;
-      if (!unlocked.includes('peep')) unlocked.unshift('peep');
-      if (!unlocked.includes('momoko')) unlocked.push('momoko');
-      hub.unlockedCharacters = unlocked;
-      hub.selectedCharacter = 'momoko';
-      hub.companions = hub.companions && typeof hub.companions === 'object' ? hub.companions : {};
-      hub.companions.items = hub.companions.items && typeof hub.companions.items === 'object' ? hub.companions.items : {};
-      hub.companions.items.parapara = { unlocked: true, placement: 'placed', owner: 'momoko' };
-      localStorage.setItem(key, JSON.stringify(hub));
-      location.reload();
-    } catch (e) {}
-  }
-  seedParentTestSave();
-
   function maybeBeforeNextEncounter(continueFn){
     if (bypassNextRoll) { bypassNextRoll = false; return false; }
     if (open || !(isMiko() || activeCharacterId()==='annika' || activeCharacterId()==='shiyu' || activeCharacterId()==='momoko')) return false;
 
-    if (activeCharacterId()==='momoko') {
-      const forced = takeParentTestScene();
-      if (forced && PARENT_SCRIPTS.minako) return showScene(forced, continueFn);
-    }
 
     const data=load();
     const ids = eligibleScenes();
