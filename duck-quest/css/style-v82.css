@@ -2872,7 +2872,7 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
   /* Momoko's art has its feet at the bottom edge, so lift her to the same floor line as the enemies on phones. */
   .battlefield.momoko-active .peep-combatant .battle-hero-composite,
   .battlefield.momoko-active.ocean-peep-raised .peep-combatant .battle-hero-composite{
-    bottom:6% !important;
+    bottom:14% !important;
   }
 }
 
@@ -3510,7 +3510,7 @@ body:has(#battleScreen:not(.hidden)) .quest-shell{
   flex:1 1 300px;
   height:auto;
   align-self:stretch;
-  grid-template-rows:auto minmax(0,1fr);
+  grid-template-rows:auto auto minmax(0,1fr);
   padding-bottom:max(10px,env(safe-area-inset-bottom));
   border-bottom-left-radius:0;
   border-bottom-right-radius:0;

@@ -379,7 +379,7 @@
       const topEdge = lock && lock.offsetParent ? Math.min(b.top, lock.getBoundingClientRect().top) : b.top;
       const pawW = paw.offsetWidth || pawH;
       // Centre above the right arrow, leaving a gap so the two are not hit by accident.
-      top = Math.min(top, topEdge - s.top - pawH - 4);
+      top = Math.min(top, topEdge - s.top - pawH - 4 + 3);
       paw.style.left = Math.round(b.left + b.width / 2 - s.left - pawW / 2) + "px";
     } else {
       paw.style.left = "";
