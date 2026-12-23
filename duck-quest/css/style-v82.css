@@ -3745,17 +3745,21 @@ body:has(#battleScreen:not(.hidden)) .quest-shell{
     min-height:calc(100dvh - 62px);
     gap:8px;
   }
-  #battleScreen .battle-ui{min-height:292px;padding:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  #battleScreen .battle-ui{min-height:292px;padding:8px;padding-bottom:max(8px,env(safe-area-inset-bottom));grid-template-rows:auto auto auto;align-content:start}
   #battleScreen .battle-message{min-height:42px}
-  #battleScreen .command-grid{
-    grid-template-rows:repeat(3,minmax(0,1fr));
+  /* Command block sits directly under the ribbon for every character and companion count. */
+  #battleScreen #commandStage.command-stage{height:auto;min-height:0}
+  #battleScreen #commandGrid.command-grid{
+    height:auto;
+    grid-template-rows:repeat(3,minmax(56px,auto));
     gap:6px;
   }
+  #battleScreen #commandGrid .command-button{height:auto;min-height:56px}
   #battleScreen .command-button{padding:7px 8px}
   #battleScreen .attack-command strong{font-size:.84rem}
   #battleScreen .command-overlay,
   #battleScreen .command-overlay[data-kind="attack"]{padding:6px}
-  #battleScreen .command-overlay[data-kind="attack"] .skill-grid{gap:5px;grid-template-rows:repeat(4,minmax(58px,1fr))}
+  #battleScreen .command-overlay[data-kind="attack"] .skill-grid{gap:5px;grid-template-rows:repeat(4,minmax(58px,auto))}
   #battleScreen .command-overlay[data-kind="attack"] .skill-button{min-height:58px;padding:5px 6px}
   #battleScreen .command-overlay[data-kind="attack"] .skill-button strong{font-size:.62rem}
   #battleScreen .command-overlay[data-kind="attack"] .skill-button span{font-size:.46rem;line-height:1.22}

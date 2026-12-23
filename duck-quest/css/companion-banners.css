@@ -35,5 +35,6 @@
 
 /* Attack window: Back sits in its own top-right row, so no move card is covered. */
 #battleScreen .command-overlay[data-kind="attack"] .command-window-header{top:auto;bottom:6px;left:auto;right:6px;padding:0}
-#battleScreen .command-overlay[data-kind="attack"] .skill-grid{margin-top:0;height:calc(100% - 46px);min-height:0;grid-template-rows:repeat(4,minmax(0,1fr));gap:6px}
-#battleScreen .command-overlay[data-kind="attack"] .skill-button{min-height:0;height:100%}
+#battleScreen .command-overlay[data-kind="attack"]{overflow-y:auto}
+#battleScreen .command-overlay[data-kind="attack"] .skill-grid{margin-top:0;height:auto;min-height:0;grid-template-rows:repeat(4,minmax(58px,auto));gap:6px}
+#battleScreen .command-overlay[data-kind="attack"] .skill-button{min-height:58px;height:auto}
