@@ -25,6 +25,8 @@
 
 /* Fixed banner height so the companion tiles stay the same size in and out of battle. */
 #companionBanners{height:42px;min-height:42px;max-height:42px;overflow:hidden;margin:2px 0}
+#companionBanners:has(.cb-card:nth-child(n+3)){height:auto;min-height:0;max-height:none;overflow:visible;grid-template-rows:repeat(2,42px)}
+#companionBanners:has(.cb-card:nth-child(n+3)) .cb-card{height:42px}
 #companionBanners .cb-card{height:100%;padding:1px 5px;align-items:center}
 #companionBanners .cb-portrait{width:30px;height:30px}
 #companionBanners .cb-lines i{margin:0}

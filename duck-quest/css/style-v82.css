@@ -2709,9 +2709,10 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 .charm-art.family-treasure{--duck:#c5ace5;--beak:#f0b17a;--heart:#e5bf61;--sparkle:#ffd866;}
 .charm-art.family-shimmer.tier-rose-gold{--duck:#e8d9f4;--heart:#efabc0;--sparkle:#f8dc9a;}
 
-.battle-charm-strip{display:flex;justify-content:flex-end;gap:5px;margin:-3px 2px 7px;min-height:32px;}
-.battle-charm-pill{display:flex;align-items:center;gap:4px;padding:3px 6px;border:2px solid #9e777d;border-radius:999px;background:#fff8eb;font-size:.65rem;line-height:1;}
+.battle-charm-strip,.battle-top>.battle-charm-strip{display:flex;flex:0 0 auto;flex-wrap:nowrap;justify-content:flex-end;align-items:center;gap:3px;}
+.battle-charm-pill{display:flex;align-items:center;gap:3px;padding:1px 4px;border:2px solid #9e777d;border-radius:999px;background:#fff8eb;font-size:.6rem;line-height:1;}
 .battle-charm-pill .charm-art{flex:none;}
+.battle-charm-pill .charm-art.tiny{width:22px;height:24px;}
 
 @media(max-width:600px){
   .charm-book-heading{grid-template-columns:auto minmax(0,1fr);}
