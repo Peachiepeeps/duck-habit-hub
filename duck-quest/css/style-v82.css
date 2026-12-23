@@ -2871,6 +2871,11 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
     height:43% !important;
     bottom:0 !important;
   }
+  /* Momoko's PNG has ~8% transparent space above her figure, so her box is taller to match Peep's visible size. */
+  .battlefield:is(.momoko-active) .peep-combatant .battle-hero-composite,
+  .battlefield.ocean-peep-raised:is(.momoko-active) .peep-combatant .battle-hero-composite{
+    height:47% !important;
+  }
 }
 
 /* v24.124 — Candyland + compact Buddy Book + 10-heart affection */
