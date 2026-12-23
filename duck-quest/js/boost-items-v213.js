@@ -94,7 +94,7 @@
       add('exp-candy-large',4);
       hubSave[LARGE_CANDY_RECOVERY_KEY]=true;
       persist();
-      say('Restored 4 Large EXP Candies! They are now visible in Hub → Inventory → Battle Items. ♡');
+      say('Restored 4 Large EXP Candies! They are now under QUEST BOOSTS in the Token Shop. ♡');
       renderBoostShop();
     });
     holder.append(button);
