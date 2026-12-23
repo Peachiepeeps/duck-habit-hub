@@ -45,43 +45,6 @@ img[src*="enemies/puffer/"],img[src*="enemies/star-glider/"],img[src*="enemies/a
 .flame-spirit-summon-v359{position:absolute;z-index:75;width:clamp(42px,12%,80px);height:auto;object-fit:contain;image-rendering:pixelated;right:25%;top:28%;pointer-events:none;animation:wickFlameV359 .7s ease-in forwards}
 @keyframes wickFlameV359{0%{opacity:0;transform:translate(15px,18px) scale(.35)}30%{opacity:1;transform:translate(0,0) scale(1)}70%{opacity:1;transform:translate(-50px,20px) scale(1.15)}100%{opacity:0;transform:translate(-170px,75px) scale(.4)}}
 </style>
-<style id="v24408-shiyu-battle-size">
-/* Shiyu's idle art has ~8px of transparent padding at the head vs 1–2px
-   in the other OCs. A modest width increase corrects her visible body size.
-   Use Annika's well-tested footline so she's not sunk at the bottom. */
-#battlefield.shiyu-active .peep-combatant .battle-hero-composite,
-#battlefield.shiyu-active.ocean-peep-raised .peep-combatant .battle-hero-composite {
-  width:40% !important;
-  height:auto !important;
-  top:auto !important;
-  bottom:12% !important;
-}
-@media (max-width:600px){
-  #battlefield.shiyu-active .peep-combatant .battle-hero-composite,
-  #battlefield.shiyu-active.ocean-peep-raised .peep-combatant .battle-hero-composite {
-    width:43% !important;
-    bottom:13% !important;
-  }
-}
-</style>
-<style id="v24410-angel-battle-height">
-/* Angel's 74x97 idle sprite has almost the same 8px transparent top margin
-   as Shiyu (76x96). Anchor both to the same battle footline. */
-#battlefield.angel-active .peep-combatant .battle-hero-composite,
-#battlefield.angel-active.ocean-peep-raised .peep-combatant .battle-hero-composite {
-  width:40% !important;
-  height:auto !important;
-  top:auto !important;
-  bottom:12% !important;
-}
-@media (max-width:600px){
-  #battlefield.angel-active .peep-combatant .battle-hero-composite,
-  #battlefield.angel-active.ocean-peep-raised .peep-combatant .battle-hero-composite {
-    width:43% !important;
-    bottom:13% !important;
-  }
-}
-</style>
 <script id="v24410-battle-image-resilience">
 /* Error recovery for intermittently unavailable encounter sprite requests. */
 (() => {
