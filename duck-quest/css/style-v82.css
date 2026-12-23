@@ -2864,15 +2864,12 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
   object-fit:contain !important;
 }
 @media(max-width:600px){
+  /* All playable heroes share one floor line and height on phones. This block comes after the per-character rules, so it wins. */
   .battlefield:is(.momoko-active,.miko-active,.io-active,.miho-active,.annika-active,.shiyu-active,.angel-active) .peep-combatant .battle-hero-composite,
   .battlefield.ocean-peep-raised:is(.momoko-active,.miko-active,.io-active,.miho-active,.annika-active,.shiyu-active,.angel-active) .peep-combatant .battle-hero-composite{
+    top:auto !important;
     height:56% !important;
-    bottom:0 !important;
-  }
-  /* Momoko's art has its feet at the bottom edge, so lift her to the same floor line as the enemies on phones. */
-  .battlefield.momoko-active .peep-combatant .battle-hero-composite,
-  .battlefield.momoko-active.ocean-peep-raised .peep-combatant .battle-hero-composite{
-    bottom:18% !important;
+    bottom:16% !important;
   }
 }
 
