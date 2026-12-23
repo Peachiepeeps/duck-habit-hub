@@ -2872,7 +2872,7 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
   /* Momoko's art has its feet at the bottom edge, so lift her to the same floor line as the enemies on phones. */
   .battlefield.momoko-active .peep-combatant .battle-hero-composite,
   .battlefield.momoko-active.ocean-peep-raised .peep-combatant .battle-hero-composite{
-    bottom:15% !important;
+    bottom:18% !important;
   }
 }
 
