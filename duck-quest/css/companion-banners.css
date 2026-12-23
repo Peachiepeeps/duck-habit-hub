@@ -23,6 +23,15 @@
 .cb-note-sprite img{display:block;max-width:48px;max-height:48px;width:auto;height:auto;object-fit:contain}
 .cb-note-text{display:flex;flex-direction:column;gap:2px}
 
-/* Recover the banner's height from the four small buttons only; Attack keeps its height. */
-#battleScreen .command-grid{grid-template-rows:minmax(84px,2fr) repeat(2,minmax(max(40px,calc(60px - var(--cb-h,0px) / 2)),1fr))}
-@media (max-width:520px){#battleScreen .command-grid{grid-template-rows:minmax(78px,2fr) repeat(2,minmax(max(40px,calc(58px - var(--cb-h,0px) / 2)),1fr))}}
+/* Fixed banner height so the companion tiles stay the same size in and out of battle. */
+#companionBanners{height:42px;min-height:42px;max-height:42px;overflow:hidden;margin:2px 0}
+#companionBanners .cb-card{height:100%;padding:1px 5px;align-items:center}
+#companionBanners .cb-portrait{width:30px;height:30px}
+#companionBanners .cb-lines i{margin:0}
+#battleScreen .command-grid{grid-template-rows:minmax(84px,2fr) repeat(2,minmax(40px,1fr))}
+@media (max-width:520px){#battleScreen .command-grid{grid-template-rows:minmax(78px,2fr) repeat(2,minmax(40px,1fr))}}
+
+/* Attack window: Back sits in its own top-right row, so no move card is covered. */
+#battleScreen .command-overlay[data-kind="attack"] .command-window-header{top:auto;bottom:6px;left:auto;right:6px;padding:0}
+#battleScreen .command-overlay[data-kind="attack"] .skill-grid{margin-top:0;height:calc(100% - 46px);min-height:0;grid-template-rows:repeat(4,minmax(0,1fr));gap:6px}
+#battleScreen .command-overlay[data-kind="attack"] .skill-button{min-height:0;height:100%}

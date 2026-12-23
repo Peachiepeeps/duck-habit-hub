@@ -373,7 +373,17 @@
     const r = room.getBoundingClientRect(), pawH = paw.offsetHeight || s.width * 0.095;
     let top = r.top + r.height * 0.785 - s.top;
     const shelf = document.querySelector("#taskShelfButton");
-    if (shelf && shelf.offsetParent) top = Math.min(top, shelf.getBoundingClientRect().top - s.top - pawH - 4);
+    if (shelf && shelf.offsetParent) {
+      // The lock badge sits on top of the arrow, so clear whichever is higher.
+      const lock = shelf.querySelector("#taskShelfLock"), b = shelf.getBoundingClientRect();
+      const topEdge = lock && lock.offsetParent ? Math.min(b.top, lock.getBoundingClientRect().top) : b.top;
+      const pawW = paw.offsetWidth || pawH;
+      // Centre above the right arrow, leaving a gap so the two are not hit by accident.
+      top = Math.min(top, topEdge - s.top - pawH - 4);
+      paw.style.left = Math.round(b.left + b.width / 2 - s.left - pawW / 2) + "px";
+    } else {
+      paw.style.left = "";
+    }
     paw.style.top = Math.round(top) + "px";
   }
 

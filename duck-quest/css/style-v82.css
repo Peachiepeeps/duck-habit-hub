@@ -2869,6 +2869,11 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
     height:56% !important;
     bottom:0 !important;
   }
+  /* Momoko's art has its feet at the bottom edge, so lift her to the same floor line as the enemies on phones. */
+  .battlefield.momoko-active .peep-combatant .battle-hero-composite,
+  .battlefield.momoko-active.ocean-peep-raised .peep-combatant .battle-hero-composite{
+    bottom:6% !important;
+  }
 }
 
 /* v24.124 — Candyland + compact Buddy Book + 10-heart affection */

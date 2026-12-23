@@ -1265,24 +1265,21 @@ kiri: {
     return el;
   }
 
-  // Whole-pixel source scale used by scene sprites.
-  function sceneSourcePixelScale(battlefield){
-    const referenceHeight = 96;
-    const referenceDisplayHeight = Math.max(120, battlefield.clientHeight * 0.76);
-    return Math.max(1, Math.round(referenceDisplayHeight / referenceHeight));
+  // Shared display height for scene portraits, matching the playable battle sprites.
+  function sceneSpriteDisplayHeight(battlefield){
+    return Math.max(120, battlefield.clientHeight * 0.76);
   }
 
   function sizeSceneSprite(img, sceneId, charId){
     const battlefield = document.querySelector("#battlefield");
     if (!img || !battlefield || !img.naturalWidth || !img.naturalHeight) return;
-    // All battle portraits were drawn pixel-for-pixel against Miko's source
-    // sprite. Scale one source pixel by the same amount for every character so
-    // taller/shorter source canvases keep their intended height differences.
-    const sourcePixelScale = sceneSourcePixelScale(battlefield);
+    // Every portrait is drawn to the same height, so source canvases of
+    // 96px and 102px no longer show up as different sizes on screen.
     const adjustment = sceneSpriteAdjustments(sceneId, charId);
     const scale = Number(adjustment?.scale) || 1;
-    img.style.width = `${Math.round(img.naturalWidth * sourcePixelScale * scale)}px`;
-    img.style.height = `${Math.round(img.naturalHeight * sourcePixelScale * scale)}px`;
+    const height = Math.round(sceneSpriteDisplayHeight(battlefield) * scale);
+    img.style.setProperty("height", `${height}px`, "important");
+    img.style.setProperty("width", `${Math.round(img.naturalWidth * height / img.naturalHeight)}px`, "important");
     img.style.bottom = adjustment?.bottom || heroAlignedBottom(battlefield) || "4%";
   }
 

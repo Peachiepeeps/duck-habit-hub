@@ -20,14 +20,11 @@
   display:none!important;
 }
 
-/* Portraits share one source-pixel scale set by JS instead of being forced
-   into equal boxes. That preserves the height differences drawn into the
-   original 64x96 / 66x102 / 70x104 source files. */
+/* Portrait height is set by JS (shared display height); width follows the
+   source aspect ratio. */
 .love-interest-battle-sprite{
   position:absolute;
   bottom:4%;
-  width:auto!important;
-  height:auto!important;
   max-width:none!important;
   max-height:none!important;
   object-fit:none!important;

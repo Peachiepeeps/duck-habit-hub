@@ -182,5 +182,24 @@
   for(const id of ["continueButton","leaveEndlessButton"])
     document.getElementById(id)?.addEventListener("click",clearNote);
   window.addEventListener("resize",()=>fit(document.getElementById("companionBanners")));
-  setInterval(render,350);
+
+  // The Attack window sits inside #commandStage, which starts below the banners. Extend it upward so it covers them.
+  function alignAttackWindow(){
+    const win=document.getElementById("commandWindow");
+    const stage=document.getElementById("commandStage");
+    if(!win||!stage) return;
+    const banners=document.getElementById("companionBanners");
+    if(win.classList.contains("hidden")||!banners){
+      win.style.removeProperty("top");win.style.removeProperty("bottom");win.style.removeProperty("height");win.style.removeProperty("max-height");return;
+    }
+    const top=banners.getBoundingClientRect().top-stage.getBoundingClientRect().top;
+    win.style.setProperty("top",Math.min(0,top)+"px","important");
+    win.style.setProperty("bottom","0px","important");
+    win.style.setProperty("height","auto","important");
+    win.style.setProperty("max-height","none","important");
+  }
+  const attackWindow=document.getElementById("commandWindow");
+  if(attackWindow) new MutationObserver(alignAttackWindow).observe(attackWindow,{attributes:true,attributeFilter:["class"]});
+  window.addEventListener("resize",alignAttackWindow);
+  setInterval(()=>{render();alignAttackWindow();},350);
 })();
