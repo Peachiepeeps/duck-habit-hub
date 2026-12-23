@@ -2864,12 +2864,12 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
   object-fit:contain !important;
 }
 @media(max-width:600px){
-  /* All playable heroes share one floor line and height on phones. This block comes after the per-character rules, so it wins. */
+  /* Phone: match Peep's floor (bottom:0) and size (about 43% of the combatant height, which is Peep's rendered height). Comes after the per-character rules, so it wins. */
   .battlefield:is(.momoko-active,.miko-active,.io-active,.miho-active,.annika-active,.shiyu-active,.angel-active) .peep-combatant .battle-hero-composite,
   .battlefield.ocean-peep-raised:is(.momoko-active,.miko-active,.io-active,.miho-active,.annika-active,.shiyu-active,.angel-active) .peep-combatant .battle-hero-composite{
     top:auto !important;
-    height:56% !important;
-    bottom:16% !important;
+    height:43% !important;
+    bottom:0 !important;
   }
 }
 
