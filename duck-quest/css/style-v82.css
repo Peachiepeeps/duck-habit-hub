@@ -2865,17 +2865,18 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
   object-fit:contain !important;
 }
 @media(max-width:600px){
-  /* Phone: match Peep's floor (bottom:0) and size (about 43% of the combatant height, which is Peep's rendered height). Comes after the per-character rules, so it wins. */
+  /* Phone: match Peep's rendered fighter box (56% of the combatant height, floor 7% up). Comes after the per-character rules, so it wins. */
   .battlefield:is(.momoko-active,.miko-active,.io-active,.miho-active,.annika-active,.shiyu-active,.angel-active) .peep-combatant .battle-hero-composite,
   .battlefield.ocean-peep-raised:is(.momoko-active,.miko-active,.io-active,.miho-active,.annika-active,.shiyu-active,.angel-active) .peep-combatant .battle-hero-composite{
     top:auto !important;
-    height:43% !important;
-    bottom:0 !important;
+    height:56% !important;
+    bottom:7% !important;
   }
-  /* Momoko's PNG has ~8% transparent space above her figure, so her box is taller to match Peep's visible size. */
+  /* Momoko's PNG has about 8/96 transparent rows on top and 3/96 on the bottom, so her box is taller and sits lower to put her visible figure at Peep's visible size and floor. */
   .battlefield:is(.momoko-active) .peep-combatant .battle-hero-composite,
   .battlefield.ocean-peep-raised:is(.momoko-active) .peep-combatant .battle-hero-composite{
-    height:47% !important;
+    height:61.5% !important;
+    bottom:6% !important;
   }
 }
 
