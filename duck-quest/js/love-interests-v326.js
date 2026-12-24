@@ -1511,8 +1511,10 @@ kiri: {
          // V24.412: completed single-character conversations count toward playable unlock.
          // Do not count paired bonus scenes as two separate interactions.
          // Parent scenes count toward the parent's own playable counter (keyed by scene.parent).
+         // Original Characters (OCs) are playable but never count toward the Humanoid NPC 10-encounter unlock.
+         const OC_IDS = ['miho','annika','miko','momoko','shiyu'];
          const counterId = isParentScene ? scene.parent : scene.id;
-         if(CHARACTERS[counterId] && (isParentScene || !scene.id.includes('-'))){
+         if(CHARACTERS[counterId] && !OC_IDS.includes(counterId) && (isParentScene || !scene.id.includes('-'))){
            const encounterSave=load();ensureAll(encounterSave);
            const entry=encounterSave.loveInterests[counterId] || (encounterSave.loveInterests[counterId]={});
            const previous=Math.max(0,Math.floor(Number(entry.duckQuestEncountersV412)||0));
