@@ -1510,14 +1510,15 @@ kiri: {
         scene.reward();
          // V24.412: completed single-character conversations count toward playable unlock.
          // Do not count paired bonus scenes as two separate interactions.
-         // Parent scenes deliberately do not count toward this counter.
-         if(!isParentScene && CHARACTERS[scene.id] && !scene.id.includes('-')){
+         // Parent scenes count toward the parent's own playable counter (keyed by scene.parent).
+         const counterId = isParentScene ? scene.parent : scene.id;
+         if(CHARACTERS[counterId] && (isParentScene || !scene.id.includes('-'))){
            const encounterSave=load();ensureAll(encounterSave);
-           const entry=encounterSave.loveInterests[scene.id] || (encounterSave.loveInterests[scene.id]={});
+           const entry=encounterSave.loveInterests[counterId] || (encounterSave.loveInterests[counterId]={});
            const previous=Math.max(0,Math.floor(Number(entry.duckQuestEncountersV412)||0));
            entry.duckQuestEncountersV412=Math.min(10,previous+1);
            save(encounterSave);
-           if(previous===9){window.dispatchEvent(new CustomEvent('duckie-npc-quest-unlocked',{detail:{id:scene.id}}));}
+           if(previous===9){window.dispatchEvent(new CustomEvent('duckie-npc-quest-unlocked',{detail:{id:counterId}}));}
          }
          if(isRepeat){
           const cfg=CHARACTERS[scene.id], data=load();
