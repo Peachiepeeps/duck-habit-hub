@@ -153,6 +153,18 @@
     return result;
   }
 
+  // Gift affection: pointsPerGift comes from the item's preference (fav/neu/dis).
+  // Returns the affection actually gained after the MAX_AFFECTION clamp.
+  function giveGift(save, id, pointsPerGift, quantity){
+    const rec = get(save, id);
+    if (!rec) return 0;
+    const n = int(quantity, 0, Number.MAX_SAFE_INTEGER);
+    const before = rec.affection;
+    rec.affection = Math.min(MAX_AFFECTION, rec.affection + int(pointsPerGift, 0, MAX_AFFECTION) * n);
+    rec.gifts.given += n;
+    return rec.affection - before;
+  }
+
   // Called once the sibling reunion finishes; unlocks the sibling exactly once.
   function completeSiblingReunion(save, id, nap, now){
     const sibling = SIBLING_UNLOCKS[id];
@@ -196,7 +208,7 @@
   root.DuckieCompanions = {
     ROSTER, MAX_AFFECTION, DAILY_TAP_CAP, SIBLING_TAP_THRESHOLD, TIER_STARTS, HUNT_CHANCE, HUNT_DISCOVERIES,
     rollPeepersHunt, huntActive, huntProgress, registerHuntDiscovery,
-    localDayKey, ensure, get, merge, unlock, tier, setPlacement, registerTap, completeSiblingReunion
+    localDayKey, ensure, get, merge, unlock, tier, setPlacement, registerTap, giveGift, completeSiblingReunion
   };
   if (typeof module !== "undefined" && module.exports) module.exports = root.DuckieCompanions;
 })(typeof window !== "undefined" ? window : globalThis);

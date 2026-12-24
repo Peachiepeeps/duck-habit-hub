@@ -27,6 +27,19 @@ test("merge is monotonic: unlock OR, taps and affection take the max", () => {
   assert.strictEqual(stale.items.parapara.unlocked, true);
 });
 
+test("giveGift adds preference points, counts gifts and clamps at max affection", () => {
+  const save = C.ensure({});
+  C.unlock(save, "parapara");
+  assert.strictEqual(C.giveGift(save, "parapara", 5, 2), 10);
+  assert.strictEqual(C.get(save, "parapara").affection, 10);
+  assert.strictEqual(C.get(save, "parapara").gifts.given, 2);
+  C.get(save, "parapara").affection = 998;
+  assert.strictEqual(C.giveGift(save, "parapara", 5, 1), 2);
+  assert.strictEqual(C.get(save, "parapara").affection, C.MAX_AFFECTION);
+  assert.strictEqual(C.giveGift(save, "parapara", 5, 3), 0);
+  assert.strictEqual(C.get(save, "parapara").gifts.given, 6);
+});
+
 test("daily taps cap at 25 and reset on a new local day; lifetime taps never reset", () => {
   const save = C.ensure({});
   C.unlock(save, "parapara");

@@ -552,8 +552,7 @@
   function commitGift(id, itemId, qty) {
     const n = Math.max(1, Math.min(10, inventoryQuantity(itemId), qty));
     if (inventoryQuantity(itemId) < 1 || !removeInventoryItem(itemId, n)) { open({ name: "gift", id, sel: null }); return; }
-    const r = rec(id);
-    r.affection = Math.min(C.MAX_AFFECTION, r.affection + POINTS[prefOf(id, itemId)] * n);
+    C.giveGift(save, id, POINTS[prefOf(id, itemId)], n);
     persist();
     open({ name: "closed" });
     const img = sprites[id] && sprites[id].querySelector("img");
