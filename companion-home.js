@@ -460,6 +460,9 @@
     right.appendChild(bar);
     const give = el("button", "cmp-link", "Give Gift"); give.type = "button";
     give.addEventListener("click", () => open({ name: "gift", id, sel: null }));
+    if (r.affection >= C.MAX_AFFECTION) {
+      right.append(el("div", "cmp-note", `${INFO[id].name}’s affection is already full, but you can still spoil them with gifts!`));
+    }
     right.append(give, home);
     top.append(left, right);
     card.appendChild(top);
@@ -531,11 +534,6 @@
     const max = Math.max(1, Math.min(10, inventoryQuantity(item)));
     const card = el("div", "cmp-card");
     card.appendChild(xBtn(() => open({ name: "gift", id, sel: item })));
-    if (rec(id).affection >= C.MAX_AFFECTION) {
-      const n = el("div", "cmp-note", `${INFO[id].name}’s affection is already full, but you can still spoil them with gifts!`);
-      card.appendChild(n);
-      card.style.paddingTop = "52px";
-    }
     const q = Math.min(v.qty, max);
     const p = el("div", "cmp-pop");
     p.append("Give ", Object.assign(el("b"), { textContent: `${item0.name} ×${q}` }), ` to ${INFO[id].name}?`);
@@ -557,8 +555,9 @@
     const r = rec(id);
     r.affection = Math.min(C.MAX_AFFECTION, r.affection + POINTS[prefOf(id, itemId)] * n);
     persist();
-    open({ name: "profile", id });
-    if (profileCanvas) animate(id, src => drawPortrait(profileCanvas, id, src));
+    open({ name: "closed" });
+    const img = sprites[id] && sprites[id].querySelector("img");
+    if (img) animate(id, src => { img.src = src; });
   }
 
   function doPlacement(id, to) {
