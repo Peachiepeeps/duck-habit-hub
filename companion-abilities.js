@@ -222,6 +222,7 @@
   //   b wonder bonus, s plushbun share, q chance a later plan overwrite turns an
   //   enemy slot back into an ordinary enemy, single = share of non-mystery
   //   rolls that are a single enemy.
+  // TODO VERIFY: single = 0.67 is a placeholder; no source found in 04-Combat.md or gimmick-encounters-v288.js.
   function stageRareConversion({ p, a = 0, gb = 0, m = 0, g = 0, b = 0, s = 0, q = 0, single = 0.67, v }){
     const M = (1 - p) * (1 - a) * (1 - gb) * (1 - m) * single;
     const rPorc = p, rPlush = M * s * (1 - g) * (1 - b), rGim = M * g;
