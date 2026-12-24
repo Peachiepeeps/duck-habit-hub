@@ -240,6 +240,32 @@
     return { ...out, delta };
   }
 
+  // Per-family card-chance weights for the Rare baseline (user-confirmed, total 95).
+  // Plushbun is estimated; Pippa, Rotten Egg, and Quackers use the default 8.
+  const RARE_FAMILY_WEIGHTS = {
+    porcupin: 2,
+    plushbun: 5,
+    ufono: 6,
+    "lucky-cat": 8,
+    "ghost-girl": 10,
+    pippa: 8,
+    "artist-friend": 8,
+    "angy-duck": 8,
+    quackers: 8,
+    "rotten-egg": 8,
+    "sock-gremlin": 12,
+    bownny: 12
+  };
+
+  // Each eligible family's share of the rare mass: weight / total weight.
+  function rareFamilyShares(families) {
+    const list = families.filter((f) => RARE_FAMILY_WEIGHTS[f] > 0);
+    const total = list.reduce((sum, f) => sum + RARE_FAMILY_WEIGHTS[f], 0);
+    const shares = {};
+    for (const f of list) shares[f] = RARE_FAMILY_WEIGHTS[f] / total;
+    return shares;
+  }
+
   const api = {
     stageRareConversion,
     TABLES, BOOSTS, JACKPOT_CHANCE, tierIndex, pick,
@@ -248,7 +274,8 @@
     regenAmount, emergencyAmount, rechargeAfterBoss,
     mushiBoost, mushiShareAmount, distributeMushiShare,
     boostWeights, selectBoost, peepersStrength, mimicStrength, jackpotRolls,
-    distributeJackpotLevels, jackpotCoinAmount, carryFraction, eggBranches, applyRareBudget
+    distributeJackpotLevels, jackpotCoinAmount, carryFraction, eggBranches, applyRareBudget,
+    RARE_FAMILY_WEIGHTS, rareFamilyShares
   };
   root.DuckieCompanionAbilities = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;

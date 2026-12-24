@@ -107,6 +107,21 @@ test("Rotten Egg branch and shared Rare budget", () => {
   assert.strictEqual(A.applyRareBudget({ rare: [0.1], ordinary: [0.05] }, 20).delta, 0.05);
 });
 
+test("Rare family shares: weight over total, Ghost Girl at 10 of 95", () => {
+  const all = Object.keys(A.RARE_FAMILY_WEIGHTS);
+  const shares = A.rareFamilyShares(all);
+  const sum = Object.values(shares).reduce((a, b) => a + b, 0);
+  assert.ok(Math.abs(sum - 1) < 1e-9);
+  assert.ok(Math.abs(shares["ghost-girl"] - 10 / 95) < 1e-9);
+  assert.ok(Math.abs(shares["plushbun"] - 5 / 95) < 1e-9);
+});
+
+test("Rare family shares: unknown families are excluded", () => {
+  const shares = A.rareFamilyShares(["ufono", "not-a-family"]);
+  assert.deepStrictEqual(Object.keys(shares), ["ufono"]);
+  assert.strictEqual(shares.ufono, 1);
+});
+
 test("stage rare conversion: rare mass grows by delta, ordinary shrinks by delta", () => {
   const base = { p: .07, a: .05, gb: .05, m: .02, g: .04, b: 0, s: .06, q: .38 };
   const v = 12;
