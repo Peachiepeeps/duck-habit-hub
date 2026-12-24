@@ -1425,6 +1425,24 @@ kiri: {
     });
   }
 
+  // V24.412: completed single-character conversations count toward playable unlock.
+  // Do not count paired bonus scenes as two separate interactions.
+  // Parent scenes count toward the parent's own playable counter (keyed by scene.parent).
+  // Original Characters (OCs) are playable but never count toward the Humanoid NPC 10-encounter unlock.
+  // Counting happens when the interaction starts.
+  function countQuestEncounter(scene){
+    const isParentScene = Boolean(scene.parent);
+    const OC_IDS = ['miho','annika','miko','momoko','shiyu'];
+    const counterId = isParentScene ? scene.parent : scene.id;
+    if(!CHARACTERS[counterId] || OC_IDS.includes(counterId) || (!isParentScene && scene.id.includes('-'))) return;
+    const encounterSave=load();ensureAll(encounterSave);
+    const entry=encounterSave.loveInterests[counterId] || (encounterSave.loveInterests[counterId]={});
+    const previous=Math.max(0,Math.floor(Number(entry.duckQuestEncountersV412)||0));
+    entry.duckQuestEncountersV412=Math.min(10,previous+1);
+    save(encounterSave);
+    if(previous===9){window.dispatchEvent(new CustomEvent('duckie-npc-quest-unlocked',{detail:{id:counterId}}));}
+  }
+
   function showScene(sceneId, onFinished){
     const scene = SCENES[sceneId];
     if (!scene || open) return false;
@@ -1436,6 +1454,7 @@ kiri: {
 
     open = true;
     markSceneUi(true);
+    countQuestEncounter(scene);
     const encounterLabel = document.querySelector("#encounterLabel");
     if (encounterLabel) encounterLabel.textContent = `${scene.kicker || "LOVE INTEREST"} · ${scene.title}`;
 
@@ -1508,20 +1527,6 @@ kiri: {
         const isParentScene = Boolean(scene.parent);
         const isRepeat = !isParentScene && !scene.id.includes("-") && Boolean(load().loveInterests?.[scene.id]?.encountered);
         scene.reward();
-         // V24.412: completed single-character conversations count toward playable unlock.
-         // Do not count paired bonus scenes as two separate interactions.
-         // Parent scenes count toward the parent's own playable counter (keyed by scene.parent).
-         // Original Characters (OCs) are playable but never count toward the Humanoid NPC 10-encounter unlock.
-         const OC_IDS = ['miho','annika','miko','momoko','shiyu'];
-         const counterId = isParentScene ? scene.parent : scene.id;
-         if(CHARACTERS[counterId] && !OC_IDS.includes(counterId) && (isParentScene || !scene.id.includes('-'))){
-           const encounterSave=load();ensureAll(encounterSave);
-           const entry=encounterSave.loveInterests[counterId] || (encounterSave.loveInterests[counterId]={});
-           const previous=Math.max(0,Math.floor(Number(entry.duckQuestEncountersV412)||0));
-           entry.duckQuestEncountersV412=Math.min(10,previous+1);
-           save(encounterSave);
-           if(previous===9){window.dispatchEvent(new CustomEvent('duckie-npc-quest-unlocked',{detail:{id:counterId}}));}
-         }
          if(isRepeat){
           const cfg=CHARACTERS[scene.id], data=load();
           if(cfg){
