@@ -92,8 +92,10 @@ test("Jackpot: only EXP/Coin boosts roll, levels spill over, overflow converts",
   const full = A.distributeJackpotLevels({ affection: 1000, peepRoom: 100, others: [] }, () => 0);
   assert.strictEqual(full.overflowCoins, 0);
   assert.strictEqual(A.jackpotCoinAmount(500), 600000);
-  assert.strictEqual(A.carryFraction(500, 1000, 4000), 2000);
-  assert.strictEqual(A.carryFraction(999, 1000, 10), 9);
+  // Real rule: expNeeded(level) = 80 + (level-1)*25 (level 50 = 1305, level 51 = 1330, level 100 = 2555).
+  assert.strictEqual(A.carryFraction(652, 1305, 2555), 1276);
+  assert.strictEqual(A.carryFraction(1304, 1305, 1330), 1328);
+  assert.strictEqual(A.carryFraction(0, 1305, 1330), 0);
 });
 
 test("Rotten Egg branch and shared Rare budget", () => {
