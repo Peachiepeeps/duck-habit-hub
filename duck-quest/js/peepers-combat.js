@@ -378,7 +378,7 @@
       const roll=Math.random();
       if(roll<conv.porcupin){if(G)G.setCooldown(cd);return {type:"enemy",enemyId:"porcupin"};}
       if(roll<conv.porcupin+conv.plushbun){if(G)G.setCooldown(cd);return {type:"enemy",enemyId:"plushbun"};}
-      if(roll<conv.porcupin+conv.plushbun+conv.gimmick&&G){const g=G.roll();if(g)return g;}
+      if(roll<conv.porcupin+conv.plushbun+conv.gimmick&&G){const g=G.roll(A.RARE_FAMILY_WEIGHTS);if(g)return g;}
       return result;
     };
   }

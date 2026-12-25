@@ -358,7 +358,17 @@
   // left out of the pool before selection, so the cooldown is never consumed.
   function fashionReady(){try{return Boolean(window.DuckieSockFashionShared?.achievable(hubSave,activeCharacterId));}catch(error){return false;}}
   function eligibleGimmicks(){return fashionReady()?GIMMICKS:GIMMICKS.filter(id=>id!=='sock-gremlin'&&id!=='bownny');}
-  function rollGimmickEncounter(){const pool=eligibleGimmicks();if(!pool.length)return null;generationCooldown=COOLDOWN_NORMAL_ENCOUNTERS;return {type:'gimmick',gimmick:pick(pool)};}
+  // weights (optional) maps family id to a relative weight; families without a weight are skipped. No map = uniform.
+  function pickWeighted(pool,weights){
+    if(!weights)return pick(pool);
+    const usable=pool.filter(id=>weights[id]>0);
+    const total=usable.reduce((sum,id)=>sum+weights[id],0);
+    if(!usable.length||!(total>0))return null;
+    let roll=Math.random()*total;
+    for(const id of usable){roll-=weights[id];if(roll<0)return id;}
+    return usable[usable.length-1];
+  }
+  function rollGimmickEncounter(weights){const pool=eligibleGimmicks();if(!pool.length)return null;const gimmick=pickWeighted(pool,weights);if(!gimmick)return null;generationCooldown=COOLDOWN_NORMAL_ENCOUNTERS;return {type:'gimmick',gimmick};}
   // Read/write hooks used by the Peepers Rare Encounter budget; cooldown semantics stay owned by this file.
   window.DuckieGimmickRare={cooldown:()=>generationCooldown,setCooldown:n=>{generationCooldown=Math.max(0,Number(n)||0);},rate:currentGimmickRate,hasEligible:()=>eligibleGimmicks().length>0,roll:rollGimmickEncounter};
   if(typeof buildEncounterFromPool==='function'){
