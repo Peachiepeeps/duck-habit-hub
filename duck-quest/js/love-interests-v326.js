@@ -1853,6 +1853,16 @@ kiri: {
     }, 500);
   }
 
+  const GENERAL_POOL_IDS=['lukio','shinobu','cheryln','hibiki','devlin','yuzuru','westley','circe','quin','kiri','midori','luka','cybil','nico','nene','moriko','jenson'];
+
+  function liveRedStringTarget(){
+    try{
+      const buff=JSON.parse(localStorage.getItem('duckieRedStringV412')||'null');
+      if(buff&&Number(buff.expiresAt)>Date.now()&&Number(buff.multiplier)===3)return buff.target||null;
+    }catch(e){}
+    return null;
+  }
+
   function eligibleScenes(){
     const data = load();
     const root = ensureAll(data);
@@ -1862,12 +1872,17 @@ kiri: {
     if(activeCharacterId()==='miho'){
       const mihoIds=['ranger','lovell','collin','beau','ein','ideno','hinaru'];
       const unseen=mihoIds.filter(id=>!root.loveInterests[id].encountered);
-      return unseen.length?unseen:mihoIds;
+      const mihoPool=unseen.length?unseen:mihoIds;
+      const mihoRed=liveRedStringTarget();
+      if(mihoRed && mihoIds.includes(mihoRed) && !mihoPool.includes(mihoRed)) mihoPool.push(mihoRed);
+      return mihoPool;
     }
     if(activeCharacterId()==='annika'){
       for(const name of ['shin','bubble','lain','tamao'])if(!root.loveInterests[name].encountered)ids.push(name);
       if(root.loveInterests.shin.encountered&&root.loveInterests.tamao.encountered&&!root.pairScenes.shinTamao.cardsGranted)ids.push('shin-tamao');
       if(root.loveInterests.bubble.encountered&&root.loveInterests.lain.encountered&&!root.pairScenes.bubbleLain.cardsGranted)ids.push('bubble-lain');
+      const annikaRed=liveRedStringTarget();
+      if(annikaRed && ['shin','bubble','lain','tamao'].includes(annikaRed) && !ids.includes(annikaRed)) ids.push(annikaRed);
       return ids.length?ids:['shin','bubble','lain','tamao']; // Repeat encounters: duck + card, never reaward outfit.
     }
 
@@ -1900,6 +1915,9 @@ kiri: {
     if (root.loveInterests.luka.encountered && root.loveInterests.cybil.encountered && !root.pairScenes.lukaCybil.cardsGranted) ids.push("luka-cybil");
     if (root.loveInterests.nico.encountered && root.loveInterests.nene.encountered && !root.pairScenes.nicoNene.cardsGranted) ids.push("nico-nene");
     if (root.loveInterests.moriko.encountered && root.loveInterests.jenson.encountered && !root.pairScenes.morikoJenson.cardsGranted) ids.push("moriko-jenson");
+    // A live Red String target stays eligible even after it has been met.
+    const redTarget=liveRedStringTarget();
+    if(redTarget && GENERAL_POOL_IDS.includes(redTarget) && !ids.includes(redTarget)) ids.push(redTarget);
     return ids;
   }
 
