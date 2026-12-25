@@ -74,7 +74,7 @@ jobs:
             fi
             git mv -- "$src" "$dest"
             count=$((count+1))
-          done < <(find .github/workflows -maxdepth 1 -type f ! -name 'duckie-days-updates.yml' \( -name '*install*' -o -name 'fix*' -o -name 'update*' -o -name 'repair*' -o -name 'normalize*' -o -name '*duckie-days*' -o -name '*task-buddy*' -o -name '*mimic*' \) -print0)
+          done < <(find .github/workflows -maxdepth 1 -type f ! -name 'duckie-days-updates.yml' -exec grep -lZ 'UPDATE-ONLY' {} + 2>/dev/null || true)
           echo "Archived $count obsolete workflow files."
           git add -A -- .github/workflows .github/workflow-archive
           if ! git diff --cached --quiet; then
