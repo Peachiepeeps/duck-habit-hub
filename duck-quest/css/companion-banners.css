@@ -1,0 +1,40 @@
+/* Companion battle banners / victory notes (Update 1, 04-Combat.md §11–12). */
+.cb-host{box-sizing:border-box;width:100%;margin:4px 0;font-weight:700;font-size:12px;line-height:1.1}
+.cb-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:3px 0}
+.cb-card{box-sizing:border-box;display:flex;align-items:flex-start;gap:6px;padding:3px 5px;border:1.5px solid;border-radius:9px;min-width:0}
+.cb-card.cb-odd{grid-column:1 / -1;justify-self:center;width:calc(50% - 1.5px)}
+.cb-portrait{box-sizing:border-box;width:32px;height:32px;padding:1px;object-fit:contain;background:#FFFFFF;border:1.5px solid #222;border-radius:6px;flex:none}
+.cb-lines{display:flex;flex-direction:column;min-width:0;flex:1}
+.cb-lines span{white-space:nowrap;overflow:hidden;text-overflow:clip}
+.cb-lines i{display:block;height:1px;margin:1px 0}
+.cb-dim{opacity:.45}
+@media (max-width:360px){.cb-host{font-size:11px}}
+
+.cb-mushi{display:flex;align-items:center;gap:8px;padding:4px 8px;border:1.5px solid;border-radius:10px}
+.cb-mushi-lines{flex-direction:row;align-items:center;gap:8px;flex-wrap:nowrap;overflow:hidden}
+.cb-mushi-lines span{overflow:visible}
+.cb-divider{display:block;width:1.5px;align-self:stretch;min-height:14px;flex:none}
+.cb-mushi.cb-two-line .cb-mushi-lines{flex-direction:column;align-items:stretch;gap:0}
+.cb-mushi.cb-two-line .cb-divider{width:auto;height:1.5px;min-height:0;align-self:stretch;margin:2px 0}
+
+.cb-note{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px;margin:8px auto 0;max-width:100%;
+  background:#FFF5F9;border:2px dashed #F3A6C8;border-radius:12px;color:#7A4A5E;font-size:13px;text-align:left}
+.cb-note-sprite{width:48px;height:48px;display:flex;align-items:center;justify-content:center;flex:none}
+.cb-note-sprite img{display:block;max-width:48px;max-height:48px;width:auto;height:auto;object-fit:contain}
+.cb-note-text{display:flex;flex-direction:column;gap:2px}
+
+/* Fixed banner height so the companion tiles stay the same size in and out of battle. */
+#companionBanners{height:42px;min-height:42px;max-height:42px;overflow:hidden;margin:2px 0}
+#companionBanners:has(.cb-card:nth-child(n+3)){height:auto;min-height:0;max-height:none;overflow:visible;grid-template-rows:repeat(2,42px)}
+#companionBanners:has(.cb-card:nth-child(n+3)) .cb-card{height:42px}
+#companionBanners .cb-card{height:100%;padding:1px 5px;align-items:center}
+#companionBanners .cb-portrait{width:30px;height:30px}
+#companionBanners .cb-lines i{margin:0}
+#battleScreen .command-grid{grid-template-rows:repeat(3,minmax(0,1fr))}
+@media (max-width:520px){#battleScreen .command-grid{grid-template-rows:repeat(3,minmax(0,1fr))}}
+
+/* Attack window: Back sits in its own top-right row, so no move card is covered. */
+#battleScreen .command-overlay[data-kind="attack"] .command-window-header{top:auto;bottom:6px;left:auto;right:6px;padding:0}
+#battleScreen .command-overlay[data-kind="attack"]{overflow-y:auto}
+#battleScreen .command-overlay[data-kind="attack"] .skill-grid{margin-top:0;height:calc(100% - 46px);min-height:0;grid-template-rows:repeat(4,minmax(58px,1fr));gap:6px}
+#battleScreen .command-overlay[data-kind="attack"] .skill-button{min-height:58px;height:100%}

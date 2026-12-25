@@ -26,6 +26,8 @@
       name: "Miko",
       sprites: { idle1: MIKO_IDLE_1, idle2: MIKO_IDLE_2, smug: MIKO_SMUG }
     },
+    minako:{name:'Minako',duckId:'minako-duck',cardId:'r-love-minako',sprites:{idle1:'assets/love-interests/minako/Minako-idle-1.png',idle2:'assets/love-interests/minako/Minako-idle-2.png',happy:'assets/love-interests/minako/Minako-happy.png'},outfitIds:['dress-minako-yukata','minako-hairpin','shoes-minako-sandals']},
+    osamu:{name:'Osamu',duckId:'osamu-duck',cardId:'r-love-osamu',sprites:{idle1:'assets/love-interests/osamu/Osamu-idle-1.png',idle2:'assets/love-interests/osamu/Osamu-idle-2.png',happy:'assets/love-interests/osamu/Osamu-happy.png'},outfitIds:['top-osamu-sweater','bottom-osamu-shorts']},
     momoko:{name:'Momoko',sprites:{idle1:'assets/characters/momoko/base/Momoko-sprite-idle-1.png',idle2:'assets/characters/momoko/base/Momoko-sprite-idle-2.png',happy:'assets/characters/momoko/base/Momoko-sprite-happy.png'}},
     lukio: {
       name: "Lukio",
@@ -1103,6 +1105,7 @@ kiri: {
 
     if (!Array.isArray(data.characterUnlockedItems.annika)) data.characterUnlockedItems.annika = [];
     if (!Array.isArray(data.characterUnlockedItems.shiyu)) data.characterUnlockedItems.shiyu = [];
+    if (!Array.isArray(data.characterUnlockedItems.momoko)) data.characterUnlockedItems.momoko = [];
     if (data.loveInterests?.yukine?.outfitUnlocked) {
       for (const piece of CHARACTERS.yukine.outfitIds) if (!data.characterUnlockedItems.shiyu.includes(piece)) data.characterUnlockedItems.shiyu.push(piece);
     }
@@ -1123,7 +1126,7 @@ kiri: {
     data.loveInterestPairs.nicoNene = data.loveInterestPairs.nicoNene && typeof data.loveInterestPairs.nicoNene === "object" ? data.loveInterestPairs.nicoNene : {};
     data.loveInterestPairs.morikoJenson = data.loveInterestPairs.morikoJenson && typeof data.loveInterestPairs.morikoJenson === "object" ? data.loveInterestPairs.morikoJenson : {};
 
-    for (const key of ["lukio", "shinobu", "cheryln", "hibiki", "devlin", "yuzuru", "westley", "circe", "quin", "kiri", "midori", "luka", "cybil", "nico", "nene", "moriko", "jenson", "shin", "bubble", "lain", "tamao", "ranger", "lovell", "collin", "beau", "ein", "ideno", "hinaru", "yukine"]) {
+    for (const key of ["lukio", "shinobu", "cheryln", "hibiki", "devlin", "yuzuru", "westley", "circe", "quin", "kiri", "midori", "luka", "cybil", "nico", "nene", "moriko", "jenson", "shin", "bubble", "lain", "tamao", "ranger", "lovell", "collin", "beau", "ein", "ideno",     "hinaru", "yukine", "minako", "osamu"]) {
       data.loveInterests[key] = data.loveInterests[key] && typeof data.loveInterests[key] === "object" ? data.loveInterests[key] : {};
     }
     return {
@@ -1178,7 +1181,7 @@ kiri: {
     if (options.grantOutfit) {
       state.outfitUnlocked = true;
       for (const piece of cfg.outfitIds) {
-        const target=key==='yukine'?data.characterUnlockedItems.shiyu:(['shin','bubble','lain','tamao'].includes(key)?data.characterUnlockedItems.annika:(['ranger','lovell','collin','beau','ein','ideno','hinaru'].includes(key)?data.characterUnlockedItems.miho:data.characterUnlockedItems.miko));
+        const target=(key==='minako'||key==='osamu')?data.characterUnlockedItems.momoko:key==='yukine'?data.characterUnlockedItems.shiyu:(['shin','bubble','lain','tamao'].includes(key)?data.characterUnlockedItems.annika:(['ranger','lovell','collin','beau','ein','ideno','hinaru'].includes(key)?data.characterUnlockedItems.miho:data.characterUnlockedItems.miko));
         if (!target.includes(piece)) target.push(piece);
       }
     }
@@ -1243,7 +1246,7 @@ kiri: {
       if (charId === "shiyu") return { scale: 1, bottom: "11%" };
       if (charId === "yukine") return { scale: 1.08, bottom: "11%" };
     }
-    return { scale: 1, bottom: "4%" };
+    return { scale: 1 };
   }
 
   function sceneLayer(){
@@ -1262,20 +1265,34 @@ kiri: {
     return el;
   }
 
+  // Shared display height for scene portraits, matching the playable battle sprites.
+  function sceneSpriteDisplayHeight(battlefield){
+    return Math.max(120, battlefield.clientHeight * 0.76);
+  }
+
   function sizeSceneSprite(img, sceneId, charId){
     const battlefield = document.querySelector("#battlefield");
     if (!img || !battlefield || !img.naturalWidth || !img.naturalHeight) return;
-    // All battle portraits were drawn pixel-for-pixel against Miko's source
-    // sprite. Scale one source pixel by the same amount for every character so
-    // taller/shorter source canvases keep their intended height differences.
-    const referenceHeight = 96;
-    const referenceDisplayHeight = Math.max(120, battlefield.clientHeight * 0.76);
-    const sourcePixelScale = referenceDisplayHeight / referenceHeight;
+    // Every portrait is drawn to the same height, so source canvases of
+    // 96px and 102px no longer show up as different sizes on screen.
     const adjustment = sceneSpriteAdjustments(sceneId, charId);
     const scale = Number(adjustment?.scale) || 1;
-    img.style.width = `${Math.round(img.naturalWidth * sourcePixelScale * scale)}px`;
-    img.style.height = `${Math.round(img.naturalHeight * sourcePixelScale * scale)}px`;
-    img.style.bottom = adjustment?.bottom || "4%";
+    const height = Math.round(sceneSpriteDisplayHeight(battlefield) * scale);
+    img.style.setProperty("height", `${height}px`, "important");
+    img.style.setProperty("width", `${Math.round(img.naturalWidth * height / img.naturalHeight)}px`, "important");
+    img.style.bottom = adjustment?.bottom || heroAlignedBottom(battlefield) || "4%";
+  }
+
+  // Scene sprites stand on Momoko's ground line, lifted so their feet clear the lighter-brown ground.
+  const SCENE_SPRITE_LIFT_PX = 22;
+  function heroAlignedBottom(battlefield){
+    if (!battlefield.clientHeight) return null;
+    // Fall back to the scene's default 4% line when Momoko's battle sprite is not mounted (e.g. parent scenes).
+    const hero = battlefield.querySelector(".peep-combatant .battle-hero-composite");
+    const heroBottom = hero ? parseFloat(getComputedStyle(hero).bottom) : NaN;
+    const bottomPx = Number.isFinite(heroBottom) ? heroBottom : battlefield.clientHeight * 0.04;
+    // Whole pixels avoid sub-pixel placement, which resamples the sprite and blurs it.
+    return `${Math.max(0, Math.round(bottomPx + SCENE_SPRITE_LIFT_PX))}px`;
   }
 
   function setSceneSpriteSource(img, src, sceneId, charId){
@@ -1324,6 +1341,11 @@ kiri: {
   }
 
   function sceneRewardItems(scene,isRepeat=false){
+    if(scene.parent){
+      const cfg=CHARACTERS[scene.parent];
+      if(scene.kind==="repeat") return [`${cfg.name} Duck ×1`,`${cfg.name} Trading Card ×1`];
+      return [`${cfg.name} Duck`,...(scene.parent==="minako"?["Momoko’s Yukata","Momoko’s Hairpin","Momoko’s Sandals"]:["Momoko’s Sweater","Momoko’s Shorts"]),`${cfg.name} Trading Card`];
+    }
     if(isRepeat && !scene.id.includes("-")) return [`${scene.title} Duck ×1`, `${scene.title} Trading Card ×1`];
     if (scene.id.includes("-")) {
       return scene.title.split(" + ").map(name => `${name} Trading Card`);
@@ -1341,7 +1363,7 @@ kiri: {
     label.className="mini-label";
     label.textContent="OBTAINED!";
     const title=document.createElement("h3");
-    title.textContent=scene.id.includes("-")?"Reunion Rewards!":`${scene.title} Rewards!`;
+    title.textContent=scene.id.includes("-")&&!scene.parent?"Reunion Rewards!":`${scene.parent?CHARACTERS[scene.parent].name:scene.title} Rewards!`;
     const list=document.createElement("div");
     list.className="love-interest-reward-list-v290";
     sceneRewardItems(scene,isRepeat).forEach(item=>{
@@ -1363,7 +1385,7 @@ kiri: {
     // Hide the entire normal battle layer while the scene portraits are on the
     // battlefield. In particular, hiding the whole commandStage removes the
     // giant empty mobile command area and guarantees there is only ONE Miko.
-    const selectors = ["#battlefield > .peep-combatant", "#enemyCombatant", "#enemyCombatant2", "#buddyCombatant", "#chestLayer", "#commandStage", "#postFloorActions", "#questCardRewardV311"];
+    const selectors = ["#battlefield > .peep-combatant", "#enemyCombatant", "#enemyCombatant2", "#buddyCombatant", "#chestLayer", "#commandStage", "#postFloorActions", "#questCardRewardV311", "#companionBanners", "#companionNote"];
     selectors.forEach(selector => {
       const node = document.querySelector(selector);
       if (!node) return;
@@ -1403,6 +1425,24 @@ kiri: {
     });
   }
 
+  // V24.412: completed single-character conversations count toward playable unlock.
+  // Do not count paired bonus scenes as two separate interactions.
+  // Parent scenes count toward the parent's own playable counter (keyed by scene.parent).
+  // Original Characters (OCs) are playable but never count toward the Humanoid NPC 10-encounter unlock.
+  // Counting happens when the interaction starts.
+  function countQuestEncounter(scene){
+    const isParentScene = Boolean(scene.parent);
+    const OC_IDS = ['miho','annika','miko','momoko','shiyu'];
+    const counterId = isParentScene ? scene.parent : scene.id;
+    if(!CHARACTERS[counterId] || OC_IDS.includes(counterId) || (!isParentScene && scene.id.includes('-'))) return;
+    const encounterSave=load();ensureAll(encounterSave);
+    const entry=encounterSave.loveInterests[counterId] || (encounterSave.loveInterests[counterId]={});
+    const previous=Math.max(0,Math.floor(Number(entry.duckQuestEncountersV412)||0));
+    entry.duckQuestEncountersV412=Math.min(10,previous+1);
+    save(encounterSave);
+    if(previous===9){window.dispatchEvent(new CustomEvent('duckie-npc-quest-unlocked',{detail:{id:counterId}}));}
+  }
+
   function showScene(sceneId, onFinished){
     const scene = SCENES[sceneId];
     if (!scene || open) return false;
@@ -1414,6 +1454,7 @@ kiri: {
 
     open = true;
     markSceneUi(true);
+    countQuestEncounter(scene);
     const encounterLabel = document.querySelector("#encounterLabel");
     if (encounterLabel) encounterLabel.textContent = `${scene.kicker || "LOVE INTEREST"} · ${scene.title}`;
 
@@ -1457,7 +1498,14 @@ kiri: {
         }, 850);
       }
       const clean = cleanDialogueText(step.text);
-      message.textContent = step.speaker === "Narrator" ? clean : `${step.speaker}: ${clean}`;
+      message.textContent = "";
+      if (step.speaker === "Narrator") {
+        message.textContent = clean;
+      } else {
+        const name = document.createElement("strong");
+        name.textContent = `${step.speaker}:`;
+        message.append(name, document.createTextNode(` ${clean}`));
+      }
       actions.innerHTML = "";
       const row = document.createElement("div");
       row.className = "love-interest-dialogue-actions";
@@ -1475,19 +1523,10 @@ kiri: {
         next.disabled = true;
         if (state.expressionTimer) { clearTimeout(state.expressionTimer); state.expressionTimer = null; }
         stopSceneAnimation();
-        state.heart.classList.remove("hidden");
-        const isRepeat = !scene.id.includes("-") && Boolean(load().loveInterests?.[scene.id]?.encountered);
+        if(!scene.parent) state.heart.classList.remove("hidden");
+        const isParentScene = Boolean(scene.parent);
+        const isRepeat = !isParentScene && !scene.id.includes("-") && Boolean(load().loveInterests?.[scene.id]?.encountered);
         scene.reward();
-         // V24.412: completed single-character conversations count toward playable unlock.
-         // Do not count paired bonus scenes as two separate interactions.
-         if(CHARACTERS[scene.id] && !scene.id.includes('-')){
-           const encounterSave=load();ensureAll(encounterSave);
-           const entry=encounterSave.loveInterests[scene.id] || (encounterSave.loveInterests[scene.id]={});
-           const previous=Math.max(0,Math.floor(Number(entry.duckQuestEncountersV412)||0));
-           entry.duckQuestEncountersV412=Math.min(10,previous+1);
-           save(encounterSave);
-           if(previous===9){window.dispatchEvent(new CustomEvent('duckie-npc-quest-unlocked',{detail:{id:scene.id}}));}
-         }
          if(isRepeat){
           const cfg=CHARACTERS[scene.id], data=load();
           if(cfg){
@@ -1520,7 +1559,8 @@ kiri: {
           }
         };
 
-        actions.append(buildSceneRewardPopup(scene,closeScene,isRepeat));
+        if(scene.kind==="intro") buildCompanionWelcomePopup(scene,state,closeScene);
+        else actions.append(buildSceneRewardPopup(scene,closeScene,isRepeat));
         actions.classList.remove("hidden");
       });
       row.append(next);
@@ -1541,7 +1581,7 @@ kiri: {
     const data = load();
     const root = ensureAll(data);
     let shouldSave = false;
-    for (const key of ["lukio", "shinobu", "cheryln", "hibiki", "devlin", "yuzuru", "westley", "circe", "quin", "kiri", "midori", "luka", "cybil", "nico", "nene", "moriko", "jenson", "shin", "bubble", "lain", "tamao", "ranger", "lovell", "collin", "beau", "ein", "ideno", "hinaru", "yukine"]) {
+    for (const key of ["lukio", "shinobu", "cheryln", "hibiki", "devlin", "yuzuru", "westley", "circe", "quin", "kiri", "midori", "luka", "cybil", "nico", "nene", "moriko", "jenson", "shin", "bubble", "lain", "tamao", "ranger", "lovell", "collin", "beau", "ein",     "ideno", "hinaru", "yukine", "minako", "osamu"]) {
       if (!root.loveInterests[key]?.encountered) continue;
       unlockCharacter(data, key, { grantCard: key === "lukio", grantDuck: true, grantOutfit: true });
       shouldSave = true;
@@ -1586,21 +1626,268 @@ kiri: {
     };
   });
 
+  // Update 1 — Minako and Osamu. Scripts are verbatim from docs/duckie-days-update-1.
+  // Rows: [speaker, expression, text]. Only the speaker shows the expression.
+  const PARENT_SCRIPTS = {
+    minako: {
+      companion: 'parapara',
+      first: ['One More Hug!', [
+        ['Minako','happy',"Momo! Hello, dearie, how are you?"],
+        ['Momoko','idle',"Mom. Hey, is Dad here?"],
+        ['Minako','happy',"He's around somewhere. I'm sure he'd be happy to see you! Come hug your mother!"],
+        ['Momoko','happy',"Of course, mom... I missed you."],
+        ['Minako','happy',"I missed you too! You're always welcome to come visit! Or even stay with us!"],
+        ['Momoko','idle',"I appreciate it. Can you make me some lunch? I'm hungry."],
+        ['Minako','happy',"I am too, let's ask your dad to make us lunch so we can chit-chat!"],
+        ['Momoko','happy',"That works too. Sounds good!"]
+      ]],
+      repeats: [[
+        ['Minako','happy',"Momo! Have you been eating well? You're not skipping meals, are you?"],
+        ['Momoko','idle',"I'm eating just fine, Mom."],
+        ['Minako','happy',"Good! Come by sometime and I'll have your papa make you something yummy!"],
+        ['Momoko','happy',"Hehe, you know I won't say no to that."]
+      ],[
+        ['Minako','happy',"Oh! There's my darling little girl! Come give me a hug!"],
+        ['Momoko','idle',"Mom... I'm not that little anymore."],
+        ['Minako','happy',"You'll always be my little Momo, no matter how old you get!"],
+        ['Momoko','happy',"Hehe... Fine, come here."]
+      ]],
+      intro: [
+        ['Momoko','idle',"Hello, mom."],
+        ['Minako','idle',"Oh, Momo! There you are! Your papa is worried about you wandering around."],
+        ['Momoko','idle',"I'm fine, really."],
+        ['Minako','happy',"I know, dearie. But I got you something to help. He's a little demon, and is super cute!"],
+        ['Momoko','idle',"A demon?"],
+        ['Minako','idle',"Some demons are more like a familiar! This one has been bored and lonely."],
+        ['Minako','idle',"Would you mind taking care of him?"],
+        ['Momoko','idle',"Oh. Yeah, sure."],
+        ['Minako','happy',"Great! Demon familiars can help a lot! This little guy helps you move faster and dodge attacks when he's with you."],
+        ['Minako','happy',"Surely, your father will feel more better now!"],
+        ['Momoko','happy',"I hope so too. Thanks, Mom!"],
+        ['Minako','happy',"You're very welcome. Now common, I'll introduce you!"]
+      ]
+    },
+    osamu: {
+      companion: 'renji',
+      first: ["Daddy's Little Girl", [
+        ['Osamu','idle',"Ah, Momoko. There you are, sweetheart. How's my little girl doing?"],
+        ['Momoko','happy',"Dad! I'm good. I was hoping I'd run into you!"],
+        ['Osamu','happy',"Is that so? Well, I'm always happy to see my daughter. Come here."],
+        ['Momoko','happy',"Hehe... I missed you, Dad."],
+        ['Osamu','happy',"I missed you too, sweetheart. Have you been taking good care of yourself?"],
+        ['Momoko','idle',"Mhm! Oh, by the way... Mom said you could make us lunch."],
+        ['Osamu','happy',"Haha! Did she now? Well, I suppose I can't say no, let's see if any of your other siblings are hungry, too."],
+        ['Momoko','happy',"Yay! Thanks, Dad! Love you!"]
+      ]],
+      repeats: [[
+        ['Osamu','happy',"Ah, sweetheart! Have you been staying out of trouble?"],
+        ['Momoko','idle',"Mostly."],
+        ['Osamu','idle',"Mostly? Should I be worried?"],
+        ['Momoko','happy',"I'm kidding, Papa. I'm fine!"]
+      ],[
+        ['Momoko','happy',"Papa! What are you making for dinner tonight?"],
+        ['Osamu','happy',"Oh? Is there something my little girl wants to eat?"],
+        ['Momoko','idle',"Anything you make is good. Can I come over?"],
+        ['Osamu','happy',"Of course, sweetheart. You never have to ask."]
+      ]],
+      intro: [
+        ['Momoko','happy',"Papa!"],
+        ['Osamu','happy',"Hi dear, Have you been taking care of yourself?"],
+        ['Momoko','idle',"Of course. You don't have to worry so much."],
+        ['Osamu','idle',"You're my daughter. I'll always worry about you."],
+        ['Osamu','idle',"Actually, there's someone I'd like you to take with you."],
+        ['Momoko','idle',"Someone?"],
+        ['Osamu','happy',"His name is Renji. He's quite strong for such a little guy."],
+        ['Osamu','idle',"He'll help strengthen your attacks and protect you when you're in danger."],
+        ['Momoko','idle',"Oh? I don't mind, if you think that's best."],
+        ['Osamu','happy',"I do. Take good care of him, and he'll take good care of you."],
+        ['Momoko','happy',"I will. Thanks, Papa!"],
+        ['Osamu','happy',"Anything for you, sweetheart. I love you."]
+      ]
+    }
+  };
+  const PARENT_WELCOME = {
+    parapara: { title: 'Welcome Home, Para-Para!', body: 'Para-Para can now join Momoko in her Home Hub! Choose him from your inventory to welcome him home!', src: 'assets/companions/Para-Para.png', bounds: [199,1588,434,1816], palette: { card: '#FDEEF5', border: '#D95370', text: '#A53E5C', frame: '#E8B8CB', button: '#D95370' } },
+    renji:    { title: 'Welcome Home, Renji!',     body: 'Renji can now join Momoko in her Home Hub! Choose him from your inventory to welcome him home!',     src: 'assets/companions/Renji.png',     bounds: [559,1559,712,1809], palette: { card: '#FFF3CB', border: '#E6C461', text: '#957832', frame: '#E6C461', button: '#F5B800', buttonText: '#FFFFFF' } }
+  };
+  const PARENT_INTRO_CHANCE = 0.05;
+
+  function parentDialogue(parent, rows){
+    return rows.map(([speaker, expression, text]) => {
+      const pose = expression === 'happy' ? 'happy' : 'idle1';
+      return {
+        speaker, text,
+        leftPose: speaker === 'Momoko' ? pose : 'idle1',
+        rightPose: speaker === 'Momoko' ? 'idle1' : pose
+      };
+    });
+  }
+
+  function registerParentScene(id, parent, kind, title, rows){
+    SCENES[id] = {
+      id, parent, kind, title, kicker: kind === 'intro' ? 'FAMILY INTRODUCTION' : 'FAMILY ENCOUNTER',
+      leftId: 'momoko', rightId: parent,
+      dialogue: parentDialogue(parent, rows),
+      reward(){ completeParentScene(parent, kind, id); }
+    };
+  }
+
+  for (const [parent, cfg] of Object.entries(PARENT_SCRIPTS)) {
+    registerParentScene(`${parent}-first`, parent, 'first', cfg.first[0], cfg.first[1]);
+    cfg.repeats.forEach((rows, i) => registerParentScene(`${parent}-repeat${i}`, parent, 'repeat', CHARACTERS[parent].name, rows));
+    registerParentScene(`${parent}-intro`, parent, 'intro', CHARACTERS[parent].name, cfg.intro);
+  }
+
+  // Persist the first-repeat coin flip at selection time so a refresh never rerolls it.
+  function resolveParentScene(parent){
+    const data = load();
+    const st = ensureAll(data).loveInterests[parent];
+    if (!st.firstReunionComplete && !st.encountered) return `${parent}-first`;
+    const companionId = PARENT_SCRIPTS[parent].companion;
+    const locked = !(window.DuckieCompanions && window.DuckieCompanions.get(data, companionId)?.unlocked);
+    if (locked && !st.introCompleted && Math.random() < PARENT_INTRO_CHANCE) return `${parent}-intro`;
+    if (st.repeatFirst !== 0 && st.repeatFirst !== 1) {
+      st.repeatFirst = Math.random() < 0.5 ? 0 : 1;
+      save(data);
+    }
+    const done = Math.max(0, Math.floor(Number(st.repeatsCompleted) || 0));
+    return `${parent}-repeat${(st.repeatFirst + done) % 2}`;
+  }
+
+  function completeParentScene(parent, kind, sceneId){
+    const data = load();
+    const st = ensureAll(data).loveInterests[parent];
+    const cfg = CHARACTERS[parent];
+    if (kind === 'first') {
+      if (!st.firstReunionComplete) {
+        unlockCharacter(data, parent, { grantDuck: true, grantOutfit: true });
+        grantCard(data, cfg.cardId, 1);
+        st.cardUnlocked = true;
+        st.firstReunionComplete = true;
+      }
+    } else if (kind === 'repeat') {
+      data.duckCollectionCounts[cfg.duckId] = Math.max(1, Math.floor(Number(data.duckCollectionCounts[cfg.duckId]) || 1)) + 1;
+      grantCard(data, cfg.cardId, 1);
+      st.repeatsCompleted = Math.max(0, Math.floor(Number(st.repeatsCompleted) || 0)) + 1;
+    } else if (kind === 'intro') {
+      st.introCompleted = true;
+      if (window.DuckieCompanions) window.DuckieCompanions.unlock(data, PARENT_SCRIPTS[parent].companion);
+    }
+    save(data);
+  }
+
+  // Trims the transparent border from the full-size PNG, then draws the creature centred in a square canvas.
+  function trimmedSpriteCanvas(src, size){
+    const canvas = document.createElement('canvas');
+    const px = size * 2;
+    canvas.width = px; canvas.height = px;
+    canvas.setAttribute('role', 'img');
+    const img = new Image();
+    img.onload = () => {
+      const w = img.naturalWidth, h = img.naturalHeight;
+      const src2 = document.createElement('canvas');
+      src2.width = w; src2.height = h;
+      const s = src2.getContext('2d', { willReadFrequently: true });
+      s.drawImage(img, 0, 0);
+      const d = s.getImageData(0, 0, w, h).data;
+      let x0 = w, y0 = h, x1 = 0, y1 = 0;
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        if (d[(y * w + x) * 4 + 3] > 16) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      }
+      if (x1 < x0) return;
+      const cw = x1 - x0 + 1, ch = y1 - y0 + 1, k = px * 0.84 / Math.max(cw, ch);
+      const c = canvas.getContext('2d');
+      c.imageSmoothingEnabled = true;
+      c.imageSmoothingQuality = 'high';
+      c.drawImage(src2, x0, y0, cw, ch, (px - cw * k) / 2, (px - ch * k) / 2 + 0.06 * px, cw * k, ch * k);
+    };
+    img.src = src;
+    return canvas;
+  }
+
+  function cropSpriteElement(src, bounds, height){
+    const [x0, y0, x1, y1] = bounds;
+    const scale = height / (y1 - y0);
+    const box = document.createElement('div');
+    box.style.cssText = `width:${Math.round((x1 - x0) * scale)}px;height:${height}px;margin:0 auto;background:url("${src}") no-repeat;image-rendering:pixelated;` +
+      `background-size:${Math.round(1080 * scale)}px ${Math.round(1920 * scale)}px;background-position:${-Math.round(x0 * scale)}px ${-Math.round(y0 * scale)}px;`;
+    return box;
+  }
+
+  function buildCompanionWelcomePopup(scene, state, closeScene){
+    const info = PARENT_WELCOME[PARENT_SCRIPTS[scene.parent].companion];
+    state.leftPose = defaultScenePose(scene.leftId);
+    state.rightPose = defaultScenePose(scene.rightId);
+    updateSceneSprites(state);
+    setTimeout(() => {
+      // Same layout as Mushi's welcome card (task-buddy-mushi-v425.js); colours come from each parent's palette.
+      const pal = info.palette;
+      const overlay = document.createElement('div');
+      overlay.className = 'companion-welcome-overlay';
+      overlay.style.cssText = 'position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;';
+      const card = document.createElement('div');
+      card.setAttribute('role', 'dialog');
+      card.setAttribute('aria-modal', 'true');
+      card.style.cssText = `position:relative;box-sizing:border-box;width:min(86%,320px);max-height:92vh;overflow:auto;padding:18px 16px 14px;text-align:center;background:${pal.card};color:${pal.text};border:3px solid ${pal.border};border-radius:18px;box-shadow:0 4px 14px rgba(0,0,0,.25);font-family:inherit;`;
+      const x = document.createElement('button');
+      x.type = 'button'; x.setAttribute('aria-label', 'Close');
+      x.textContent = '×';
+            x.style.cssText = `position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:2px solid ${pal.border};background:#fff;color:${pal.text};font-size:18px;line-height:1;padding:0;cursor:pointer;`;
+      const h = document.createElement('h2');
+            h.textContent = info.title; h.style.cssText = `margin:6px 0;font-size:19px;color:${pal.text};`;
+      const body = document.createElement('p');
+            body.textContent = info.body; body.style.cssText = `margin:0 0 10px;font-size:13px;line-height:1.35;color:${pal.text};`;
+      const ok = document.createElement('button');
+      ok.type = 'button'; ok.textContent = 'Okay!';
+            ok.style.cssText = `background:${pal.button};color:${pal.buttonText || '#fff'};border:0;border-radius:999px;padding:7px 24px;font-weight:700;cursor:pointer;`;
+      const sprite = trimmedSpriteCanvas(info.src, 120);
+            sprite.style.cssText = `display:block;width:120px;height:120px;margin:0 auto;border-radius:20px;border:2px solid ${pal.frame};background:#FFFFFF;`;
+      card.append(x, sprite, h, body, ok);
+      overlay.append(card);
+      document.body.append(overlay);
+      let done = false;
+      const dismiss = () => { if (done) return; done = true; overlay.remove(); closeScene(); };
+      x.addEventListener('click', dismiss);
+      ok.addEventListener('click', dismiss);
+      ok.focus();
+    }, 500);
+  }
+
+  const GENERAL_POOL_IDS=['lukio','shinobu','cheryln','hibiki','devlin','yuzuru','westley','circe','quin','kiri','midori','luka','cybil','nico','nene','moriko','jenson'];
+
+  function liveRedStringTarget(){
+    try{
+      const buff=JSON.parse(localStorage.getItem('duckieRedStringV412')||'null');
+      if(buff&&Number(buff.expiresAt)>Date.now()&&Number(buff.multiplier)===3)return buff.target||null;
+    }catch(e){}
+    return null;
+  }
+
   function eligibleScenes(){
     const data = load();
     const root = ensureAll(data);
     const ids = [];
-    if(activeCharacterId()==='momoko')return [data.momokoMorikoFirstReunion?'momoko-moriko-'+(1+Math.floor(Math.random()*3)):'momoko-moriko-0'];
+    if(activeCharacterId()==='momoko'){
+      const momokoPool=[data.momokoMorikoFirstReunion?'momoko-moriko-'+(1+Math.floor(Math.random()*3)):'momoko-moriko-0','minako','osamu'];
+      const momokoRed=liveRedStringTarget();
+      if(momokoRed && ['minako','osamu'].includes(momokoRed) && !momokoPool.includes(momokoRed)) momokoPool.push(momokoRed);
+      return momokoPool;
+    }
     if(activeCharacterId()==='shiyu')return ['yukine'];
     if(activeCharacterId()==='miho'){
       const mihoIds=['ranger','lovell','collin','beau','ein','ideno','hinaru'];
       const unseen=mihoIds.filter(id=>!root.loveInterests[id].encountered);
-      return unseen.length?unseen:mihoIds;
+      const mihoPool=unseen.length?unseen:mihoIds;
+      const mihoRed=liveRedStringTarget();
+      if(mihoRed && mihoIds.includes(mihoRed) && !mihoPool.includes(mihoRed)) mihoPool.push(mihoRed);
+      return mihoPool;
     }
     if(activeCharacterId()==='annika'){
       for(const name of ['shin','bubble','lain','tamao'])if(!root.loveInterests[name].encountered)ids.push(name);
       if(root.loveInterests.shin.encountered&&root.loveInterests.tamao.encountered&&!root.pairScenes.shinTamao.cardsGranted)ids.push('shin-tamao');
       if(root.loveInterests.bubble.encountered&&root.loveInterests.lain.encountered&&!root.pairScenes.bubbleLain.cardsGranted)ids.push('bubble-lain');
+      const annikaRed=liveRedStringTarget();
+      if(annikaRed && ['shin','bubble','lain','tamao'].includes(annikaRed) && !ids.includes(annikaRed)) ids.push(annikaRed);
       return ids.length?ids:['shin','bubble','lain','tamao']; // Repeat encounters: duck + card, never reaward outfit.
     }
 
@@ -1633,6 +1920,9 @@ kiri: {
     if (root.loveInterests.luka.encountered && root.loveInterests.cybil.encountered && !root.pairScenes.lukaCybil.cardsGranted) ids.push("luka-cybil");
     if (root.loveInterests.nico.encountered && root.loveInterests.nene.encountered && !root.pairScenes.nicoNene.cardsGranted) ids.push("nico-nene");
     if (root.loveInterests.moriko.encountered && root.loveInterests.jenson.encountered && !root.pairScenes.morikoJenson.cardsGranted) ids.push("moriko-jenson");
+    // A live Red String target stays eligible even after it has been met.
+    const redTarget=liveRedStringTarget();
+    if(redTarget && GENERAL_POOL_IDS.includes(redTarget) && !ids.includes(redTarget)) ids.push(redTarget);
     return ids;
   }
 
@@ -1650,21 +1940,23 @@ kiri: {
       ids.forEach(id=>{const weight=id===focus.characterId?Math.max(1,Number(focus.weight)||3):1;for(let i=0;i<weight;i++)weighted.push(id);});
       return weighted[Math.floor(Math.random()*weighted.length)];
     }
-    const pairScenes = ids.filter(id => id.includes("-"));
+    const pairScenes = activeCharacterId()==='momoko' ? [] : ids.filter(id => id.includes("-"));
     if (pairScenes.length) return pairScenes[Math.floor(Math.random() * pairScenes.length)];
     return ids[Math.floor(Math.random() * ids.length)];
   }
 
   function maybeBeforeNextEncounter(continueFn){
     if (bypassNextRoll) { bypassNextRoll = false; return false; }
-    if (open || !(isMiko() || activeCharacterId()==='annika' || activeCharacterId()==='shiyu' || activeCharacterId()==='momoko')) return false;
+    if (open || !(isMiko() || activeCharacterId()==='miho' || activeCharacterId()==='annika' || activeCharacterId()==='shiyu' || activeCharacterId()==='momoko')) return false;
+
 
     const data=load();
     const ids = eligibleScenes();
     if (!ids.length) return false;
     if (Math.random() >= SHARED_CHANCE) return false;
 
-    const chosen=chooseScene(ids,data);
+    const picked=chooseScene(ids,data);
+    const chosen=PARENT_SCRIPTS[picked]?resolveParentScene(picked):picked;
     const focus=luvBirdieFocus(data);
     if(focus){
       focus.rollsRemaining=Math.max(0,Number(focus.rollsRemaining)-1);
@@ -1681,6 +1973,7 @@ kiri: {
   window.DuckieLoveInterests.chance = SHARED_CHANCE;
   window.DuckieLoveInterests.maybeBeforeNextEncounter = maybeBeforeNextEncounter;
   window.DuckieLoveInterests.trigger = showScene;
+  window.DuckieLoveInterests.parents = { scripts: PARENT_SCRIPTS, scenes: SCENES, resolve: resolveParentScene, complete: completeParentScene };
   window.triggerYukineEncounter = function(){return showScene('yukine');};
   window.triggerRangerEncounter = function(){return showScene('ranger');};
   window.triggerLovellEncounter = function(){return showScene('lovell');};

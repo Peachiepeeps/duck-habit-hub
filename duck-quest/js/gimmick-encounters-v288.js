@@ -135,7 +135,7 @@
   function rottenEgg(){
     ui.chestCaption.textContent='A strange egg is sitting here...';ui.chestSprite.src='assets/eggs/Common-egg.png';ui.chestSprite.classList.remove('gimmick-art-v288');ui.chestSprite.classList.add('gimmick-egg-art-v288');
     setMessage('There is an egg sitting all by itself. It feels... a little suspicious.');const m=menu('A Strange Egg','Do you want to incubate it right now, or leave it alone and take a regular egg with you?');
-    button(m,'Incubate it!',async()=>{m.querySelectorAll('button').forEach(b=>b.disabled=true);const r=Math.random();if(r<.50){const got=grantFriendlyBuddy();finish(got?`The egg hatched instantly! ${got.entry.name} emerged, and a Lil Pon befriended them!`:'The egg gave a little wiggle... but nothing happened.');if(got)showHatchedFriendV352(got);return;}if(r<.94){const variant=Math.random()<.20?'rare':'base';beginBattle('rotten-egg',variant,false,'rotten-egg');return;}if(r<.97){addInventory('shiny-egg',1);finish('The egg glowed brilliantly... You found a Shiny Egg! ✨ It will hatch a guaranteed random Shiny Buddy after 24 hours.');return;}beginBattle('rotten-egg','base',true,'rotten-egg');});
+    button(m,'Incubate it!',async()=>{m.querySelectorAll('button').forEach(b=>b.disabled=true);const r=Math.random();if(r<.50-(window.DuckiePeepersMimic?.full()||0)){const got=grantFriendlyBuddy();finish(got?`The egg hatched instantly! ${got.entry.name} emerged, and a Lil Pon befriended them!`:'The egg gave a little wiggle... but nothing happened.');if(got)showHatchedFriendV352(got);return;}if(r<.94){const variant=Math.random()<.20?'rare':'base';beginBattle('rotten-egg',variant,false,'rotten-egg');return;}if(r<.97){addInventory('shiny-egg',1);finish('The egg glowed brilliantly... You found a Shiny Egg! ✨ It will hatch a guaranteed random Shiny Buddy after 24 hours.');return;}beginBattle('rotten-egg','base',true,'rotten-egg');});
     button(m,'Leave it!',()=>{addInventory('common-egg',1);finish('You decide not to risk it. A Common Egg was safely added to your inventory.');});
   }
   function luckyCat(){
@@ -354,9 +354,26 @@
   }
   function show(encounter){prep(encounter);const kind=encounter.gimmick;state().stats[kind]=Math.max(0,Number(state().stats[kind])||0)+1;persistAll();if(kind==='rotten-egg')rottenEgg();else if(kind==='lucky-cat')luckyCat();else if(kind==='ghost-girl')ghostGirl();else if(kind==='pippa')pippa();else if(kind==='artist-friend')artistFriend();else if(kind==='sock-gremlin'||kind==='bownny')window.DuckieSockGremlinV297?.show?.({animateScene,menu,button,finish,bownny:kind==='bownny'});else if(kind==='ufono')window.DuckieUFONOV298?.show?.({animateScene,menu,button,finish});else if(kind==='quackers')quackersPond();else angyDuck();}
 
+  // Fashion wanderers need an achievable 3-tag outfit from the active OC's owned wardrobe; otherwise they are
+  // left out of the pool before selection, so the cooldown is never consumed.
+  function fashionReady(){try{return Boolean(window.DuckieSockFashionShared?.achievable(hubSave,activeCharacterId));}catch(error){return false;}}
+  function eligibleGimmicks(){return fashionReady()?GIMMICKS:GIMMICKS.filter(id=>id!=='sock-gremlin'&&id!=='bownny');}
+  // weights (optional) maps family id to a relative weight; families without a weight are skipped. No map = uniform.
+  function pickWeighted(pool,weights){
+    if(!weights)return pick(pool);
+    const usable=pool.filter(id=>weights[id]>0);
+    const total=usable.reduce((sum,id)=>sum+weights[id],0);
+    if(!usable.length||!(total>0))return null;
+    let roll=Math.random()*total;
+    for(const id of usable){roll-=weights[id];if(roll<0)return id;}
+    return usable[usable.length-1];
+  }
+  function rollGimmickEncounter(weights){const pool=eligibleGimmicks();if(!pool.length)return null;const gimmick=pickWeighted(pool,weights);if(!gimmick)return null;generationCooldown=COOLDOWN_NORMAL_ENCOUNTERS;return {type:'gimmick',gimmick};}
+  // Read/write hooks used by the Peepers Rare Encounter budget; cooldown semantics stay owned by this file.
+  window.DuckieGimmickRare={cooldown:()=>generationCooldown,setCooldown:n=>{generationCooldown=Math.max(0,Number(n)||0);},rate:currentGimmickRate,hasEligible:()=>eligibleGimmicks().length>0,roll:rollGimmickEncounter};
   if(typeof buildEncounterFromPool==='function'){
     const oldBuild=buildEncounterFromPool;buildEncounterFromPool=function(enemyPool,mode='stage'){
-      const result=oldBuild.apply(this,arguments);if(result?.type!=='enemy')return result;if(generationCooldown>0){generationCooldown--;return result;}if(Math.random()>=currentGimmickRate())return result;generationCooldown=COOLDOWN_NORMAL_ENCOUNTERS;const pool=activeCharacterId==='miko'?GIMMICKS:GIMMICKS.filter(id=>id!=='sock-gremlin'&&id!=='bownny');return {type:'gimmick',gimmick:pick(pool)};
+      const result=oldBuild.apply(this,arguments);if(result?.type!=='enemy')return result;if(generationCooldown>0){generationCooldown--;return result;}if(Math.random()>=currentGimmickRate())return result;generationCooldown=COOLDOWN_NORMAL_ENCOUNTERS;return rollGimmickEncounter();
     };
   }
   if(typeof situationTitle==='function'){const old=situationTitle;situationTitle=function(type){if(type==='gimmick')return'Gimmick Encounter';return old.apply(this,arguments);};}

@@ -1204,10 +1204,10 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 .command-button{min-height:82px;padding:10px 12px}
 .command-overlay{position:absolute;inset:0;z-index:20;display:block;padding:0;border:0;border-radius:9px;background:var(--panel);box-shadow:none;overflow:visible}
 .command-overlay::before{content:"";position:absolute;inset:0;z-index:-1;border:3px solid #aa7c88;border-radius:9px;background:#fffaf1}
-.command-overlay .command-window-header{position:absolute;right:4px;top:-49px;z-index:22;display:block}
+.command-overlay .command-window-header{position:absolute;left:0;right:0;bottom:6px;top:auto;z-index:22;display:flex;justify-content:flex-end;padding:0 8px}
 .command-overlay .command-window-header>strong{display:none}
 .command-back-button{min-height:30px!important;padding:3px 8px!important;font-size:.58rem!important;box-shadow:0 3px 0 rgba(102,67,61,.18)}
-.command-overlay .skill-grid,.command-overlay .battle-item-grid{width:100%;height:100%;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:8px}
+.command-overlay .skill-grid,.command-overlay .battle-item-grid{width:100%;height:calc(100% - 40px);grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:8px}
 .command-overlay .skill-button,.command-overlay .battle-item-button{min-height:82px;height:100%;margin:0}
 .command-overlay .no-battle-items{min-height:100%;display:grid;place-items:center;margin:0}
 @media(max-width:600px){
@@ -1218,7 +1218,7 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
   .command-button span{font-size:.52rem}
   .command-overlay .skill-grid,.command-overlay .battle-item-grid{gap:6px}
   .command-overlay .skill-button,.command-overlay .battle-item-button{min-height:78px;height:100%}
-  .command-overlay .command-window-header{top:-45px;right:3px}
+  .command-overlay .command-window-header{bottom:5px;right:auto;top:auto}
   .command-back-button{min-height:27px!important;padding:2px 6px!important;font-size:.51rem!important}
 }
 
@@ -1952,6 +1952,7 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
   top:auto !important;
   bottom:9% !important;
 }
+
 
 /* Miko: size every 96px-tall frame by HEIGHT, not width.
    Mock/Gun have wider canvases, so width-sizing made him shrink on attack. */
@@ -2708,9 +2709,10 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 .charm-art.family-treasure{--duck:#c5ace5;--beak:#f0b17a;--heart:#e5bf61;--sparkle:#ffd866;}
 .charm-art.family-shimmer.tier-rose-gold{--duck:#e8d9f4;--heart:#efabc0;--sparkle:#f8dc9a;}
 
-.battle-charm-strip{display:flex;justify-content:flex-end;gap:5px;margin:-3px 2px 7px;min-height:32px;}
-.battle-charm-pill{display:flex;align-items:center;gap:4px;padding:3px 6px;border:2px solid #9e777d;border-radius:999px;background:#fff8eb;font-size:.65rem;line-height:1;}
+.battle-charm-strip,.battle-top>.battle-charm-strip{display:flex;flex:0 0 auto;flex-wrap:nowrap;justify-content:flex-end;align-items:center;gap:3px;}
+.battle-charm-pill{display:flex;align-items:center;gap:3px;padding:1px 4px;border:2px solid #9e777d;border-radius:999px;background:#fff8eb;font-size:.6rem;line-height:1;}
 .battle-charm-pill .charm-art{flex:none;}
+.battle-charm-pill .charm-art.tiny{width:22px;height:24px;}
 
 @media(max-width:600px){
   .charm-book-heading{grid-template-columns:auto minmax(0,1fr);}
@@ -2832,6 +2834,49 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
   .battlefield.annika-active.ocean-peep-raised .peep-combatant .battle-hero-composite{
     top:auto !important;
     bottom:13% !important;
+  }
+}
+
+/* =========================================================
+   Uniform playable battle sprites
+   Every hero composite is sized by HEIGHT and anchored to the floor
+   exactly like Peep's fighter (desktop 54%/6%, phone 56%/0%), so the
+   playable cast reads at the same scale across all characters.
+   Later and more specific than the per-character rules above.
+   ========================================================= */
+.battlefield:is(.momoko-active,.miko-active,.io-active,.miho-active,.annika-active,.shiyu-active,.angel-active) .peep-combatant .battle-hero-composite,
+.battlefield.ocean-peep-raised:is(.momoko-active,.miko-active,.io-active,.miho-active,.annika-active,.shiyu-active,.angel-active) .peep-combatant .battle-hero-composite{
+  position:absolute !important;
+  left:5% !important;
+  top:auto !important;
+  bottom:6% !important;
+  width:auto !important;
+  height:54% !important;
+  margin:0 !important;
+  display:grid !important;
+  place-items:end start !important;
+}
+.battlefield:is(.momoko-active,.miko-active,.io-active,.miho-active,.annika-active,.shiyu-active,.angel-active) .peep-combatant .battle-hero-composite img,
+.battlefield.ocean-peep-raised:is(.momoko-active,.miko-active,.io-active,.miho-active,.annika-active,.shiyu-active,.angel-active) .peep-combatant .battle-hero-composite img{
+  width:auto !important;
+  height:100% !important;
+  max-width:none !important;
+  max-height:none !important;
+  object-fit:contain !important;
+}
+@media(max-width:600px){
+  /* Phone: match Peep's rendered fighter box (56% of the combatant height, floor 7% up). Comes after the per-character rules, so it wins. */
+  .battlefield:is(.momoko-active,.miko-active,.io-active,.miho-active,.annika-active,.shiyu-active,.angel-active) .peep-combatant .battle-hero-composite,
+  .battlefield.ocean-peep-raised:is(.momoko-active,.miko-active,.io-active,.miho-active,.annika-active,.shiyu-active,.angel-active) .peep-combatant .battle-hero-composite{
+    top:auto !important;
+    height:56% !important;
+    bottom:7% !important;
+  }
+  /* Momoko's PNG has about 8/96 transparent rows on top and 3/96 on the bottom, so her box is taller and sits lower to put her visible figure at Peep's visible size and floor. */
+  .battlefield:is(.momoko-active) .peep-combatant .battle-hero-composite,
+  .battlefield.ocean-peep-raised:is(.momoko-active) .peep-combatant .battle-hero-composite{
+    height:61.5% !important;
+    bottom:6% !important;
   }
 }
 
@@ -3469,7 +3514,7 @@ body:has(#battleScreen:not(.hidden)) .quest-shell{
   flex:1 1 300px;
   height:auto;
   align-self:stretch;
-  grid-template-rows:auto minmax(0,1fr);
+  grid-template-rows:auto auto minmax(0,1fr);
   padding-bottom:max(10px,env(safe-area-inset-bottom));
   border-bottom-left-radius:0;
   border-bottom-right-radius:0;
@@ -3700,12 +3745,16 @@ body:has(#battleScreen:not(.hidden)) .quest-shell{
     min-height:calc(100dvh - 62px);
     gap:8px;
   }
-  #battleScreen .battle-ui{min-height:292px;padding:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  #battleScreen .battle-ui{min-height:292px;padding:8px;padding-bottom:max(8px,env(safe-area-inset-bottom));grid-template-rows:auto auto minmax(0,1fr)}
   #battleScreen .battle-message{min-height:42px}
-  #battleScreen .command-grid{
-    grid-template-rows:minmax(58px,.78fr) repeat(2,minmax(68px,1fr));
+  /* Command block fills the rest of the lower panel, so the cream area never shows below the buttons. */
+  #battleScreen #commandStage.command-stage{grid-row:3;height:100%;min-height:0}
+  #battleScreen #commandGrid.command-grid{
+    height:100%;
+    grid-template-rows:repeat(3,minmax(56px,1fr));
     gap:6px;
   }
+  #battleScreen #commandGrid .command-button{height:100%;min-height:56px}
   #battleScreen .command-button{padding:7px 8px}
   #battleScreen .attack-command strong{font-size:.84rem}
   #battleScreen .command-overlay,

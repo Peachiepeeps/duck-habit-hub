@@ -73,7 +73,7 @@
  function groups(){return Object.keys(characterConnections||{}).length?characterConnections:{}}
  function eligibleContacts(from){
   const base=groups();const group=base[from]||from;
-  const out=allChars.filter(x=>x!==from&&available(x)&&x!=='demon'&&from!=='demon'&&(base[x]||x)===group);
+  const out=allChars.filter(x=>x!==from&&available(x)&&x!=='demon'&&from!=='demon'&&!PARENT_NPCS.includes(x)&&!PARENT_NPCS.includes(from)&&(base[x]||x)===group);
   // Family pairs remain excluded from romantic roommate scenes; generic deliveries are friendly.
   return out.filter(x=>!(new Set(['momoko:moriko','angel:demon'])).has(key(x,from)));
  }

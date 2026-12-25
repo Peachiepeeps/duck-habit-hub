@@ -213,11 +213,12 @@
     actionLocked=true;renderCommandButtons();
     const ticket=introTicket;
     const exclamation=activeCharacterId==='miho'?'Shit…':activeCharacterId==='io'?'Crap!':'Oh no!';
-    setMessage(`${heroDisplayName()}: “${exclamation}” A glowing boss has appeared!`);
+    setMessage(`“${exclamation}” A glowing boss has appeared!`, heroDisplayName());
     (async()=>{
       await sleep(800);
       if(ticket!==introTicket||!ongoing())return;
-      setMessage(assist.romance?`${assist.name}: “Don't worry, I'm here!” ♡`:`${assist.name} has come to help!! ✦`);
+      if(assist.romance)setMessage(`“Don't worry, I'm here!” ♡`,assist.name);
+      else setMessage(`${assist.name} has come to help!! ✦`);
       await sleep(1050);
       if(ticket!==introTicket||!ongoing())return;
       actionLocked=false;
@@ -297,7 +298,7 @@
     yukineCounterUsed=true;
     setYukinePose('mad');
     ui.buddyCombatant?.classList.add('attack-pop');
-    setMessage('Yukine: “Don’t hurt Shiyu!”');
+    setMessage('“Don’t hurt Shiyu!”', 'Yukine');
     await sleep(240);
     if(!ongoing()||!currentEnemy||currentEnemy.hpNow<=0)return;
     const damage=Math.max(1,Math.round(peepStats().attack*(.70+Math.random()*.22)*1.5));

@@ -5,11 +5,11 @@
   generateRewards=function(chest){
     const rewards=originalGenerate(chest);rewards.tradingCardDrops=[];rewards.tradingCardVariantsV351=[];rewards.tradingCardArtsV411=[];
     const foes=Array.isArray(chest?.enemies)&&chest.enemies.length?chest.enemies:(chest?.enemy?[chest.enemy]:[]);
-    const cardState=TC.ensureState(hubSave),owned=cardState.owned;
+    const cardState=TC.ensureState(hubSave),owned=cardState.owned,loot=window.DuckiePeepersLoot?.bonus()||0;
     foes.forEach(enemy=>{
       const id=TC.cardIdForEnemy(enemy);if(!id||!TC.byId[id])return;
       const firstShinyQuestDrop=Boolean(enemy.shiny&&!cardState.stats.shinyQuestDrops[id]);
-      const chance=enemy.shiny ? (firstShinyQuestDrop?1:.20) : ((Boolean(enemy.boss)||TC.byId[id].rarity==="uncommon") ? .18 : .06);
+      const chance=enemy.shiny ? (firstShinyQuestDrop?1:Math.min(1,.20+loot)) : Math.min(1,((Boolean(enemy.boss)||TC.byId[id].rarity==="uncommon") ? .18 : .06)+loot);
       if(Math.random()<chance){
         rewards.tradingCardDrops.push(id);
         const form=enemy.shiny?'default':(typeof enemyVariantId==='function'?enemyVariantId(enemy):'base');

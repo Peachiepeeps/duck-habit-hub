@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta id="questThemeColor" name="theme-color" content="#f6c6d6" />
   <title>Duck Quest</title>
-  <link rel="stylesheet" href="css/style-v82.css?v=24.414" />
-  <link rel="stylesheet" href="css/love-interests-v252.css?v=24-255">
+  <link rel="stylesheet" href="css/style-v82.css?v=24.510" />
+  <link rel="stylesheet" href="css/companion-banners.css?v=24.508" />
+  <link rel="stylesheet" href="css/love-interests-v252.css?v=24-262">
   <link rel="stylesheet" href="css/special-encounters-v264.css?v=24-264">
   <link rel="stylesheet" href="css/gimmick-encounters-v288.css?v=24-288">
   <link rel="stylesheet" href="css/fixes-v289.css?v=24-289">
@@ -43,43 +44,6 @@ img[src*="enemies/puffer/"],img[src*="enemies/star-glider/"],img[src*="enemies/a
 @keyframes lainKittyBobV359{to{translate:0 -8px}}
 .flame-spirit-summon-v359{position:absolute;z-index:75;width:clamp(42px,12%,80px);height:auto;object-fit:contain;image-rendering:pixelated;right:25%;top:28%;pointer-events:none;animation:wickFlameV359 .7s ease-in forwards}
 @keyframes wickFlameV359{0%{opacity:0;transform:translate(15px,18px) scale(.35)}30%{opacity:1;transform:translate(0,0) scale(1)}70%{opacity:1;transform:translate(-50px,20px) scale(1.15)}100%{opacity:0;transform:translate(-170px,75px) scale(.4)}}
-</style>
-<style id="v24408-shiyu-battle-size">
-/* Shiyu's idle art has ~8px of transparent padding at the head vs 1–2px
-   in the other OCs. A modest width increase corrects her visible body size.
-   Use Annika's well-tested footline so she's not sunk at the bottom. */
-#battlefield.shiyu-active .peep-combatant .battle-hero-composite,
-#battlefield.shiyu-active.ocean-peep-raised .peep-combatant .battle-hero-composite {
-  width:40% !important;
-  height:auto !important;
-  top:auto !important;
-  bottom:12% !important;
-}
-@media (max-width:600px){
-  #battlefield.shiyu-active .peep-combatant .battle-hero-composite,
-  #battlefield.shiyu-active.ocean-peep-raised .peep-combatant .battle-hero-composite {
-    width:43% !important;
-    bottom:13% !important;
-  }
-}
-</style>
-<style id="v24410-angel-battle-height">
-/* Angel's 74x97 idle sprite has almost the same 8px transparent top margin
-   as Shiyu (76x96). Anchor both to the same battle footline. */
-#battlefield.angel-active .peep-combatant .battle-hero-composite,
-#battlefield.angel-active.ocean-peep-raised .peep-combatant .battle-hero-composite {
-  width:40% !important;
-  height:auto !important;
-  top:auto !important;
-  bottom:12% !important;
-}
-@media (max-width:600px){
-  #battlefield.angel-active .peep-combatant .battle-hero-composite,
-  #battlefield.angel-active.ocean-peep-raised .peep-combatant .battle-hero-composite {
-    width:43% !important;
-    bottom:13% !important;
-  }
-}
 </style>
 <script id="v24410-battle-image-resilience">
 /* Error recovery for intermittently unavailable encounter sprite requests. */
@@ -122,7 +86,6 @@ img[src*="enemies/puffer/"],img[src*="enemies/star-glider/"],img[src*="enemies/a
   },true);
 })();
 </script>
-<link rel="stylesheet" href="css/momoko-meadow-v424.css?v=24.424" />
 </head>
 <body>
   <main class="quest-shell">
@@ -446,8 +409,8 @@ img[src*="enemies/puffer/"],img[src*="enemies/star-glider/"],img[src*="enemies/a
           <span id="encounterLabel" class="mini-label">ENCOUNTER 1 / 4</span>
           <strong id="rankBattleLabel">Level 1</strong>
         </div>
+        <div id="battleCharmStrip" class="battle-charm-strip hidden" aria-label="Active Quest Charms"></div>
       </div>
-      <div id="battleCharmStrip" class="battle-charm-strip hidden" aria-label="Active Quest Charms"></div>
 
       <div id="battlefield" class="battlefield">
         <img id="battleBg" class="battle-bg pixel-background" src="" alt="" />
@@ -623,6 +586,7 @@ img[src*="enemies/puffer/"],img[src*="enemies/star-glider/"],img[src*="enemies/a
   <script src="../trading-cards-lil-guys-v336.js?v=24.336"></script>
   <script src="../trading-cards-v317.js?v=24.317"></script>
   <script src="../trading-cards-gimmicks-v288.js?v=24.422"></script>
+  <script src="../sock-fashion-shared.js?v=24.435"></script>
   <script src="../trading-cards-sock-gremlin-v297.js?v=24.297"></script>
   <script src="../trading-cards-universal-v298.js?v=24.298"></script>
   <script src="../trading-cards-bao-cafe-v299.js?v=24.395"></script>
@@ -637,7 +601,9 @@ img[src*="enemies/puffer/"],img[src*="enemies/star-glider/"],img[src*="enemies/a
       <div id="questOcPicker" class="quest-oc-picker" role="group" aria-label="Available and locked characters"></div>
     </section>
   </div>
-  <script src="js/game-v96.js?v=24.423&buddy=v11"></script>
+  <script src="../companion-state.js?v=24.469"></script>
+  <script src="../companion-abilities.js?v=24.429"></script>
+  <script src="js/game-v96.js?v=24.485&buddy=v11"></script>
   <script src="js/hatchery-v179.js?v=24-345"></script>
   <script src="js/hatchery-egg-position-v192.js?v=24-343"></script>
   <script src="js/hatchery-ui-v193.js?v=24-255"></script>
@@ -651,20 +617,20 @@ img[src*="enemies/puffer/"],img[src*="enemies/star-glider/"],img[src*="enemies/a
   <script src="js/quest-fixes-v209.js?v=24-255"></script>
   <script src="js/theme-refresh-v211.js?v=24-255"></script>
   <script src="js/theme-fixes-v212.js?v=24-255"></script>
-  <script src="js/boost-items-v213.js?v=24-345"></script>
+  <script src="js/boost-items-v213.js?v=24-346"></script>
   <script src="js/boost-labels-v215.js?v=24-255"></script>
   <script src="js/merchant-fix-v218.js?v=24-255"></script>
   <script src="js/dash-background-fix-v226.js?v=24-255"></script>
-  <script src="js/trading-card-drops-v235.js?v=24-351"></script>
-  <script src="js/love-interests-v326.js?v=24.423"></script>
+  <script src="js/trading-card-drops-v235.js?v=24-352"></script>
+  <script src="js/love-interests-v326.js?v=24.503"></script>
   <script src="js/task-buddy-boost-v254.js?v=24-255"></script>
-  <script src="js/special-encounters-v326.js?v=24.425"></script>
+  <script src="js/special-encounters-v326.js?v=24.426"></script>
   <script src="js/quest-v265.js?v=24.408&patch=24-283"></script>
   <script src="js/quest-v269.js?v=24-269"></script>
   <script src="js/quest-v270.js?v=24.408&buddy=v11"></script>
-  <script src="js/gimmick-encounters-v288.js?v=24.422"></script>
-  <script src="js/special-catch-v298.js?v=24-298"></script>
-  <script src="js/sock-gremlin-v297.js?v=24.359"></script>
+  <script src="js/gimmick-encounters-v288.js?v=24.435"></script>
+  <script src="js/special-catch-v298.js?v=24.435"></script>
+  <script src="js/sock-gremlin-v297.js?v=24.435"></script>
   <script src="js/ufono-v298.js?v=24.356"></script>
   <script src="js/porcupin-v298.js?v=24.425"></script>
   <script src="js/bao-cafe-v299.js?v=24.393"></script>
@@ -684,7 +650,11 @@ img[src*="enemies/puffer/"],img[src*="enemies/star-glider/"],img[src*="enemies/a
   <script src="js/shared-families-v356.js?v=buddy-v11"></script>
   <script src="js/extra-content-v359.js?v=24.359"></script>
   <script src="../duck-quest-v11-portrait-skills.js?v=buddy-v11"></script>
-  <script src="js/lover-assist-v385.js?v=24.413"></script>
-  <script src="js/angel-demon-v409.js?v=24.420"></script>
+  <script src="js/lover-assist-v385.js?v=24.482"></script>
+  <script src="js/angel-demon-v409.js?v=24.482"></script>
+  <script src="js/companion-combat.js?v=24.480"></script>
+  <script src="js/companion-banners.js?v=24.485"></script>
+  <script src="js/peepers-combat.js?v=24.481"></script>
+  <script src="js/peepers-hunt.js?v=24.469"></script>
 </body>
 </html>

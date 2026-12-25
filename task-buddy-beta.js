@@ -94,6 +94,14 @@ function hide(){if(overlay)overlay.hidden=true;const tasks=document.getElementBy
     window.addEventListener('message',(event)=>{
       if(event.origin!==location.origin||event.source!==frame.contentWindow)return;
       if(event.data?.type==='duckie-buddy:close')hide();
+      if(event.data?.type==='duckie-buddy:mushi-unlock'){
+        try{
+          if(typeof save!=='undefined'&&window.DuckieCompanions&&typeof persist==='function'){
+            window.DuckieCompanions.unlock(save,'mushi');persist();
+          }
+        }catch(e){console.warn('Mushi unlock failed',e)}
+        return;
+      }
       if(event.data?.type==='duckie-buddy:ready'){sendCount(true);sendSnapshot()}
       if(event.data?.type==='duckie-buddy:snapshot')sendSnapshot();
       if(event.data?.type==='duckie-buddy:reward'){

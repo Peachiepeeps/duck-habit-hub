@@ -20,29 +20,25 @@
   display:none!important;
 }
 
-/* Portraits share one source-pixel scale set by JS instead of being forced
-   into equal boxes. That preserves the height differences drawn into the
-   original 64x96 / 66x102 / 70x104 source files. */
+/* Portrait height is set by JS (shared display height); width follows the
+   source aspect ratio. */
 .love-interest-battle-sprite{
   position:absolute;
   bottom:4%;
-  width:auto!important;
-  height:auto!important;
   max-width:none!important;
   max-height:none!important;
   object-fit:none!important;
   image-rendering:pixelated;
-  filter:drop-shadow(0 4px 0 rgba(0,0,0,.12));
   transform-origin:center bottom;
-  will-change:transform;
 }
+/* Whole-pixel steps keep the bob from resampling the sprite between pixels. */
 .love-interest-battle-left{
   left:6%;
-  animation:loveInterestLeftIdleV252 1.05s ease-in-out infinite;
+  animation:loveInterestLeftIdleV252 1.05s steps(1,end) infinite;
 }
 .love-interest-battle-right{
   right:6%;
-  animation:loveInterestRightIdleV252 1.05s ease-in-out -.525s infinite;
+  animation:loveInterestRightIdleV252 1.05s steps(1,end) -.525s infinite;
 }
 @keyframes loveInterestLeftIdleV252{
   0%,100%{transform:translateY(0)}
@@ -92,13 +88,32 @@
 #battleScreen .battle-ui.love-interest-dialogue-active #postFloorActions{
   display:none!important;
 }
+#battleScreen .battle-ui.love-interest-dialogue-active .battle-message strong{
+  display:inline;
+  background:none;
+  padding:0;
+  margin:0;
+  color:#8a1f4d;
+  font-family:Verdana,"Segoe UI",Arial,sans-serif;
+  font-weight:700;
+  font-size:1.05em;
+  margin-right:.35em;
+  text-transform:none;
+  letter-spacing:normal;
+  text-shadow:none;
+  -webkit-text-stroke:0;
+}
 #battleScreen .battle-ui.love-interest-dialogue-active .battle-message{
-  min-height:68px!important;
+  box-sizing:border-box!important;
+  height:124px!important;
+  min-height:124px!important;
+  max-height:124px!important;
+  overflow:auto;
   padding:12px 14px!important;
   padding-right:14px!important;
   font-size:1rem!important;
   line-height:1.45!important;
-  align-items:center!important;
+  display:block!important;
 }
 #battleScreen .battle-ui.love-interest-dialogue-active #eventChoiceActions{
   display:flex!important;
@@ -145,7 +160,9 @@
     gap:8px!important;
   }
   #battleScreen .battle-ui.love-interest-dialogue-active .battle-message{
-    min-height:64px!important;
+    height:140px!important;
+    min-height:140px!important;
+    max-height:140px!important;
     padding:10px 11px!important;
     padding-right:11px!important;
     font-size:.88rem!important;

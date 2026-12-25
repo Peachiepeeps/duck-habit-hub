@@ -796,7 +796,7 @@ const MOMOKO_SPRITES={
 const MOMOKO_SKILLS=[
   {id:"momoko-water-splash",name:"Water Splash!",unlock:1,type:"damage",multiplier:1,
    sprite:MOMOKO_SPRITES.summon,attackDownChance:.20,attackDownTurns:1,
-   description:"Light water damage to one enemy, with a 20% chance to weaken its next attack."},
+   description:"Water damage to one enemy. 20% chance to weaken its next attack."},
   {id:"momoko-kitty-claws",name:"Kitty Claws!",unlock:10,type:"damage",multiplier:1.65,critChance:.25,
    sprite:MOMOKO_SPRITES.cat,description:"A powerful pink claw swipe with a 25% critical-hit chance."},
   {id:"momoko-rising-tide",name:"Rising Tide!",unlock:25,type:"damage",multiplier:1.55,stunChance:.25,stunTurns:1,
@@ -3976,6 +3976,14 @@ window.DuckieQuestLoveRewardSync = function(incoming){
     const incomingShiyu=Array.isArray(incoming.characterUnlockedItems?.shiyu)?incoming.characterUnlockedItems.shiyu:[];
     hubSave.characterUnlockedItems.shiyu=[...new Set([...currentShiyu,...incomingShiyu])];
 
+    const currentMomoko=Array.isArray(hubSave.characterUnlockedItems.momoko)?hubSave.characterUnlockedItems.momoko:[];
+    const incomingMomoko=Array.isArray(incoming.characterUnlockedItems?.momoko)?incoming.characterUnlockedItems.momoko:[];
+    if(currentMomoko.length||incomingMomoko.length)hubSave.characterUnlockedItems.momoko=[...new Set([...currentMomoko,...incomingMomoko])];
+
+    if(window.DuckieCompanions&&(hubSave.companions||incoming.companions)){
+      hubSave.companions=window.DuckieCompanions.merge(hubSave.companions,incoming.companions);
+    }
+
     const currentDucks=Array.isArray(hubSave.unlockedDucks)?hubSave.unlockedDucks:[];
     const incomingDucks=Array.isArray(incoming.unlockedDucks)?incoming.unlockedDucks:[];
     hubSave.unlockedDucks=[...new Set([...currentDucks,...incomingDucks])];
@@ -4761,6 +4769,16 @@ function activeHeroVisual(){
   return activeCharacterId==="peep" ? ui.peepSprite : ui.battleHeroComposite;
 }
 
+function syncMomokoBattleSize(){
+  const wrap=ui.battleHeroComposite;
+  if(!wrap) return;
+  const img=wrap.querySelector("img");
+  ["width","height"].forEach(prop=>{
+    wrap.style.removeProperty(prop);
+    img?.style.removeProperty(prop);
+  });
+}
+
 function renderHeroVisuals(){
   const usesComposite=activeCharacterId!=="peep";
   const isMiko=activeCharacterId==="miko";
@@ -4796,6 +4814,7 @@ function renderHeroVisuals(){
     renderHeroComposite(ui.menuHeroComposite,idle);
     renderHeroComposite(ui.battleHeroComposite,idle);
     renderHeroComposite(ui.resultHeroComposite,idle);
+    syncMomokoBattleSize();
   }
   applyQuestIconBorder(ui.heroSpriteWrap, activeCharacterId);
 }
@@ -6754,10 +6773,10 @@ async function useAllEnemySkill(skill){
           *(skillState.attackBuffTurns>0?skillState.attackBuffMultiplier:1)
           *(skillState.buddyAttackBuffTurns>0?skillState.buddyAttackMultiplier:1)
           *(skillState.enemyDefenseDownTurns>0?skillState.enemyDefenseMultiplier:1);
-        const crit=Math.random()<0.11;
+        const crit=Math.random()<Math.min(1,0.11+(window.DuckiePeepersCrit?.chance()||0));
         const variance=0.92+Math.random()*0.16;
         const multiplier=failedSpellHuge?4.25:(Number(skill.multiplier)||1);
-        const dmg=Math.max(1,Math.round(boostedAttack*multiplier*variance*(crit?1.5:1)));
+        const dmg=Math.max(1,Math.round(boostedAttack*multiplier*variance*(crit?1.5*(window.DuckiePeepersCrit?.mult()||1):1)));
         await hurtEnemy(dmg);
         momokoSkillOnEnemyHit(skill,target);
 
@@ -6917,9 +6936,9 @@ async function useSkill(skill) {
         *(skillState.attackBuffTurns>0?skillState.attackBuffMultiplier:1)
         *(skillState.buddyAttackBuffTurns>0?skillState.buddyAttackMultiplier:1)
         *(skillState.enemyDefenseDownTurns>0?skillState.enemyDefenseMultiplier:1);
-      const crit=Math.random()<0.11;
+      const crit=Math.random()<Math.min(1,0.11+(window.DuckiePeepersCrit?.chance()||0));
       const variance=0.9+Math.random()*0.2;
-      const dmg=Math.max(1,Math.round(boostedAttack*variance*(crit?1.5:1)));
+      const dmg=Math.max(1,Math.round(boostedAttack*variance*(crit?1.5*(window.DuckiePeepersCrit?.mult()||1):1)));
       setMessage(`${skillDisplayName(skill)} ${heroDisplayName()} gives ${currentEnemy.name} a careful smack!${crit?" CRITICAL!":""}`);
       await sleep(280);
       await hurtEnemyNonLethal(dmg);
@@ -6992,9 +7011,9 @@ async function useSkill(skill) {
         const multiplier=huge?4.25:(skill.multiplier||1.85);
         const stats=peepStats();
         const boostedAttack=stats.attack*(skillState.attackBuffTurns>0?skillState.attackBuffMultiplier:1)*(skillState.buddyAttackBuffTurns>0?skillState.buddyAttackMultiplier:1)*(skillState.enemyDefenseDownTurns>0?skillState.enemyDefenseMultiplier:1);
-        const crit=Math.random()<0.11;
+        const crit=Math.random()<Math.min(1,0.11+(window.DuckiePeepersCrit?.chance()||0));
         const variance=0.9+Math.random()*0.2;
-        const dmg=Math.max(1,Math.round(boostedAttack*multiplier*variance*(crit?1.5:1)));
+        const dmg=Math.max(1,Math.round(boostedAttack*multiplier*variance*(crit?1.5*(window.DuckiePeepersCrit?.mult()||1):1)));
         setMessage((huge?"Failed Spell goes WILD! HUGE DAMAGE!":"Failed Spell!") + (crit?" CRITICAL!":""));
         await sleep(280);
         await hurtEnemy(dmg);
@@ -7012,9 +7031,9 @@ async function useSkill(skill) {
 
       const stats=peepStats();
       const boostedAttack=stats.attack*(skillState.attackBuffTurns>0?skillState.attackBuffMultiplier:1)*(skillState.buddyAttackBuffTurns>0?skillState.buddyAttackMultiplier:1)*(skillState.enemyDefenseDownTurns>0?skillState.enemyDefenseMultiplier:1);
-      const crit=Math.random()<0.11;
+      const crit=Math.random()<Math.min(1,0.11+(window.DuckiePeepersCrit?.chance()||0));
       const variance=0.9+Math.random()*0.2;
-      const dmg=Math.max(1,Math.round(boostedAttack*multiplier*variance*(crit?1.5:1)));
+      const dmg=Math.max(1,Math.round(boostedAttack*multiplier*variance*(crit?1.5*(window.DuckiePeepersCrit?.mult()||1):1)));
       setMessage(flavor + (crit?" CRITICAL!":""));
       await sleep(280);
       await hurtEnemy(dmg);
@@ -7052,9 +7071,9 @@ async function useSkill(skill) {
 
     const stats=peepStats();
     const boostedAttack=stats.attack*(skillState.attackBuffTurns>0?skillState.attackBuffMultiplier:1)*(skillState.buddyAttackBuffTurns>0?skillState.buddyAttackMultiplier:1)*(skillState.enemyDefenseDownTurns>0?skillState.enemyDefenseMultiplier:1);
-    const crit=Math.random()<(Number(skill.critChance)||0.11);
+    const crit=Math.random()<Math.min(1,(Number(skill.critChance)||0.11)+(window.DuckiePeepersCrit?.chance()||0));
     const variance=0.9+Math.random()*0.2;
-    const dmg=Math.max(1,Math.round(boostedAttack*multiplier*variance*(crit?1.5:1)));
+    const dmg=Math.max(1,Math.round(boostedAttack*multiplier*variance*(crit?1.5*(window.DuckiePeepersCrit?.mult()||1):1)));
     setMessage(flavor + (crit?" CRITICAL!":""));
     await sleep(280);
     await hurtEnemy(dmg);
@@ -7979,7 +7998,7 @@ function generateRewards(chest) {
   }
 
   for(let i=0;i<itemRolls;i++) {
-    if(Math.random()<=itemChance) {
+    if(Math.random()<=Math.min(1,itemChance+(window.DuckiePeepersLoot?.bonus()||0))) {
       let item=weightedItemWithCharm();
       if((chest.kind==="boss" || chest.kind==="double-trouble") && items.some(x=>x.id===item.id)) {
         for(let retry=0; retry<5 && items.some(x=>x.id===item.id); retry++) item=weightedItemWithCharm();
@@ -8332,7 +8351,14 @@ function showFloat(text,type="damage",target="enemy") {
   }, 520);
 }
 
-function setMessage(text) { ui.battleMessage.textContent=text; }
+function setMessage(text, speaker) {
+  const el = ui.battleMessage;
+  if (speaker === undefined) { el.textContent = text; return; }
+  el.textContent = '';
+  const name = document.createElement('strong');
+  name.textContent = speaker + ': ';
+  el.append(name, document.createTextNode(text));
+}
 
 function returnHome() {
   clearAnimations(); resetDoubleBattleUi(); closeBuddyDetail(); currentRun=null;
@@ -9134,7 +9160,7 @@ setInterval(()=>{
   function updateSiblingSceneSprites(){const state=siblingDialogueState;if(!state)return;const left=document.querySelector('#siblingLeft'),right=document.querySelector('#siblingRight');if(left)left.src=siblingSprite(state.leftWho,state.leftExpression,siblingIdleIndex);if(right)right.src=siblingSprite(state.rightWho,state.rightExpression,siblingIdleIndex)}
   function startSiblingAnimation(){stopSiblingAnimation();siblingIdleIndex=0;updateSiblingSceneSprites();siblingIdleTimer=setInterval(()=>{siblingIdleIndex=(siblingIdleIndex+1)%2;updateSiblingSceneSprites()},520)}
   function showSiblingEvent(){const script=SIBLING_SCRIPTS[activeCharacterId];if(!script)return;const hero=document.querySelector('.peep-combatant');hero?.classList.add('hidden','sibling-spat-hidden-v224');currentEnemy=null;ui.enemyCombatant.classList.add('hidden');ui.enemyCombatant2?.classList.add('hidden');ui.buddyCombatant?.classList.add('hidden');ui.commandGrid.classList.add('hidden');closeCommandWindow();ui.chestLayer.classList.add('hidden');const scene=document.querySelector('#siblingScene'),left=document.querySelector('#siblingLeft'),right=document.querySelector('#siblingRight');scene?.classList.add('sibling-spat-v224');scene?.classList.remove('hidden');scene?.setAttribute('aria-hidden','false');left?.classList.add('sibling-left-v224');right?.classList.add('sibling-right-v224');const leftWho=activeCharacterId,rightWho=activeCharacterId==='miko'?'miho':'miko';if(left)left.alt=leftWho==='miko'?'Miko':'Miho';if(right)right.alt=rightWho==='miko'?'Miko':'Miho';siblingDialogueState={script,leftWho,rightWho,leftExpression:'neutral',rightExpression:'neutral'};siblingDialogueIndex=0;startSiblingAnimation();renderSiblingLine();}
-  function renderSiblingLine(){const state=siblingDialogueState;if(!state)return;const line=state.script[siblingDialogueIndex];if(!line)return;const side=line.who===state.leftWho?'left':'right';state[`${side}Expression`]=line.expression;const img=document.querySelector(side==='left'?'#siblingLeft':'#siblingRight');if(img)img.src=siblingSprite(line.who,line.expression);setMessage(`${line.speaker}: ${line.text}`);const holder=ui.eventChoiceActions;holder.innerHTML='';const b=document.createElement('button');b.type='button';b.className='pixel-button primary';const last=siblingDialogueIndex>=state.script.length-1;b.textContent=last?'Fight!':'Next';b.addEventListener('click',()=>{if(last)beginSiblingBattle();else{siblingDialogueIndex++;renderSiblingLine()}});const row=document.createElement('div');row.className='sibling-dialogue-actions';row.appendChild(b);holder.appendChild(row);holder.classList.remove('hidden');ui.battleUi?.classList.add('event-mode');}
+  function renderSiblingLine(){const state=siblingDialogueState;if(!state)return;const line=state.script[siblingDialogueIndex];if(!line)return;const side=line.who===state.leftWho?'left':'right';state[`${side}Expression`]=line.expression;const img=document.querySelector(side==='left'?'#siblingLeft':'#siblingRight');if(img)img.src=siblingSprite(line.who,line.expression);setMessage(line.text, line.speaker);const holder=ui.eventChoiceActions;holder.innerHTML='';const b=document.createElement('button');b.type='button';b.className='pixel-button primary';const last=siblingDialogueIndex>=state.script.length-1;b.textContent=last?'Fight!':'Next';b.addEventListener('click',()=>{if(last)beginSiblingBattle();else{siblingDialogueIndex++;renderSiblingLine()}});const row=document.createElement('div');row.className='sibling-dialogue-actions';row.appendChild(b);holder.appendChild(row);holder.classList.remove('hidden');ui.battleUi?.classList.add('event-mode');}
   function beginSiblingBattle(){const opponent=activeCharacterId==='miko'?'sibling-miho':'sibling-miko';stopSiblingAnimation();document.querySelector('.peep-combatant')?.classList.remove('hidden','sibling-spat-hidden-v224');document.querySelector('#siblingScene')?.classList.add('hidden');document.querySelector('#siblingScene')?.setAttribute('aria-hidden','true');hideEventChoices();ui.enemyCombatant.classList.remove('hidden');ui.commandGrid.classList.remove('hidden');startEnemy(opponent,{suppressIntro:true});ui.battlefield?.classList.add('sibling-battle-v230');ui.enemySprite?.classList.add('sibling-opponent-v230');currentEnemy.uncatchable=true;currentEnemy.siblingCharacterId=opponent.endsWith('miko')?'miko':'miho';currentEnemy.siblingAttackBuffTurns=0;currentEnemy.siblingAttackMultiplier=1;currentEnemy.siblingBuffUsed=false;setMessage(`Sibling Spat! ${currentEnemy.name} is ready to fight!`);}
 
   const oldCatchRate=buddyPonCatchRate;buddyPonCatchRate=function(pon,enemy){if(enemy?.uncatchable)return 0;return oldCatchRate(pon,enemy)};
@@ -9167,9 +9193,9 @@ setInterval(()=>{
     if(chest?.eventType==='lucky-picnic'){if(Math.random()<.16)add(SPECIAL_REWARD_ITEMS.commonEgg);if(Math.random()<.22)add(SPECIAL_REWARD_ITEMS.token)}
     else if(chest?.eventType==='wishing-fountain'){if(Math.random()<.18)add(SPECIAL_REWARD_ITEMS.commonEgg);if(Math.random()<.05)add(SPECIAL_REWARD_ITEMS.rareEgg);if(Math.random()<.24)add(SPECIAL_REWARD_ITEMS.token);if(Math.random()<.05)r.freeDashRuns++}
     else if(chest?.kind==='hidden-treasure'){add(SPECIAL_REWARD_ITEMS.token,2);add(SPECIAL_REWARD_ITEMS.rareEgg);if(Math.random()<.18)r.freeDashRuns++}
-    else if(chest?.kind==='double-trouble'){if(Math.random()<.42)add(SPECIAL_REWARD_ITEMS.token);if(Math.random()<.18)add(SPECIAL_REWARD_ITEMS.commonEgg);if(Math.random()<.04)add(SPECIAL_REWARD_ITEMS.rareEgg)}
-    else if(chest?.kind==='rare'){if(Math.random()<.38)add(SPECIAL_REWARD_ITEMS.token);if(Math.random()<.20)add(SPECIAL_REWARD_ITEMS.commonEgg);if(Math.random()<.05)add(SPECIAL_REWARD_ITEMS.rareEgg);if(Math.random()<.04)r.freeDashRuns++}
-    else if(chest?.kind==='boss'){if(Math.random()<.32)add(SPECIAL_REWARD_ITEMS.token);if(Math.random()<.18)add(SPECIAL_REWARD_ITEMS.commonEgg);if(Math.random()<.08)add(SPECIAL_REWARD_ITEMS.rareEgg);if(Math.random()<.05)r.freeDashRuns++}
+    else if(chest?.kind==='double-trouble'){if(Math.random()<Math.min(1,.42+(window.DuckiePeepersLoot?.bonus()||0)))add(SPECIAL_REWARD_ITEMS.token);if(Math.random()<Math.min(1,.18+(window.DuckiePeepersLoot?.bonus()||0)))add(SPECIAL_REWARD_ITEMS.commonEgg);if(Math.random()<Math.min(1,.04+(window.DuckiePeepersLoot?.bonus()||0)))add(SPECIAL_REWARD_ITEMS.rareEgg)}
+    else if(chest?.kind==='rare'){if(Math.random()<Math.min(1,.38+(window.DuckiePeepersLoot?.bonus()||0)))add(SPECIAL_REWARD_ITEMS.token);if(Math.random()<Math.min(1,.20+(window.DuckiePeepersLoot?.bonus()||0)))add(SPECIAL_REWARD_ITEMS.commonEgg);if(Math.random()<Math.min(1,.05+(window.DuckiePeepersLoot?.bonus()||0)))add(SPECIAL_REWARD_ITEMS.rareEgg);if(Math.random()<.04)r.freeDashRuns++}
+    else if(chest?.kind==='boss'){if(Math.random()<Math.min(1,.32+(window.DuckiePeepersLoot?.bonus()||0)))add(SPECIAL_REWARD_ITEMS.token);if(Math.random()<Math.min(1,.18+(window.DuckiePeepersLoot?.bonus()||0)))add(SPECIAL_REWARD_ITEMS.commonEgg);if(Math.random()<Math.min(1,.08+(window.DuckiePeepersLoot?.bonus()||0)))add(SPECIAL_REWARD_ITEMS.rareEgg);if(Math.random()<.05)r.freeDashRuns++}
     else {if(Math.random()<.08)add(SPECIAL_REWARD_ITEMS.token);if(Math.random()<.035)add(SPECIAL_REWARD_ITEMS.commonEgg);if(Math.random()<.006)add(SPECIAL_REWARD_ITEMS.rareEgg)}return r};
   const oldApplyRewards=applyRewards;applyRewards=function(r){oldApplyRewards(r);if(Number(r?.freeDashRuns)>0){ensureExpansionSave();questSave.dash.freeRuns+=Math.max(0,Math.floor(Number(r.freeDashRuns)||0));persistAll();refreshFeatureBadges()}};
 
@@ -9603,7 +9629,7 @@ setInterval(()=>{
     ui.commandGrid.classList.add('hidden');
     closeCommandWindow();
     const variant=mimicVariantById(styleId);
-    showChest({kind, revealMimic:Math.random()<variant.revealChance, mimicChestStyle:styleId});
+    showChest({kind, revealMimic:Math.random()<Math.min(1,variant.revealChance+((styleId==='lucky'||styleId==='healthy')?(window.DuckiePeepersMimic?.half()||0):0)), mimicChestStyle:styleId});
     setMessage(introText);
   }
 
