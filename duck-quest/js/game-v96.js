@@ -3851,6 +3851,14 @@ function loadHubSave() {
   if(!parsed.characterProgress.shiyu || typeof parsed.characterProgress.shiyu!=="object") parsed.characterProgress.shiyu={happinessTotal:0};
     if (!Array.isArray(parsed.unlockedCharacters)) parsed.unlockedCharacters=["peep"];
     if (!parsed.unlockedCharacters.includes("peep")) parsed.unlockedCharacters.unshift("peep");
+    if (new URLSearchParams(location.search).get("testUnlock") === "shiyu") {
+      // Test-only: in-memory unlock for Shiyu + Mushi (not saved to localStorage). Remove before release.
+      if (!parsed.unlockedCharacters.includes("shiyu")) parsed.unlockedCharacters.push("shiyu");
+      parsed.companions = parsed.companions && typeof parsed.companions === "object" ? parsed.companions : {};
+      parsed.companions.version = 1;
+      parsed.companions.items = parsed.companions.items && typeof parsed.companions.items === "object" ? parsed.companions.items : {};
+      parsed.companions.items.mushi = { ...(parsed.companions.items.mushi || {}), unlocked: true, placement: "placed", owner: "shiyu" };
+    }
     parsed.selectedCharacter = parsed.unlockedCharacters.includes(parsed.selectedCharacter) ? parsed.selectedCharacter : "peep";
     parsed.coins = Math.max(0, Number(parsed.coins) || 0);
     return parsed;
