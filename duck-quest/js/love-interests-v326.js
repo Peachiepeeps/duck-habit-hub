@@ -1867,7 +1867,12 @@ kiri: {
     const data = load();
     const root = ensureAll(data);
     const ids = [];
-    if(activeCharacterId()==='momoko')return [data.momokoMorikoFirstReunion?'momoko-moriko-'+(1+Math.floor(Math.random()*3)):'momoko-moriko-0','minako','osamu'];
+    if(activeCharacterId()==='momoko'){
+      const momokoPool=[data.momokoMorikoFirstReunion?'momoko-moriko-'+(1+Math.floor(Math.random()*3)):'momoko-moriko-0','minako','osamu'];
+      const momokoRed=liveRedStringTarget();
+      if(momokoRed && ['minako','osamu'].includes(momokoRed) && !momokoPool.includes(momokoRed)) momokoPool.push(momokoRed);
+      return momokoPool;
+    }
     if(activeCharacterId()==='shiyu')return ['yukine'];
     if(activeCharacterId()==='miho'){
       const mihoIds=['ranger','lovell','collin','beau','ein','ideno','hinaru'];
