@@ -383,11 +383,17 @@
     if (shelf && shelf.offsetParent) {
       // The lock badge sits on top of the arrow, so clear whichever is higher.
       const lock = shelf.querySelector("#taskShelfLock"), b = shelf.getBoundingClientRect();
-      const topEdge = lock && lock.offsetParent ? Math.min(b.top, lock.getBoundingClientRect().top) : b.top;
       const pawW = paw.offsetWidth || pawH;
-      // Centre above the right arrow, leaving a gap so the two are not hit by accident.
-      top = Math.min(top, topEdge - s.top - pawH - 4 + 3);
-      paw.style.left = Math.round(b.left + b.width / 2 - s.left - pawW / 2) + "px";
+      if (lock && lock.offsetParent) {
+        // Sit on the same line as the lock badge, just to its left.
+        const l = lock.getBoundingClientRect();
+        top = l.top + l.height / 2 - s.top - pawH / 2;
+        paw.style.left = Math.round(l.left - s.left - pawW - 6) + "px";
+      } else {
+        const topEdge = b.top;
+        top = Math.min(top, topEdge - s.top - pawH - 4 + 3);
+        paw.style.left = Math.round(b.left + b.width / 2 - s.left - pawW / 2) + "px";
+      }
     } else {
       paw.style.left = "";
     }

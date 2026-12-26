@@ -5046,6 +5046,10 @@ function normalizeCharacterState() {
 
   if (!Array.isArray(save.unlockedCharacters)) save.unlockedCharacters = ["peep"];
   if (!save.unlockedCharacters.includes("peep")) save.unlockedCharacters.unshift("peep");
+  // TEMP test-only: unlock every playable OC on the test site. Remove before release.
+  if (isTestUnlockAllSite()) {
+    save.unlockedCharacters = [...new Set([...save.unlockedCharacters, ...Object.keys(CHARACTERS)])];
+  }
 
   if (!CHARACTERS[save.selectedCharacter] || !save.unlockedCharacters.includes(save.selectedCharacter)) {
     save.selectedCharacter = "peep";
