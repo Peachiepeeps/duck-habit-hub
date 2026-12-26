@@ -171,9 +171,18 @@
     if (!s.height || !l.height) return 0.9;
     return (l.bottom - l.height * FEET_PAD - s.top) / s.height;
   }
+  // Companions stand on the same line as the 0/50 lock badge when it is visible.
+  function lockLineFraction() {
+    const lock = document.querySelector("#taskShelfLock");
+    if (!lock || !lock.offsetParent) return null;
+    const s = stage.getBoundingClientRect(), l = lock.getBoundingClientRect();
+    if (!s.height || !l.height) return null;
+    return (l.top + l.height / 2 - s.top) / s.height;
+  }
   function placeSprite(id, wrap) {
     const box = wrap._box, [sx, off] = INFO[id].slot;
-    const dx = sx - (box.x0 + box.x1) / 2, dy = feetFraction() + off - box.y1;
+    const base = lockLineFraction() ?? feetFraction();
+    const dx = sx - (box.x0 + box.x1) / 2, dy = base + off - box.y1;
     wrap.style.transform = `translate(${dx * 100}%,${dy * 100}%)`;
   }
 
@@ -383,17 +392,11 @@
     if (shelf && shelf.offsetParent) {
       // The lock badge sits on top of the arrow, so clear whichever is higher.
       const lock = shelf.querySelector("#taskShelfLock"), b = shelf.getBoundingClientRect();
+      const topEdge = lock && lock.offsetParent ? Math.min(b.top, lock.getBoundingClientRect().top) : b.top;
       const pawW = paw.offsetWidth || pawH;
-      if (lock && lock.offsetParent) {
-        // Sit on the same line as the lock badge, just to its left.
-        const l = lock.getBoundingClientRect();
-        top = l.top + l.height / 2 - s.top - pawH / 2;
-        paw.style.left = Math.round(l.left - s.left - pawW - 6) + "px";
-      } else {
-        const topEdge = b.top;
-        top = Math.min(top, topEdge - s.top - pawH - 4 + 3);
-        paw.style.left = Math.round(b.left + b.width / 2 - s.left - pawW / 2) + "px";
-      }
+      // Centre above the right arrow, leaving a gap so the two are not hit by accident.
+      top = Math.min(top, topEdge - s.top - pawH - 4 + 3);
+      paw.style.left = Math.round(b.left + b.width / 2 - s.left - pawW / 2) + "px";
     } else {
       paw.style.left = "";
     }
