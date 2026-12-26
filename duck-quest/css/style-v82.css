@@ -3514,6 +3514,9 @@ body:has(#battleScreen:not(.hidden)) .quest-shell{
   flex:1 1 300px;
   height:auto;
   align-self:stretch;
+  min-width:0;
+  max-width:100%;
+  grid-template-columns:minmax(0,1fr);
   grid-template-rows:auto auto minmax(0,1fr);
   padding-bottom:max(10px,env(safe-area-inset-bottom));
   border-bottom-left-radius:0;
@@ -3745,7 +3748,7 @@ body:has(#battleScreen:not(.hidden)) .quest-shell{
     min-height:calc(100dvh - 62px);
     gap:8px;
   }
-  #battleScreen .battle-ui{min-height:292px;padding:8px;padding-bottom:max(8px,env(safe-area-inset-bottom));grid-template-rows:auto auto minmax(0,1fr)}
+  #battleScreen .battle-ui{min-height:292px;padding:8px;padding-bottom:max(8px,env(safe-area-inset-bottom));grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
   #battleScreen .battle-message{min-height:42px}
   /* Command block fills the rest of the lower panel, so the cream area never shows below the buttons. */
   #battleScreen #commandStage.command-stage{grid-row:3;height:100%;min-height:0}
