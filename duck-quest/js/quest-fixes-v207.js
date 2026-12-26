@@ -183,6 +183,7 @@
     }
     const parts=rewardParts(rewards);
     setMessage(parts.length ? `Rewards: ${parts.join(' · ')}` : 'The chest was empty.');
+    window.DuckieCompanionNotes?.chestRewardsShown?.();
     ui.openChest.textContent='Continue';
     ui.openChest.disabled=false;
     pendingChest.opened=true;
