@@ -7180,7 +7180,7 @@ button { color: inherit; }
 
 /* Nudge the shelf furniture and its perched ducks down to sit closer to the shelf lines. */
 .left-furniture.shelf-furniture{
-  transform: translateY(3.8%);
+  transform: translateY(1.8%);
 }
 
 /* Move the room-to-grow back arrow lower. */
