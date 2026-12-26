@@ -9892,6 +9892,7 @@ setInterval(()=>{
     if(rewards.unlockedClosetRewards?.length) textParts.push(rewards.unlockedClosetRewards.map(x=>x.name).join(', '));
     if(rewards.unlockedUiThemes?.length) textParts.push(rewards.unlockedUiThemes.map(x=>`${x.label} Theme`).join(', '));
     setMessage(textParts.length ? `Rewards: ${textParts.join(' · ')}` : 'The chest was empty.');
+    window.DuckieCompanionNotes?.chestRewardsShown?.();
     ui.openChest.textContent='Continue';
     ui.openChest.disabled=false;
     pendingChest.opened=true;
