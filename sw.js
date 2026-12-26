@@ -25,7 +25,7 @@ const APP_SHELL=[
  './version.json',
  './sw.js?v=24.422',
  './manifest.webmanifest?v=24.296',
- './app.css?v=24.427',
+ './app.css?v=24.428',
  './trading-cards-base.css?v=24.327',
  './trading-cards-extra.css?v=24.296',
  './trading-cards-lil-guys-v336.css?v=24.336',

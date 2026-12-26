@@ -7851,13 +7851,13 @@ body[data-quest-theme="midnight-pixel"] .secondary-button,body[data-quest-theme=
   }
 }
 
-/* v24.369: lower only the Home Hub OC; leave other room views alone. */
+/* v24.342: raise the active OC noticeably without moving shelf art. */
 .stage:not(.closet-open):not(.room-wing-view):not(.task-shelf-view) #peepWrap {
-  inset: 3.5% 0 -3.5% 0;
+  inset: 1% 0 -1% 0;
 }
 @media (max-width:600px){
   .stage:not(.closet-open):not(.room-wing-view):not(.task-shelf-view) #peepWrap{
-    inset:auto 0 5.5% 0!important;
+    inset:auto 0 8% 0!important;
   }
 }
 
