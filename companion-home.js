@@ -36,7 +36,7 @@
   // TEMP test-only: unlock every companion on the test site (path contains duck-habit-hub-test). Remove before release.
   const isTestSite = window.location.pathname.includes("duck-habit-hub-test");
   if (isTestSite && (!rec("peepers") || !rec("peepers").flags.testAllUnlocked)) {
-    ORDER.forEach(id => { if (rec(id)) C.unlock(save, id); });
+    ORDER.forEach(id => { if (rec(id)) { C.unlock(save, id); C.setPlacement(save, id, "placed"); } });
     if (rec("peepers")) rec("peepers").flags.testAllUnlocked = true;
     if (typeof persist === "function") persist();
   }
@@ -155,7 +155,7 @@
   const sprites = {};
 
   function spriteVisible(id) {
-    if (!(owner(id) === save.selectedCharacter && currentRoomView === "main")) return false;
+    if (!((isTestSite || owner(id) === save.selectedCharacter) && currentRoomView === "main")) return false;
     const sc = window.DuckieCompanionScene;
     if (sc && sc.show === id) return true;
     return rec(id).unlocked && placed(id);
