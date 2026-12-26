@@ -36,8 +36,13 @@
   // TEMP test-only: unlock every companion on the test site (path contains duck-habit-hub-test). Remove before release.
   const isTestSite = window.location.pathname.includes("duck-habit-hub-test");
   if (isTestSite && (!rec("peepers") || !rec("peepers").flags.testAllUnlocked)) {
-    ORDER.forEach(id => { if (rec(id)) { C.unlock(save, id); C.setPlacement(save, id, "placed"); } });
+    ORDER.forEach(id => { if (rec(id)) C.unlock(save, id); });
     if (rec("peepers")) rec("peepers").flags.testAllUnlocked = true;
+    if (typeof persist === "function") persist();
+  }
+  if (isTestSite && rec("peepers") && !rec("peepers").flags.testAllPlaced) {
+    ORDER.forEach(id => { if (rec(id)) C.setPlacement(save, id, "placed"); });
+    rec("peepers").flags.testAllPlaced = true;
     if (typeof persist === "function") persist();
   }
   const owned = () => ORDER.filter(id => rec(id) && rec(id).unlocked);
