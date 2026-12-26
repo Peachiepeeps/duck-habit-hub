@@ -5046,6 +5046,10 @@ function normalizeCharacterState() {
 
   if (!Array.isArray(save.unlockedCharacters)) save.unlockedCharacters = ["peep"];
   if (!save.unlockedCharacters.includes("peep")) save.unlockedCharacters.unshift("peep");
+  // TEMP test-only: unlock every playable OC on the test site. Remove before release.
+  if (isTestUnlockAllSite()) {
+    save.unlockedCharacters = [...new Set([...save.unlockedCharacters, ...Object.keys(CHARACTERS)])];
+  }
 
   if (!CHARACTERS[save.selectedCharacter] || !save.unlockedCharacters.includes(save.selectedCharacter)) {
     save.selectedCharacter = "peep";
@@ -5096,10 +5100,15 @@ function getCharacterHappinessDuckReward(characterId) {
   ) || null;
 }
 
+// TEMP test-only: unlock everything on the test site (path contains duck-habit-hub-test). Remove before release.
+function isTestUnlockAllSite() {
+  return window.location.pathname.includes("duck-habit-hub-test");
+}
+
 function isCharacterUnlocked(characterId) {
   const id = String(characterId || "");
   if (!CHARACTERS[id]) return false;
-  if (id === "peep") return true;
+  if (id === "peep" || isTestUnlockAllSite()) return true;
   return Array.isArray(save.unlockedCharacters) && save.unlockedCharacters.includes(id);
 }
 
@@ -11313,7 +11322,7 @@ function getShopRoom(roomId) {
 
 function isRoomUnlocked(roomId) {
   const room = getShopRoom(roomId);
-  return Boolean(room && (room.unlocked || save.unlockedRooms.includes(roomId)));
+  return Boolean(room && (room.unlocked || save.unlockedRooms.includes(roomId) || isTestUnlockAllSite()));
 }
 
 function renderShopRoomArtwork(container, room) {

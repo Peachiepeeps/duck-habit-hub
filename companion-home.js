@@ -33,6 +33,18 @@
   const RANK = { fav: 0, neu: 1, dis: 2 };
 
   const rec = id => C.get(save, id);
+  // TEMP test-only: unlock every companion on the test site (path contains duck-habit-hub-test). Remove before release.
+  const isTestSite = window.location.pathname.includes("duck-habit-hub-test");
+  if (isTestSite && (!rec("peepers") || !rec("peepers").flags.testAllUnlocked)) {
+    ORDER.forEach(id => { if (rec(id)) C.unlock(save, id); });
+    if (rec("peepers")) rec("peepers").flags.testAllUnlocked = true;
+    if (typeof persist === "function") persist();
+  }
+  if (isTestSite && rec("peepers") && !rec("peepers").flags.testAllPlaced) {
+    ORDER.forEach(id => { if (rec(id)) C.setPlacement(save, id, "placed"); });
+    rec("peepers").flags.testAllPlaced = true;
+    if (typeof persist === "function") persist();
+  }
   const owned = () => ORDER.filter(id => rec(id) && rec(id).unlocked);
   const placed = id => rec(id).placement === "placed";
   const prefOf = (cid, itemId) => PREFS[cid].fav.includes(itemId) ? "fav" : PREFS[cid].dis.includes(itemId) ? "dis" : "neu";
@@ -148,7 +160,7 @@
   const sprites = {};
 
   function spriteVisible(id) {
-    if (!(owner(id) === save.selectedCharacter && currentRoomView === "main")) return false;
+    if (!((isTestSite || owner(id) === save.selectedCharacter) && currentRoomView === "main")) return false;
     const sc = window.DuckieCompanionScene;
     if (sc && sc.show === id) return true;
     return rec(id).unlocked && placed(id);
@@ -164,9 +176,18 @@
     if (!s.height || !l.height) return 0.9;
     return (l.bottom - l.height * FEET_PAD - s.top) / s.height;
   }
+  // Companions stand on the same line as the 0/50 lock badge when it is visible.
+  function lockLineFraction() {
+    const lock = document.querySelector("#taskShelfLock");
+    if (!lock || !lock.offsetParent) return null;
+    const s = stage.getBoundingClientRect(), l = lock.getBoundingClientRect();
+    if (!s.height || !l.height) return null;
+    return (l.top + l.height / 2 - s.top) / s.height;
+  }
   function placeSprite(id, wrap) {
     const box = wrap._box, [sx, off] = INFO[id].slot;
-    const dx = sx - (box.x0 + box.x1) / 2, dy = feetFraction() + off - box.y1;
+    const base = lockLineFraction() ?? feetFraction();
+    const dx = sx - (box.x0 + box.x1) / 2, dy = base + off - box.y1;
     wrap.style.transform = `translate(${dx * 100}%,${dy * 100}%)`;
   }
 
@@ -460,9 +481,6 @@
     right.appendChild(bar);
     const give = el("button", "cmp-link", "Give Gift"); give.type = "button";
     give.addEventListener("click", () => open({ name: "gift", id, sel: null }));
-    if (r.affection >= C.MAX_AFFECTION) {
-      right.append(el("div", "cmp-note", `${INFO[id].name}’s affection is already full, but you can still spoil them with gifts!`));
-    }
     right.append(give, home);
     top.append(left, right);
     card.appendChild(top);
@@ -534,6 +552,11 @@
     const max = Math.max(1, Math.min(10, inventoryQuantity(item)));
     const card = el("div", "cmp-card");
     card.appendChild(xBtn(() => open({ name: "gift", id, sel: item })));
+    if (rec(id).affection >= C.MAX_AFFECTION) {
+      const n = el("div", "cmp-note", `${INFO[id].name}’s affection is already full, but you can still spoil them with gifts!`);
+      card.appendChild(n);
+      card.style.paddingTop = "52px";
+    }
     const q = Math.min(v.qty, max);
     const p = el("div", "cmp-pop");
     p.append("Give ", Object.assign(el("b"), { textContent: `${item0.name} ×${q}` }), ` to ${INFO[id].name}?`);
@@ -552,15 +575,16 @@
   function commitGift(id, itemId, qty) {
     const n = Math.max(1, Math.min(10, inventoryQuantity(itemId), qty));
     if (inventoryQuantity(itemId) < 1 || !removeInventoryItem(itemId, n)) { open({ name: "gift", id, sel: null }); return; }
-    C.giveGift(save, id, POINTS[prefOf(id, itemId)], n);
+    const r = rec(id);
+    r.affection = Math.min(C.MAX_AFFECTION, r.affection + POINTS[prefOf(id, itemId)] * n);
     persist();
-    open({ name: "closed" });
-    const img = sprites[id] && sprites[id].querySelector("img");
-    if (img) animate(id, src => { img.src = src; });
+    open({ name: "profile", id });
+    if (profileCanvas) animate(id, src => drawPortrait(profileCanvas, id, src));
   }
 
   function doPlacement(id, to) {
-    if (owner(id) !== save.selectedCharacter && to === "placed") { open({ name: "profile", id }); return; }
+    // TEMP test-only: owner gate skipped on the test site so any companion can be activated.
+    if (!window.location.pathname.includes("duck-habit-hub-test") && owner(id) !== save.selectedCharacter && to === "placed") { open({ name: "profile", id }); return; }
     C.setPlacement(save, id, to);
     persist();
     syncSprites();
