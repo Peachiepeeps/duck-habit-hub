@@ -147,8 +147,10 @@
     if(!sig){syncHeight();return;}
     const el=build();
     if(!el) return;
+    anchor.after(el);
+    // Keep the victory note directly below the banner.
     const note=document.getElementById("companionNote");
-    (note||anchor).after(el);
+    if(note) el.after(note);
     fit(el);
     syncHeight();
   }
@@ -161,20 +163,22 @@
     if(!anchor) return;
     const box=document.createElement("div");
     box.id="companionNote";box.className="cb-note";box.setAttribute("role","status");
-    const spriteBox=document.createElement("div");spriteBox.className="cb-note-sprite";
-    const im=document.createElement("img");im.alt="";spriteBox.append(im);trimmed(img,crop,u=>{im.src=u;});
+    if(img){
+      const spriteBox=document.createElement("div");spriteBox.className="cb-note-sprite";
+      const im=document.createElement("img");im.alt="";spriteBox.append(im);trimmed(img,crop,u=>{im.src=u;});
+      box.append(spriteBox);
+    }
     const txt=document.createElement("div");txt.className="cb-note-text";
     if(title){const t=document.createElement("strong");t.textContent=title;txt.append(t);}
     for(const l of lines){const d=document.createElement("div");d.textContent=l;txt.append(d);}
-    box.append(spriteBox,txt);
-    anchor.after(box);
-    // Banners sit below the note.
+    box.append(txt);
+    // Order: rewards line, Mushi's ability banner, then the note.
     const banners=document.getElementById("companionBanners");
-    if(banners) box.after(banners);
+    (banners||anchor).after(box);
   }
   window.DuckieTrimSprite=trimmed;
   window.DuckieCompanionNotes={
-    mushi:lines=>showNote({title:"Mushi's Bonus Rewards",lines,img:PALETTE.mushi.img,crop:PALETTE.mushi.crop}),
+    mushi:lines=>showNote({title:"",lines:[`BONUS: ${lines.join(" · ")}`]}),
     mimoriReady:()=>showNote({title:"",lines:["Mimori's Emergency Regeneration is ready again!"],img:PALETTE.mimori.img,crop:PALETTE.mimori.crop}),
     clear:clearNote
   };
@@ -201,5 +205,11 @@
   const attackWindow=document.getElementById("commandWindow");
   if(attackWindow) new MutationObserver(alignAttackWindow).observe(attackWindow,{attributes:true,attributeFilter:["class"]});
   window.addEventListener("resize",alignAttackWindow);
-  setInterval(()=>{render();alignAttackWindow();},350);
+  // Keep the BONUS note directly under the Mushi banner, even if it was created before the banner.
+  function keepNoteUnderBanner(){
+    const banners=document.getElementById("companionBanners");
+    const note=document.getElementById("companionNote");
+    if(banners&&note&&note.previousElementSibling!==banners) banners.after(note);
+  }
+  setInterval(()=>{render();keepNoteUnderBanner();alignAttackWindow();},350);
 })();
