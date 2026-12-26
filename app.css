@@ -7863,7 +7863,7 @@ body[data-quest-theme="midnight-pixel"] .secondary-button,body[data-quest-theme=
 
 /* Every companion's feet sit on the red-line floor reference. */
 .stage:not(.closet-open):not(.room-wing-view):not(.task-shelf-view) #peepWrap {
-  transform: translateY(11.5%);
+  transform: translateY(6%);
 }
 
 /* v24.345 City Crown color customization */
