@@ -68,6 +68,27 @@
     im.alt="";im.className="cb-portrait";trimmed(pal.img,pal.crop,u=>{im.src=u;});
     return im;
   }
+  // Mushi's sprite is enlarged inside a fixed-size white frame, so the frame stays the same size.
+  function zoomedPortrait(pal){
+    const frame=document.createElement("div");frame.className="cb-portrait-frame";
+    const im=document.createElement("img");
+    im.alt="";im.className="cb-portrait-zoom";trimmed(pal.img,pal.crop,u=>{im.src=u;});
+    frame.append(im);
+    return frame;
+  }
+  // Banners and the BONUS note share one grid cell under the battle message, so the note stays directly below the banner.
+  function stack(){
+    let s=document.getElementById("companionStack");
+    if(!s){
+      s=document.createElement("div");s.id="companionStack";s.className="cb-stack";
+      document.getElementById("battleMessage")?.after(s);
+    }
+    return s;
+  }
+  function tidyStack(){
+    const s=document.getElementById("companionStack");
+    if(s&&!s.children.length) s.remove();
+  }
   function momokoCards(){
     const cards=[];
     for(const id of ORDER){
@@ -118,7 +139,7 @@
     const d=document.createElement("i");d.className="cb-divider";d.style.background=pal.border;
     const b=document.createElement("span");b.textContent="EXP Sharing! 50% Chance";
     const wrap=document.createElement("div");wrap.className="cb-lines cb-mushi-lines";wrap.append(a,d,b);
-    host.append(portrait(pal),wrap);
+    host.append(zoomedPortrait(pal),wrap);
     return host;
   }
 
@@ -142,25 +163,24 @@
     const sig=signature();
     const old=document.getElementById("companionBanners");
     if(currentRun!==lastRun){lastRun=currentRun;clearNote();}
+    showPendingRewardNote();
     if(sig===lastSig&&(sig===""||old)) return;
-    lastSig=sig;old?.remove();
+    lastSig=sig;old?.remove();tidyStack();
     if(!sig){syncHeight();return;}
     const el=build();
     if(!el) return;
-    anchor.after(el);
-    // Keep the victory note directly below the banner.
-    const note=document.getElementById("companionNote");
-    if(note) el.after(note);
+    // Prepend so the banner always sits above the victory note in the stack.
+    stack().prepend(el);
     fit(el);
     syncHeight();
   }
 
   // --- Victory notes (Mushi / Mimori) ---------------------------------------------------
-  function clearNote(){document.getElementById("companionNote")?.remove();}
+  function clearNote(){document.getElementById("companionNote")?.remove();tidyStack();}
   function showNote({title,lines,img,crop}){
     clearNote();
     const anchor=document.getElementById("battleMessage");
-    if(!anchor) return;
+    if(!anchor) return false;
     const box=document.createElement("div");
     box.id="companionNote";box.className="cb-note";box.setAttribute("role","status");
     if(img){
@@ -172,13 +192,33 @@
     if(title){const t=document.createElement("strong");t.textContent=title;txt.append(t);}
     for(const l of lines){const d=document.createElement("div");d.textContent=l;txt.append(d);}
     box.append(txt);
-    // Order: rewards line, Mushi's ability banner, then the note.
-    const banners=document.getElementById("companionBanners");
-    (banners||anchor).after(box);
+    // Order: Mushi's ability banner, then the note.
+    stack().append(box);
+    return true;
   }
   window.DuckieTrimSprite=trimmed;
+  // Mushi's BONUS is applied before the reward screen opens, so it waits there and only appears with the rewards.
+  let pendingRewardNote=null;
+  const rewardNoteFor=lines=>({title:"",lines:[`BONUS: ${lines.join(" · ")}`]});
+  // Shows the queued BONUS once the reward screen is on screen, whichever code path opened it.
+  // A battle win can clear the reward layout before the chest opens, so the note stays queued until it is shown or the run changes.
+  function flushPendingRewardNote(){
+    if(!pendingRewardNote) return;
+    if(pendingRewardNote.run!==currentRun){pendingRewardNote=null;return;}
+    if(showNote(pendingRewardNote.content)) pendingRewardNote=null;
+  }
+  function showPendingRewardNote(){
+    const rewardScreen=document.getElementById("postFloorActions");
+    if(!rewardScreen||rewardScreen.classList.contains("hidden")) return;
+    flushPendingRewardNote();
+  }
   window.DuckieCompanionNotes={
-    mushi:lines=>showNote({title:"",lines:[`BONUS: ${lines.join(" · ")}`]}),
+    mushi:lines=>{
+      pendingRewardNote={run:currentRun,content:rewardNoteFor(lines)};
+      showPendingRewardNote();
+    },
+    // Chest openings show their rewards without the post-floor screen, so they flush the BONUS directly.
+    chestRewardsShown:flushPendingRewardNote,
     mimoriReady:()=>showNote({title:"",lines:["Mimori's Emergency Regeneration is ready again!"],img:PALETTE.mimori.img,crop:PALETTE.mimori.crop}),
     clear:clearNote
   };
@@ -205,11 +245,15 @@
   const attackWindow=document.getElementById("commandWindow");
   if(attackWindow) new MutationObserver(alignAttackWindow).observe(attackWindow,{attributes:true,attributeFilter:["class"]});
   window.addEventListener("resize",alignAttackWindow);
-  // Keep the BONUS note directly under the Mushi banner, even if it was created before the banner.
-  function keepNoteUnderBanner(){
-    const banners=document.getElementById("companionBanners");
-    const note=document.getElementById("companionNote");
-    if(banners&&note&&note.previousElementSibling!==banners) banners.after(note);
+  // The reward screen is entered and left only through setPostFloorLayout, so the queued BONUS is shown and cleared there.
+  // Watching class changes missed cases where reward-mode was already set, so this hooks the function itself.
+  if(typeof window.setPostFloorLayout==="function"){
+    const baseSetPostFloorLayout=window.setPostFloorLayout;
+    window.setPostFloorLayout=function(active){
+      baseSetPostFloorLayout.apply(this,arguments);
+      if(active) showPendingRewardNote();
+      else clearNote();
+    };
   }
-  setInterval(()=>{render();keepNoteUnderBanner();alignAttackWindow();},350);
+  setInterval(()=>{render();showPendingRewardNote();alignAttackWindow();},350);
 })();
